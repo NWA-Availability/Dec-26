@@ -21,8 +21,6 @@
     <!-- Chart.js & DataLabels Plugin -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
-    <!-- SheetJS (XLSX) for Instant Excel & CSV Upload/Export -->
-    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
     <!-- Inter Font -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -127,7 +125,7 @@
     <!-- Top Executive Header -->
     <header class="bg-white/90 dark:bg-[#0A101E]/90 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <!-- Row 1: Title, Date Pill, Theme Toggle, Print/PDF, CSV Export -->
+            <!-- Row 1: Title, Date Pill, Refresh & CSV Export -->
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
                 <div class="flex items-start sm:items-center gap-3.5">
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
@@ -142,7 +140,7 @@
                             </h1>
                             <span id="header-date-range-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                01-12-2026 to 14-12-2026 (14 Days)
+                                01-12-2026 to 15-12-2026 (15 Days)
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -158,32 +156,6 @@
 
                 <!-- Right Action Controls -->
                 <div class="flex flex-wrap items-center gap-2 no-print">
-                    <!-- Admin Lock / Unlocked Controls (pinned only when Admin Edit is unlocked) -->
-                    <div id="admin-lock-group" class="flex flex-wrap items-center gap-1.5">
-                        <span id="admin-unlocked-badge" class="hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                            <span id="admin-active-user-label">Admin: susan.khan</span>
-                        </span>
-                        <button onclick="openCredentialsModal()" id="btn-change-creds" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
-                            <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
-                            </svg>
-                            <span>Change Password</span>
-                        </button>
-                        <button onclick="openAdminModal()" id="btn-admin-lock" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 border border-amber-500/35 transition-all cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                            </svg>
-                            <span>Admin Edit / Upload</span>
-                        </button>
-                        <button onclick="lockAdminSession()" id="btn-lock-view" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/15 hover:bg-rose-500/25 text-rose-700 dark:text-rose-300 border border-rose-500/35 transition-all cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
-                            </svg>
-                            <span>Lock Mode</span>
-                        </button>
-                    </div>
-
                     <button onclick="refreshDashboardData()" id="btn-refresh-data" title="Refresh data and view" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
@@ -226,7 +198,7 @@
 
                 <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
                     <span class="text-xs text-slate-500 dark:text-slate-400">
-                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 14 Days (01-12-2026 to 14-12-2026)</strong>
+                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 15 Days (01-12-2026 to 15-12-2026)</strong>
                     </span>
                     <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900/95 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
                         <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
@@ -239,7 +211,7 @@
                             Week 2 (08–14 Dec)
                         </button>
                         <button onclick="setDateRange('week3')" id="btn-range-week3" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 3 (15–21 Dec)
+                            Week 3 (15 Dec)
                         </button>
                         <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
                             Week 4 (22+ Dec)
@@ -259,96 +231,6 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
             </svg>
             <span id="status-banner-text">Ready</span>
-        </div>
-
-        <!-- =================================================================== -->
-        <!-- ADMIN EXCEL IMPORT & DATA CONTROL PANEL (VISIBLE WHEN UNLOCKED)     -->
-        <!-- =================================================================== -->
-        <section id="admin-upload-panel" class="hidden no-print bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border-2 border-emerald-500/40 shadow-md space-y-4">
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-                <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">Admin Control</span>
-                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Instant Excel / CSV Upload &amp; Auto-Update</h2>
-                    </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                        Upload an <strong>.xlsx</strong>, <strong>.xls</strong>, or <strong>.csv</strong> file with <code>Date</code> + cluster <code>Outage</code> / <code>Avail %</code> columns to immediately update all KPIs, charts, and the matrix.
-                    </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button onclick="openCredentialsModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
-                        <span>Change Password</span>
-                    </button>
-                    <button onclick="downloadSampleExcel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
-                        <svg class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                        </svg>
-                        <span>Sample Excel</span>
-                    </button>
-                    <button onclick="resetToDefaultData()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-500/10 hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/30 transition-all cursor-pointer">
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
-                        </svg>
-                        <span>Reset Default Data</span>
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
-                <label id="excel-dropzone" for="excel-file-input" class="lg:col-span-7 flex flex-col sm:flex-row items-center justify-center gap-3 p-4 rounded-2xl border-2 border-dashed border-emerald-500/40 hover:border-emerald-500 bg-emerald-500/[0.04] hover:bg-emerald-500/[0.08] transition-all cursor-pointer text-center sm:text-left">
-                    <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" onchange="handleExcelFileSelect(event)" class="hidden" />
-                    <svg class="w-8 h-8 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z" />
-                    </svg>
-                    <div>
-                        <div class="text-xs font-bold text-slate-900 dark:text-white">Click to choose an Excel (.xlsx / .xls) or CSV file, or drag &amp; drop here</div>
-                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Columns supported: Date, Ambikapur, Bilaspur, Durg Bhilainagar, Jagdalpur, Raipur (Outage &amp; Avail %)</div>
-                    </div>
-                </label>
-
-                <div class="lg:col-span-5 rounded-xl p-3.5 bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs space-y-1">
-                    <div class="font-bold text-slate-800 dark:text-slate-200">Auto-Save &amp; Instant Sync</div>
-                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                        Uploaded sheets are saved automatically in your browser and update KPIs, charts, and the matrix immediately.
-                    </p>
-                    <div id="excel-upload-status" class="text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 pt-1 tabular-nums">
-                        Active dataset: 14 days loaded
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================== -->
-        <!-- CHANGE ADMIN PASSWORD MODAL                                         -->
-        <!-- =================================================================== -->
-        <div id="admin-creds-modal" onclick="closeCredentialsModal()" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#0E1629] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
-                <div class="flex items-start justify-between gap-3">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Admin Security</span>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Change Password</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Update the password for <strong id="creds-admin-user-label" class="text-slate-800 dark:text-slate-200">susan.khan</strong>.</p>
-                    </div>
-                    <button onclick="closeCredentialsModal()" aria-label="Close password modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-                    </button>
-                </div>
-
-                <form id="admin-creds-form" onsubmit="handleSaveCredentials(event)" class="space-y-3">
-                    <div>
-                        <label for="new-admin-pass" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">New Password</label>
-                        <input type="password" id="new-admin-pass" required minlength="4" class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" placeholder="Enter new password (min 4 chars)" />
-                    </div>
-                    <div class="pt-2 flex items-center justify-end gap-2">
-                        <button type="button" onclick="closeCredentialsModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
-                            Cancel
-                        </button>
-                        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer">
-                            Update Password
-                        </button>
-                    </div>
-                </form>
-            </div>
         </div>
 
         <!-- =================================================================== -->
@@ -563,46 +445,6 @@
         </section>
 
         <!-- =================================================================== -->
-        <!-- ADMIN SIGN-IN MODAL                                                 -->
-        <!-- =================================================================== -->
-        <div id="admin-login-modal" onclick="closeAdminModal()" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-            <div onclick="event.stopPropagation()" class="bg-white dark:bg-[#0E1629] border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
-                <div class="flex items-start justify-between gap-3">
-                    <div>
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Protected Mode</span>
-                        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">Admin Sign-In</h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Enter authorized Admin ID and password to upload or modify data.</p>
-                    </div>
-                    <button onclick="closeAdminModal()" aria-label="Close sign-in modal" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
-                    </button>
-                </div>
-
-                <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-3">
-                    <div>
-                        <label for="admin-id-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Admin ID</label>
-                        <input type="text" id="admin-id-input" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" placeholder="Enter Admin ID" />
-                    </div>
-                    <div>
-                        <label for="admin-pass-input" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Password</label>
-                        <input type="password" id="admin-pass-input" required class="w-full px-3 py-2 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" placeholder="Enter Password" />
-                    </div>
-                    <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400">
-                        Invalid Admin ID or password. Please try again.
-                    </p>
-                    <div class="pt-2 flex items-center justify-end gap-2">
-                        <button type="button" onclick="closeAdminModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
-                            Cancel
-                        </button>
-                        <button type="submit" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm cursor-pointer">
-                            Unlock Admin
-                        </button>
-                    </div>
-                </form>
-            </div>
-        </div>
-
-        <!-- =================================================================== -->
         <!-- SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER                            -->
         <!-- =================================================================== -->
         <div id="daily-drawer-backdrop" onclick="closeDailyDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
@@ -638,7 +480,7 @@
     <!-- Footer -->
     <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div>
-            CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 14-12-2026)
+            CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 15-12-2026)
         </div>
         <div class="font-medium text-slate-700 dark:text-slate-300">
             Executive NOC Intelligence
@@ -647,7 +489,7 @@
 
     <script>
         // =====================================================================
-        // 1. EXACT 14-DAY DATASET (01-12-2026 to 14-12-2026) & GRAND TOTALS
+        // 1. EXACT 15-DAY DATASET (01-12-2026 to 15-12-2026) & GRAND TOTALS
         // =====================================================================
         const RAW_DATA = [
             {
@@ -789,16 +631,26 @@
                 Raipur: { outage: 3650, avail: 99.83 },
                 totalOutage: 17354,
                 totalAvail: 99.84
+            },
+            {
+                date: "15-12-2026",
+                Ambikapur: { outage: 5296, avail: 99.78 },
+                Bilaspur: { outage: 1967, avail: 99.92 },
+                "Durg Bhilainagar": { outage: 807, avail: 99.95 },
+                Jagdalpur: { outage: 7586, avail: 99.72 },
+                Raipur: { outage: 3079, avail: 99.86 },
+                totalOutage: 18736,
+                totalAvail: 99.83
             }
         ];
 
         const OFFICIAL_GRAND_TOTAL = {
-            Ambikapur: { outage: 63218, avail: 99.81 },
-            Bilaspur: { outage: 34014, avail: 99.90 },
-            "Durg Bhilainagar": { outage: 10998, avail: 99.95 },
-            Jagdalpur: { outage: 110038, avail: 99.70 },
-            Raipur: { outage: 40339, avail: 99.87 },
-            totalOutage: 258608,
+            Ambikapur: { outage: 68514, avail: 99.81 },
+            Bilaspur: { outage: 35981, avail: 99.90 },
+            "Durg Bhilainagar": { outage: 11805, avail: 99.95 },
+            Jagdalpur: { outage: 117624, avail: 99.71 },
+            Raipur: { outage: 43419, avail: 99.87 },
+            totalOutage: 277343,
             totalAvail: 99.83
         };
 
@@ -926,16 +778,6 @@
             };
         }
 
-        const STORAGE_KEYS = {
-            CREDS: "cmp_susan_admin_creds_v2",
-            DATA: "cmp_susan_dashboard_data_v1"
-        };
-
-        const DEFAULT_CREDS = {
-            adminId: "susan.khan",
-            password: "Mom@2027"
-        };
-
         let activeDataset = RAW_DATA.map(r => ({
             date: r.date,
             Ambikapur: { ...r.Ambikapur },
@@ -946,33 +788,6 @@
             totalOutage: r.totalOutage,
             totalAvail: r.totalAvail
         }));
-        let isCustomDataset = false;
-        let isAdminUnlocked = false;
-
-        function loadCredentials() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEYS.CREDS);
-                if (!raw) return { ...DEFAULT_CREDS };
-                const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed.adminId === "string" && typeof parsed.password === "string" && parsed.adminId.trim() && parsed.password.trim()) {
-                    return { adminId: parsed.adminId.trim(), password: parsed.password };
-                }
-            } catch (_) {
-                // Fallback to default credentials
-            }
-            return { ...DEFAULT_CREDS };
-        }
-
-        function saveCredentials(creds) {
-            try {
-                localStorage.setItem(STORAGE_KEYS.CREDS, JSON.stringify({
-                    adminId: String(creds.adminId || DEFAULT_CREDS.adminId).trim(),
-                    password: creds.password
-                }));
-            } catch (_) {
-                // Ignore storage quota errors
-            }
-        }
 
         function computeGrandTotalFromRows(rows) {
             const clusters = {};
@@ -990,42 +805,16 @@
             return { ...clusters, totalOutage, totalAvail };
         }
 
-        function loadSavedDataset() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEYS.DATA);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
-                if (Array.isArray(parsed) && parsed.length > 0) {
-                    activeDataset = parsed
-                        .map(row => ({
-                            ...row,
-                            date: normalizeDateCell(row.date) || row.date,
-                            Ambikapur: { ...(row.Ambikapur || { outage: 0, avail: 0 }) },
-                            Bilaspur: { ...(row.Bilaspur || { outage: 0, avail: 0 }) },
-                            "Durg Bhilainagar": { ...((row["Durg Bhilainagar"]) || { outage: 0, avail: 0 }) },
-                            Jagdalpur: { ...(row.Jagdalpur || { outage: 0, avail: 0 }) },
-                            Raipur: { ...(row.Raipur || { outage: 0, avail: 0 }) },
-                            totalOutage: Number(row.totalOutage) || 0,
-                            totalAvail: Number(row.totalAvail) || 0
-                        }))
-                        .sort((a, b) => getDateSortKey(a.date) - getDateSortKey(b.date));
-                    isCustomDataset = true;
-                }
-            } catch (_) {
-                // Fallback to built-in RAW_DATA
+        function getDateSortKey(dateStr) {
+            const parts = String(dateStr || "").trim().split(/[-/]/);
+            if (parts.length === 3) {
+                const dd = parts[0].padStart(2, "0");
+                const mm = parts[1].padStart(2, "0");
+                const yyyy = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
+                const numericKey = Number(`${yyyy}${mm}${dd}`);
+                if (Number.isFinite(numericKey)) return numericKey;
             }
-        }
-
-        function persistDataset(rows, customFlag = true) {
-            try {
-                if (customFlag && Array.isArray(rows) && rows.length > 0) {
-                    localStorage.setItem(STORAGE_KEYS.DATA, JSON.stringify(rows));
-                } else {
-                    localStorage.removeItem(STORAGE_KEYS.DATA);
-                }
-            } catch (_) {
-                // Ignore storage errors
-            }
+            return Number.MAX_SAFE_INTEGER;
         }
 
         function syncWeekRangeButtons() {
@@ -1040,8 +829,11 @@
                 w3Btn.classList.toggle("hidden", !hasWeek3);
                 if (hasWeek3 && activeDataset[14]) {
                     const startLabel = activeDataset[14].date.slice(0, 5);
-                    const endLabel = (activeDataset[Math.min(20, totalDays - 1)]?.date || activeDataset[14].date).slice(0, 5);
-                    w3Btn.textContent = `Week 3 (${startLabel}–${endLabel})`;
+                    const endRow = activeDataset[Math.min(20, totalDays - 1)] || activeDataset[14];
+                    const endLabel = endRow.date.slice(0, 5);
+                    w3Btn.textContent = startLabel === endLabel
+                        ? `Week 3 (${startLabel})`
+                        : `Week 3 (${startLabel}–${endLabel})`;
                 }
             }
 
@@ -1057,331 +849,6 @@
             if ((state.dateRange === "week3" && !hasWeek3) || (state.dateRange === "week4" && !hasWeek4)) {
                 state.dateRange = "all";
             }
-        }
-
-        function syncAdminUI() {
-            const lockBtn = document.getElementById("btn-admin-lock");
-            const lockGroup = document.getElementById("admin-lock-group");
-            const unlockedBadge = document.getElementById("admin-unlocked-badge");
-            const activeUserLabel = document.getElementById("admin-active-user-label");
-            const credsBtn = document.getElementById("btn-change-creds");
-            const lockViewBtn = document.getElementById("btn-lock-view");
-            const uploadPanel = document.getElementById("admin-upload-panel");
-            const statusEl = document.getElementById("excel-upload-status");
-            const creds = loadCredentials();
-
-            if (isAdminUnlocked) {
-                lockGroup?.classList.add(
-                    "fixed",
-                    "top-3",
-                    "right-4",
-                    "sm:right-6",
-                    "lg:right-8",
-                    "z-40",
-                    "px-2.5",
-                    "py-1.5",
-                    "rounded-2xl",
-                    "bg-white/95",
-                    "dark:bg-[#0E1629]/95",
-                    "backdrop-blur-md",
-                    "border",
-                    "border-emerald-500/40",
-                    "shadow-lg"
-                );
-                lockBtn?.classList.add("hidden");
-                unlockedBadge?.classList.remove("hidden");
-                if (activeUserLabel) activeUserLabel.textContent = `Admin: ${creds.adminId}`;
-                credsBtn?.classList.remove("hidden");
-                lockViewBtn?.classList.remove("hidden");
-                uploadPanel?.classList.remove("hidden");
-            } else {
-                lockGroup?.classList.remove(
-                    "fixed",
-                    "top-3",
-                    "right-4",
-                    "sm:right-6",
-                    "lg:right-8",
-                    "z-40",
-                    "px-2.5",
-                    "py-1.5",
-                    "rounded-2xl",
-                    "bg-white/95",
-                    "dark:bg-[#0E1629]/95",
-                    "backdrop-blur-md",
-                    "border",
-                    "border-emerald-500/40",
-                    "shadow-lg"
-                );
-                lockBtn?.classList.remove("hidden");
-                unlockedBadge?.classList.add("hidden");
-                credsBtn?.classList.add("hidden");
-                lockViewBtn?.classList.add("hidden");
-                uploadPanel?.classList.add("hidden");
-            }
-
-            if (statusEl) {
-                const sourceLabel = isCustomDataset ? "Uploaded Excel/CSV" : "Default 14-Day Dataset";
-                statusEl.textContent = `Active dataset: ${activeDataset.length} days (${sourceLabel})`;
-            }
-        }
-
-        function openAdminModal() {
-            if (isAdminUnlocked) return;
-            const modal = document.getElementById("admin-login-modal");
-            const errEl = document.getElementById("admin-login-error");
-            const passEl = document.getElementById("admin-pass-input");
-            if (errEl) errEl.classList.add("hidden");
-            if (passEl) passEl.value = "";
-            modal?.classList.remove("hidden");
-            document.getElementById("admin-id-input")?.focus();
-        }
-
-        function closeAdminModal() {
-            document.getElementById("admin-login-modal")?.classList.add("hidden");
-        }
-
-        function handleAdminLogin(event) {
-            event.preventDefault();
-            const creds = loadCredentials();
-            const enteredId = (document.getElementById("admin-id-input")?.value || "").trim().toLowerCase();
-            const enteredPass = document.getElementById("admin-pass-input")?.value || "";
-            const errEl = document.getElementById("admin-login-error");
-
-            if (enteredId === creds.adminId.trim().toLowerCase() && enteredPass === creds.password) {
-                isAdminUnlocked = true;
-                errEl?.classList.add("hidden");
-                closeAdminModal();
-                syncAdminUI();
-                showStatusBanner("Admin Edit unlocked. You can upload Excel files or change your password.");
-            } else {
-                errEl?.classList.remove("hidden");
-            }
-        }
-
-        function lockAdminSession() {
-            isAdminUnlocked = false;
-            closeCredentialsModal();
-            syncAdminUI();
-            showStatusBanner("Lock Mode enabled. Admin controls are now hidden.");
-        }
-
-        function openCredentialsModal() {
-            if (!isAdminUnlocked) {
-                openAdminModal();
-                return;
-            }
-            const creds = loadCredentials();
-            const userLabelEl = document.getElementById("creds-admin-user-label");
-            const passInput = document.getElementById("new-admin-pass");
-            if (userLabelEl) userLabelEl.textContent = creds.adminId;
-            if (passInput) passInput.value = creds.password;
-            document.getElementById("admin-creds-modal")?.classList.remove("hidden");
-        }
-
-        function closeCredentialsModal() {
-            document.getElementById("admin-creds-modal")?.classList.add("hidden");
-        }
-
-        function handleSaveCredentials(event) {
-            event.preventDefault();
-            if (!isAdminUnlocked) return;
-            const creds = loadCredentials();
-            const newPass = document.getElementById("new-admin-pass")?.value || "";
-            if (newPass.length < 4) {
-                showStatusBanner("Please enter a password (min 4 chars).", true);
-                return;
-            }
-            saveCredentials({ adminId: creds.adminId, password: newPass });
-            closeCredentialsModal();
-            syncAdminUI();
-            showStatusBanner("Admin password updated.");
-        }
-
-        function parseNumericCell(val) {
-            if (typeof val === "number" && Number.isFinite(val)) return val;
-            if (val === null || val === undefined) return NaN;
-            const cleaned = String(val).replace(/[% ,]/g, "").trim();
-            if (!cleaned) return NaN;
-            const num = Number(cleaned);
-            return Number.isFinite(num) ? num : NaN;
-        }
-
-        // Normalize DD-MM-YYYY, DD/MM/YYYY, YYYY-MM-DD, or Excel serial date numbers
-        function normalizeDateCell(rawVal) {
-            if (rawVal === null || rawVal === undefined) return "";
-
-            if (typeof rawVal === "number" && Number.isFinite(rawVal) && rawVal > 20000) {
-                if (typeof XLSX !== "undefined" && XLSX.SSF && typeof XLSX.SSF.parse_date_code === "function") {
-                    const parsed = XLSX.SSF.parse_date_code(rawVal);
-                    if (parsed && parsed.y && parsed.m && parsed.d) {
-                        const dd = String(parsed.d).padStart(2, "0");
-                        const mm = String(parsed.m).padStart(2, "0");
-                        const yyyy = String(parsed.y);
-                        return `${dd}-${mm}-${yyyy}`;
-                    }
-                }
-                const utcMs = (rawVal - 25569) * 86400 * 1000;
-                const dt = new Date(utcMs);
-                if (!Number.isNaN(dt.getTime())) {
-                    const dd = String(dt.getUTCDate()).padStart(2, "0");
-                    const mm = String(dt.getUTCMonth() + 1).padStart(2, "0");
-                    const yyyy = String(dt.getUTCFullYear());
-                    return `${dd}-${mm}-${yyyy}`;
-                }
-            }
-
-            if (rawVal instanceof Date && !Number.isNaN(rawVal.getTime())) {
-                const dd = String(rawVal.getUTCDate()).padStart(2, "0");
-                const mm = String(rawVal.getUTCMonth() + 1).padStart(2, "0");
-                const yyyy = String(rawVal.getUTCFullYear());
-                return `${dd}-${mm}-${yyyy}`;
-            }
-
-            const str = String(rawVal).trim();
-            if (!str) return "";
-
-            // Match D-M-YYYY or DD/MM/YYYY
-            const dmyMatch = str.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})$/);
-            if (dmyMatch) {
-                const dd = dmyMatch[1].padStart(2, "0");
-                const mm = dmyMatch[2].padStart(2, "0");
-                const yyyy = dmyMatch[3].length === 2 ? `20${dmyMatch[3]}` : dmyMatch[3];
-                return `${dd}-${mm}-${yyyy}`;
-            }
-
-            // Match YYYY-MM-DD or YYYY/MM/DD
-            const ymdMatch = str.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/);
-            if (ymdMatch) {
-                const yyyy = ymdMatch[1];
-                const mm = ymdMatch[2].padStart(2, "0");
-                const dd = ymdMatch[3].padStart(2, "0");
-                return `${dd}-${mm}-${yyyy}`;
-            }
-
-            return str;
-        }
-
-        function getDateSortKey(dateStr) {
-            const parts = String(dateStr || "").trim().split(/[-/]/);
-            if (parts.length === 3) {
-                const dd = parts[0].padStart(2, "0");
-                const mm = parts[1].padStart(2, "0");
-                const yyyy = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
-                const numericKey = Number(`${yyyy}${mm}${dd}`);
-                if (Number.isFinite(numericKey)) return numericKey;
-            }
-            return Number.MAX_SAFE_INTEGER;
-        }
-
-        function parseUploadedRows(rowsArray) {
-            if (!Array.isArray(rowsArray) || rowsArray.length < 2) return [];
-            const rawHeaders = rowsArray[0].map(h => String(h || "").trim());
-            const lowerHeaders = rawHeaders.map(h => h.toLowerCase());
-
-            const dateColIdx = lowerHeaders.findIndex(h => h === "date" || h.includes("date"));
-            const resolvedDateIdx = dateColIdx >= 0 ? dateColIdx : 0;
-
-            const clusterMap = {};
-            ORDERED_CLUSTERS.forEach(c => {
-                const cLower = c.toLowerCase();
-                let outageIdx = -1;
-                let availIdx = -1;
-
-                lowerHeaders.forEach((h, idx) => {
-                    if (h.includes(cLower)) {
-                        if (h.includes("outage") || h.includes("min")) outageIdx = idx;
-                        if (h.includes("avail") || h.includes("%") || h.includes("enb")) availIdx = idx;
-                    }
-                });
-
-                // Fallback when a single column is named just like the cluster (e.g., "Bilaspur")
-                if (outageIdx < 0 && availIdx < 0) {
-                    const exactIdx = lowerHeaders.findIndex(h => h === cLower);
-                    if (exactIdx >= 0) availIdx = exactIdx;
-                }
-
-                clusterMap[c] = { outageIdx, availIdx };
-            });
-
-            const totalOutageIdx = lowerHeaders.findIndex(h => h.includes("total") && h.includes("outage"));
-            const totalAvailIdx = lowerHeaders.findIndex(h => h.includes("total") && (h.includes("avail") || h.includes("%")));
-
-            const parsedRows = [];
-            for (let i = 1; i < rowsArray.length; i++) {
-                const r = rowsArray[i];
-                if (!Array.isArray(r) || r.every(cell => cell === null || cell === undefined || String(cell).trim() === "")) {
-                    continue;
-                }
-                const rawDateCell = r[resolvedDateIdx];
-                const dateLabel = normalizeDateCell(rawDateCell);
-                if (!dateLabel || dateLabel.toLowerCase().includes("grand total") || dateLabel.toLowerCase() === "total") {
-                    continue;
-                }
-
-                const entry = { date: dateLabel };
-                let sumOut = 0;
-                let sumAv = 0;
-                let avCount = 0;
-
-                ORDERED_CLUSTERS.forEach(c => {
-                    const { outageIdx, availIdx } = clusterMap[c];
-                    const rawOut = outageIdx >= 0 ? parseNumericCell(r[outageIdx]) : NaN;
-                    const rawAv = availIdx >= 0 ? parseNumericCell(r[availIdx]) : NaN;
-
-                    const outageVal = Number.isFinite(rawOut) ? Math.max(0, Math.round(rawOut)) : 0;
-                    let availVal = Number.isFinite(rawAv) ? rawAv : NaN;
-                    if (Number.isFinite(availVal) && availVal > 0 && availVal <= 1) {
-                        availVal = availVal * 100;
-                    }
-                    if (!Number.isFinite(availVal)) {
-                        availVal = Number(Math.max(95, Math.min(100, 100 - outageVal / 25000)).toFixed(2));
-                    } else {
-                        availVal = Number(availVal.toFixed(2));
-                    }
-
-                    entry[c] = { outage: outageVal, avail: availVal };
-                    sumOut += outageVal;
-                    sumAv += availVal;
-                    avCount += 1;
-                });
-
-                const explicitTotalOut = totalOutageIdx >= 0 ? parseNumericCell(r[totalOutageIdx]) : NaN;
-                const explicitTotalAv = totalAvailIdx >= 0 ? parseNumericCell(r[totalAvailIdx]) : NaN;
-
-                entry.totalOutage = Number.isFinite(explicitTotalOut) ? Math.max(0, Math.round(explicitTotalOut)) : sumOut;
-                let calcTotalAv = Number.isFinite(explicitTotalAv)
-                    ? explicitTotalAv
-                    : (avCount > 0 ? sumAv / avCount : 0);
-                if (calcTotalAv > 0 && calcTotalAv <= 1) calcTotalAv = calcTotalAv * 100;
-                entry.totalAvail = Number(calcTotalAv.toFixed(2));
-
-                parsedRows.push(entry);
-            }
-
-            return parsedRows;
-        }
-
-        // Merge uploaded rows by date (e.g. 15-12-2026+) into active dataset and sort chronologically
-        function mergeUploadedRowsIntoDataset(uploadedRows) {
-            const byDate = new Map();
-            activeDataset.forEach(row => {
-                const normDate = normalizeDateCell(row.date) || row.date;
-                byDate.set(normDate, {
-                    ...row,
-                    date: normDate,
-                    Ambikapur: { ...row.Ambikapur },
-                    Bilaspur: { ...row.Bilaspur },
-                    "Durg Bhilainagar": { ...row["Durg Bhilainagar"] },
-                    Jagdalpur: { ...row.Jagdalpur },
-                    Raipur: { ...row.Raipur }
-                });
-            });
-
-            uploadedRows.forEach(row => {
-                byDate.set(row.date, row);
-            });
-
-            return Array.from(byDate.values()).sort((a, b) => getDateSortKey(a.date) - getDateSortKey(b.date));
         }
 
         function refreshPeriodHeaderLabel(dataset) {
@@ -1423,134 +890,6 @@
             }
         }
 
-        function processUploadedWorkbook(file) {
-            if (!isAdminUnlocked) {
-                openAdminModal();
-                return;
-            }
-            if (!file) return;
-
-            if (typeof XLSX === "undefined") {
-                showStatusBanner("Excel parser library (SheetJS) is unavailable offline. Please upload a .csv file.", true);
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                try {
-                    const data = new Uint8Array(e.target.result);
-                    const workbook = XLSX.read(data, { type: "array", cellDates: true });
-                    const firstSheetName = workbook.SheetNames[0];
-                    const worksheet = workbook.Sheets[firstSheetName];
-                    const rowsArray = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: "", raw: true });
-                    const parsedRows = parseUploadedRows(rowsArray);
-
-                    if (!parsedRows.length) {
-                        showStatusBanner("No valid date rows found in the uploaded file.", true);
-                        return;
-                    }
-
-                    activeDataset = mergeUploadedRowsIntoDataset(parsedRows);
-                    isCustomDataset = true;
-                    persistDataset(activeDataset, true);
-                    setDateRange("all");
-                    syncAdminUI();
-                    showStatusBanner(`Updated with ${parsedRows.length} row(s) (${activeDataset.length} total days through ${activeDataset[activeDataset.length - 1].date}).`);
-                } catch (err) {
-                    console.error("Excel upload error:", err);
-                    showStatusBanner("Could not parse the uploaded file. Check column headers and try again.", true);
-                }
-            };
-            reader.onerror = function () {
-                showStatusBanner("Failed to read file from disk.", true);
-            };
-            reader.readAsArrayBuffer(file);
-        }
-
-        function handleExcelFileSelect(event) {
-            const file = event.target?.files?.[0];
-            if (file) {
-                processUploadedWorkbook(file);
-            }
-            if (event.target) event.target.value = "";
-        }
-
-        function downloadSampleExcel() {
-            if (typeof XLSX === "undefined") {
-                showStatusBanner("SheetJS library is required to generate .xlsx files.", true);
-                return;
-            }
-            try {
-                const headers = ["Date"];
-                ORDERED_CLUSTERS.forEach(c => {
-                    headers.push(`${c} Outage Min`, `${c} Avg. eNB Avail (%)`);
-                });
-                headers.push("Total Sum of Overall Outage", "Total Average of Overall eNB(Cell) Availability");
-
-                const sheetRows = [headers];
-                activeDataset.forEach(r => {
-                    const rowArr = [r.date];
-                    ORDERED_CLUSTERS.forEach(c => {
-                        rowArr.push(r[c].outage, r[c].avail);
-                    });
-                    rowArr.push(r.totalOutage, r.totalAvail);
-                    sheetRows.push(rowArr);
-                });
-
-                const ws = XLSX.utils.aoa_to_sheet(sheetRows);
-                const wb = XLSX.utils.book_new();
-                XLSX.utils.book_append_sheet(wb, ws, "CMP_Daily_Report");
-                XLSX.writeFile(wb, "CMP_Sample_Update_Template.xlsx");
-                showStatusBanner("Downloaded sample CMP Excel template (.xlsx).");
-            } catch (err) {
-                console.error("Sample Excel export error:", err);
-                showStatusBanner("Could not generate sample Excel file.", true);
-            }
-        }
-
-        function resetToDefaultData() {
-            if (!isAdminUnlocked) {
-                openAdminModal();
-                return;
-            }
-            activeDataset = RAW_DATA.map(r => ({
-                date: r.date,
-                Ambikapur: { ...r.Ambikapur },
-                Bilaspur: { ...r.Bilaspur },
-                "Durg Bhilainagar": { ...r["Durg Bhilainagar"] },
-                Jagdalpur: { ...r.Jagdalpur },
-                Raipur: { ...r.Raipur },
-                totalOutage: r.totalOutage,
-                totalAvail: r.totalAvail
-            }));
-            isCustomDataset = false;
-            persistDataset(activeDataset, false);
-            setDateRange("all");
-            syncAdminUI();
-            showStatusBanner("Restored default 14-day CMP dataset.");
-        }
-
-        function setupDropzoneEvents() {
-            const dropzone = document.getElementById("excel-dropzone");
-            if (!dropzone) return;
-            ["dragenter", "dragover"].forEach(evtName => {
-                dropzone.addEventListener(evtName, e => {
-                    e.preventDefault();
-                    dropzone.classList.add("ring-2", "ring-emerald-500");
-                });
-            });
-            ["dragleave", "drop"].forEach(evtName => {
-                dropzone.addEventListener(evtName, e => {
-                    e.preventDefault();
-                    dropzone.classList.remove("ring-2", "ring-emerald-500");
-                });
-            });
-            dropzone.addEventListener("drop", e => {
-                const file = e.dataTransfer?.files?.[0];
-                if (file) processUploadedWorkbook(file);
-            });
-        }
-
         function getFilteredDataset() {
             try {
                 if (!Array.isArray(activeDataset) || activeDataset.length === 0) return [];
@@ -1580,7 +919,7 @@
                 };
             }
 
-            if (state.dateRange === "all" && !isCustomDataset && dataset.length === RAW_DATA.length) {
+            if (state.dateRange === "all" && dataset.length === RAW_DATA.length) {
                 return {
                     clusters: {
                         Ambikapur: { ...OFFICIAL_GRAND_TOTAL.Ambikapur },
@@ -1608,20 +947,10 @@
         }
 
         // =====================================================================
-        // 3. HEADER INTERACTIONS (THEME, PERIOD, CLUSTER FILTER, PRINT, CSV)
+        // 3. HEADER INTERACTIONS (PERIOD, CLUSTER FILTER, REFRESH, CSV)
         // =====================================================================
-        function toggleTheme() {
-            try {
-                document.documentElement.classList.toggle("dark");
-                updateDashboard();
-            } catch (err) {
-                console.error("Theme toggle error:", err);
-            }
-        }
-
         function refreshDashboardData() {
             try {
-                loadSavedDataset();
                 state.spotlightCluster = null;
                 state.slaFilter = "all";
                 state.sortCol = "date";
@@ -1630,7 +959,6 @@
                 if (searchEl) searchEl.value = "";
                 setSLAFilter("all");
                 setDateRange("all");
-                syncAdminUI();
                 showStatusBanner("Dashboard refreshed.");
             } catch (err) {
                 console.error("Refresh error:", err);
@@ -1759,7 +1087,6 @@
                 const summary = computePeriodSummary(dataset);
                 const isSLAOk = summary.totalAvail >= SLA_TARGET;
 
-                // KPI 1: Overall CMP Availability
                 document.getElementById("kpi-overall-avail").textContent = `${summary.totalAvail.toFixed(2)}% Avg`;
                 document.getElementById("kpi-overall-outage").textContent = `Total Outage ${formatInt(summary.totalOutage)}`;
                 document.getElementById("ring-overall-label").textContent = `${summary.totalAvail.toFixed(1)}%`;
@@ -1777,7 +1104,6 @@
                     <span>Status: <strong class="${isSLAOk ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}">${isSLAOk ? "Compliant" : "Below SLA"}</strong></span>
                 `;
 
-                // KPI 2: Best Cluster
                 const rankedByAvail = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
                 const bestCluster = rankedByAvail[0];
                 const bestData = summary.clusters[bestCluster];
@@ -1791,7 +1117,6 @@
                     <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">${bestPeak}%</strong></span>
                 `;
 
-                // KPI 3: Highest Outage / Lowest Avail
                 const rankedByOutage = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].outage - summary.clusters[a].outage);
                 const worstCluster = rankedByOutage[0];
                 const worstData = summary.clusters[worstCluster];
@@ -1805,7 +1130,6 @@
                     <span>Min: <strong class="text-rose-600 dark:text-rose-400">${worstMin}%</strong></span>
                 `;
 
-                // KPI 4: Worst Outage Day
                 const worstDayRow = dataset.reduce(
                     (best, r) => (r.totalOutage > best.totalOutage ? r : best),
                     dataset[0] || RAW_DATA[4]
@@ -1885,7 +1209,6 @@
                         const isSpotlight = state.spotlightCluster === name;
                         const isDimmed = state.spotlightCluster && !isSpotlight;
 
-                        // Outage Min first, Avg. eNB Avail % second across all 5 clusters
                         return `
                             <div onclick="spotlightCluster('${name}')" class="noc-card rounded-2xl p-4 border cursor-pointer select-none flex flex-col justify-between ${
                                 isSpotlight
@@ -1959,7 +1282,6 @@
                 const gridColor = dark ? "rgba(148, 163, 184, 0.1)" : "#f1f5f9";
                 const tickColor = dark ? "#94a3b8" : "#64748b";
 
-                // Chart 1: Daily eNB Availability % Trajectory + 99.85% SLA Reference Line
                 const trendCanvas = document.getElementById("availTrendChart");
                 if (trendCanvas) {
                     const trendDatasets = CLUSTERS.map(cluster => {
@@ -1992,7 +1314,6 @@
                         });
                     }
 
-                    // 99.85% SLA Reference Line
                     trendDatasets.push({
                         label: "99.85% SLA Target",
                         data: dataset.map(() => SLA_TARGET),
@@ -2042,7 +1363,6 @@
                     });
                 }
 
-                // Chart 2: Daily Sum of Overall Outage Stacked / Grouped Bar Chart
                 const outageCanvas = document.getElementById("outageDailyChart");
                 if (outageCanvas) {
                     const isStacked = state.outageChartMode === "stacked";
@@ -2198,7 +1518,6 @@
                 const totalOutLabel = isCompactMulti ? "Total Outage" : "Total Sum Outage";
                 const totalAvLabel = isCompactMulti ? "Total Avail %" : "Total Avg. Avail %";
 
-                // Every cluster (Ambikapur, Bilaspur, Durg Bhilainagar, Jagdalpur, Raipur) has Outage Min first, then Avg. eNB Avail %
                 const cols = [{ key: "date", label: "Date", align: "text-left", kind: "date", clusterName: null }];
 
                 ORDERED_CLUSTERS.forEach(c => {
@@ -2363,8 +1682,7 @@
         // =====================================================================
         function openDailyDrawer(dateStr) {
             try {
-                const normalizedTarget = normalizeDateCell(dateStr) || dateStr;
-                const row = activeDataset.find(r => (normalizeDateCell(r.date) || r.date) === normalizedTarget) || activeDataset[0];
+                const row = activeDataset.find(r => r.date === dateStr) || activeDataset[0];
                 if (!row) return;
 
                 document.getElementById("drawer-date-title").textContent = row.date;
@@ -2472,9 +1790,6 @@
 
         window.addEventListener("DOMContentLoaded", () => {
             try {
-                loadSavedDataset();
-                setupDropzoneEvents();
-                syncAdminUI();
                 setDateRange("all");
                 setOutageChartMode("stacked");
                 setMatrixViewMode("avail");
