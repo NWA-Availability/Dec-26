@@ -1,1260 +1,1824 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Billpro vs IEM Bill Pendency Dashboard</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <!-- SheetJS (xlsx.full.min.js) CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#312e81',
-            },
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
-    }
-    .drop-zone-active {
-      border-color: #4f46e5 !important;
-      background-color: #eef2ff !important;
-      transform: scale(1.005);
-    }
-    .card-shadow {
-      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
-    }
-    .card-shadow-hover {
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .card-shadow-hover:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
-    }
-    /* Custom thin scrollbar for tables */
-    .custom-scroll::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
-    }
-    .custom-scroll::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 9999px;
-    }
-    .custom-scroll::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
-    }
-    @keyframes slideInToast {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .toast-animate {
-      animation: slideInToast 0.25s ease-out forwards;
-    }
-  </style>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Chart.js & DataLabels Plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.35);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(148, 163, 184, 0.55);
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .noc-card {
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .noc-card:hover {
+            transform: translateY(-2px);
+        }
+        .radial-progress {
+            transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .drawer-panel {
+            transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        /* Scrollable matrix table container for vertical and horizontal scrolling */
+        .matrix-scroll-wrap {
+            width: 100%;
+            max-width: 100%;
+            max-height: 580px;
+            overflow: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .matrix-table {
+            width: max(100%, 780px);
+            table-layout: auto;
+            border-collapse: collapse;
+        }
+        .matrix-table th,
+        .matrix-table td {
+            white-space: nowrap;
+        }
+        .matrix-table.mode-avail th,
+        .matrix-table.mode-avail td {
+            padding: 5px 5px;
+            font-size: 11px;
+        }
+        .matrix-table.mode-both th,
+        .matrix-table.mode-both td,
+        .matrix-table.mode-outage th,
+        .matrix-table.mode-outage td {
+            padding: 4px 4px;
+            font-size: 10.5px;
+        }
+        @media (max-width: 640px) {
+            .matrix-scroll-wrap {
+                max-height: 460px;
+            }
+            .matrix-table {
+                min-width: 680px;
+            }
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .noc-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
 </head>
-<body class="min-h-screen antialiased">
+<body class="bg-slate-50 text-slate-900 dark:bg-[#060A12] dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-300">
 
-  <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
-
-  <!-- Top Header & Branding -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Title & Status -->
-        <div class="flex items-start sm:items-center gap-3.5">
-          <div class="h-11 w-11 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 flex items-center justify-center text-white shrink-0 shadow-sm">
-            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-900">
-                Billpro vs IEM Bill Pendency Dashboard
-              </h1>
-              <span id="statusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                Live Ready
-              </span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Quick Actions -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="resetDefaultBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors cursor-pointer">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            Reset Default
-          </button>
-          <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors cursor-pointer">
-            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            Export Summary CSV
-          </button>
-        </div>
-      </div>
-
-      <!-- Navigation Tabs & Global Filters -->
-      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-        <!-- Tabs -->
-        <nav class="flex items-center gap-1 overflow-x-auto custom-scroll pb-1 md:pb-0" aria-label="Dashboard tabs">
-          <button data-tab="overview" type="button" class="tab-btn active-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white shadow-sm cursor-pointer">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-            Overview &amp; Summary
-          </button>
-          <button data-tab="trend" type="button" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100 cursor-pointer">
-            <i data-lucide="trending-up" class="w-4 h-4"></i>
-            Monthly Trend
-          </button>
-          <button data-tab="mainsheet" type="button" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100 cursor-pointer">
-            <i data-lucide="table-2" class="w-4 h-4"></i>
-            Main Sheet Records
-            <span id="mainSheetCountBadge" class="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-slate-200 text-slate-700">0</span>
-          </button>
-          <button data-tab="mcn" type="button" class="tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100 cursor-pointer">
-            <i data-lucide="radio-tower" class="w-4 h-4"></i>
-            MCN Rcom Bill
-            <span id="mcnCountBadge" class="ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-indigo-100 text-indigo-700">2</span>
-          </button>
-        </nav>
-
-        <!-- Month Pills & CMP Filter -->
-        <div id="globalFilterBar" class="flex flex-wrap items-center gap-2">
-          <!-- Month Selector Pills -->
-          <div id="monthPills" class="inline-flex flex-wrap items-center p-1 rounded-lg bg-slate-100 border border-slate-200/80 gap-0.5">
-            <button data-month="Jul-2026" type="button" class="month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Jul-2026</button>
-            <button data-month="Aug-2026" type="button" class="month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Aug-2026</button>
-            <button data-month="Sep-2026" type="button" class="month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Sep-2026</button>
-            <button data-month="Oct-2026" type="button" class="month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Oct-2026</button>
-            <button data-month="Nov-2026" type="button" class="month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer">Nov-2026</button>
-            <button data-month="Dec-2026" type="button" class="month-pill px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm cursor-pointer">Dec-2026</button>
-          </div>
-
-          <!-- CMP Dropdown -->
-          <div class="relative">
-            <select id="cmpFilter" aria-label="Filter by CMP" class="appearance-none bg-white border border-slate-200 rounded-lg pl-3 pr-8 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 shadow-sm cursor-pointer">
-              <option value="All">All CMPs</option>
-              <option value="Ambikapur">Ambikapur</option>
-              <option value="Bilaspur">Bilaspur</option>
-              <option value="Durg Bhilainagar">Durg Bhilainagar</option>
-              <option value="Jagdalpur">Jagdalpur</option>
-              <option value="Raipur">Raipur</option>
-            </select>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2"></i>
-          </div>
-        </div>
-      </div>
+    <!-- Subtle Ambient Glow in Dark Mode -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden hidden dark:block z-0">
+        <div class="absolute -top-36 left-1/5 w-[560px] h-[340px] bg-emerald-500/10 rounded-full blur-[130px]"></div>
+        <div class="absolute top-16 right-1/6 w-[480px] h-[300px] bg-amber-500/10 rounded-full blur-[130px]"></div>
     </div>
-  </header>
 
-  <!-- Main Content -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- TAB 1: OVERVIEW & SUMMARY -->
-    <section id="tab-overview" class="tab-panel space-y-6">
-      <!-- KPI Cards Grid -->
-      <div id="kpiGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-      <!-- Executive Insights Box -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 p-5 card-shadow">
-        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">Key Pendency Insights</h2>
-          </div>
-          <span class="text-xs font-semibold text-indigo-600 currentMonthLabel">Dec-2026</span>
-        </div>
-        <div id="insightsList" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-600">
-          <!-- Populated dynamically -->
-        </div>
-      </div>
-
-      <!-- Summary Table (Styled CMP Summary Matrix) -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-bold text-slate-900">CMP Summary Matrix — <span class="text-indigo-600 currentMonthLabel">Dec-2026</span></h2>
-            <p class="text-xs text-slate-500">Color-coded breakdown with Final Completion % progress bars</p>
-          </div>
-          <button id="exportTableCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors self-start sm:self-auto cursor-pointer">
-            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-            Export CSV
-          </button>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr id="summaryTableHead" class="bg-slate-900 text-white text-[10px] font-bold uppercase tracking-tight">
-                <!-- Populated dynamically -->
-              </tr>
-            </thead>
-            <tbody id="summaryTableBody" class="divide-y divide-slate-100 text-xs">
-              <!-- Populated dynamically -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: MONTHLY TREND -->
-    <section id="tab-trend" class="tab-panel hidden space-y-6">
-      <!-- Month-over-Month Comparison Table -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">6-Month Progression (Jul → Aug → Sep → Oct → Nov → Dec 2026)</h2>
-            <p class="text-xs text-slate-500">Month-over-month totals for Total Sites, Received in Bilpro, IEM Approved, and Pending Today</p>
-          </div>
-          <span id="trendCmpBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
-            Scope: All CMPs
-          </span>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              <tr>
-                <th class="px-5 py-3 text-left whitespace-nowrap">Month</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Total Sites</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Received in Bilpro</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">IEM Approved</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Pending Today</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Approve %</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Pending %</th>
-              </tr>
-            </thead>
-            <tbody id="trendTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Month-Wise Bill Generated vs Not Generated Summary Matrix -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Month-Wise Bill Generated vs Not Generated Matrix</h2>
-            <p class="text-xs text-slate-500">CMP-wise count of Total Sites, Bill Generated, and Bill Not Generated across Jul–Dec 2026</p>
-          </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto">
-            <span id="genMatrixBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              Scope: All CMPs
-            </span>
-            <button id="exportGenMatrixCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
-              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-              Export CSV
-            </button>
-          </div>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              <tr>
-                <th rowspan="2" class="px-4 py-2.5 text-left whitespace-nowrap border-r border-slate-200">CMP</th>
-                <th colspan="3" class="px-3 py-2 text-center border-r border-slate-200 bg-slate-100/70">Jul-2026</th>
-                <th colspan="3" class="px-3 py-2 text-center border-r border-slate-200 bg-slate-100/70">Aug-2026</th>
-                <th colspan="3" class="px-3 py-2 text-center border-r border-slate-200 bg-slate-100/70">Sep-2026</th>
-                <th colspan="3" class="px-3 py-2 text-center border-r border-slate-200 bg-slate-100/70">Oct-2026</th>
-                <th colspan="3" class="px-3 py-2 text-center border-r border-slate-200 bg-slate-100/70">Nov-2026</th>
-                <th colspan="3" class="px-3 py-2 text-center bg-indigo-50/70 text-indigo-700">Dec-2026</th>
-              </tr>
-              <tr>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap">Total</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-emerald-700">Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-rose-600 border-r border-slate-200">Not Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap">Total</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-emerald-700">Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-rose-600 border-r border-slate-200">Not Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap">Total</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-emerald-700">Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-rose-600 border-r border-slate-200">Not Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap">Total</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-emerald-700">Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-rose-600 border-r border-slate-200">Not Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap">Total</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-emerald-700">Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-rose-600 border-r border-slate-200">Not Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap">Total</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-emerald-700">Gen</th>
-                <th class="px-2.5 py-2 text-right whitespace-nowrap text-rose-600">Not Gen</th>
-              </tr>
-            </thead>
-            <tbody id="genMatrixTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-          </table>
-        </div>
-        <div class="px-5 py-2.5 bg-slate-50/70 border-t border-slate-100 text-[11px] text-slate-500">
-          <strong>Note:</strong> For months where explicit <em>Not Generated</em> counts are not present in the source sheet (Jul–Oct 2026), values are derived as <code class="px-1 py-0.5 rounded bg-slate-200/70 text-slate-700">Not Generated = Total Sites − Received in Bilpro</code> and <code class="px-1 py-0.5 rounded bg-slate-200/70 text-slate-700">Generated = Total Sites − Not Generated</code>.
-        </div>
-      </div>
-
-      <!-- Month-Wise Bill Not Generated Dedicated Table -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Month-Wise Bill Not Generated</h2>
-            <p class="text-xs text-slate-500">CMP-wise Bill Not Generated count and % of Total Sites across Jul–Dec 2026</p>
-          </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto">
-            <span id="notGenTableBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
-              Scope: All CMPs
-            </span>
-            <button id="exportNotGenCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
-              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-              Export CSV
-            </button>
-          </div>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              <tr>
-                <th class="px-4 py-3 text-left whitespace-nowrap">CMP</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Jul-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Aug-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Sep-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Oct-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Nov-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap text-rose-700 bg-rose-50/60">Dec-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">6M Total</th>
-              </tr>
-            </thead>
-            <tbody id="notGenTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Month-Wise Owner Invoice Pending Dedicated Table -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Month-Wise Owner Invoice Pending</h2>
-            <p class="text-xs text-slate-500">CMP-wise Owner Invoice Pending count and % of Total Sites across Jul–Dec 2026</p>
-          </div>
-          <div class="flex items-center gap-2 self-start sm:self-auto">
-            <span id="ownerInvTableBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-violet-50 text-violet-700 border border-violet-200">
-              Scope: All CMPs
-            </span>
-            <button id="exportOwnerInvCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
-              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-              Export CSV
-            </button>
-          </div>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-              <tr>
-                <th class="px-4 py-3 text-left whitespace-nowrap">CMP</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Jul-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Aug-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Sep-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Oct-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">Nov-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap text-violet-700 bg-violet-50/60">Dec-2026</th>
-                <th class="px-4 py-3 text-right whitespace-nowrap">6M Total</th>
-              </tr>
-            </thead>
-            <tbody id="ownerInvTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: MAIN SHEET RECORDS -->
-    <section id="tab-mainsheet" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Main Sheet Records</h2>
-            <p id="mainSheetSubtitle" class="text-xs text-slate-500">Upload your Excel workbook to explore, search, and filter all Main Sheet records.</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <div class="relative">
-              <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input
-                id="mainSearchInput"
-                type="text"
-                placeholder="Search site, consumer, IE..."
-                class="bg-white border border-slate-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 w-48 sm:w-56"
-              />
-            </div>
-            <select id="mainStatusFilter" aria-label="Filter by status" class="bg-white border border-slate-200 rounded-lg px-3 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 cursor-pointer">
-              <option value="All">All Statuses</option>
-              <option value="Approved">Approved</option>
-              <option value="Pending">Pending</option>
-              <option value="Bill Not Genereted">Bill Not Generated</option>
-            </select>
-            <button id="exportMainCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors cursor-pointer">
-              <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
-              Export CSV
-            </button>
-          </div>
-        </div>
-
-        <!-- Empty State -->
-        <div id="mainSheetEmptyState" class="py-12 px-6 text-center">
-          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-500 flex items-center justify-center mx-auto mb-3">
-            <i data-lucide="file-spreadsheet" class="w-6 h-6"></i>
-          </div>
-          <h3 class="text-sm font-bold text-slate-900">No Main Sheet Data Loaded Yet</h3>
-          <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
-            Drag and drop <strong>Billpro vs IEM Bill Pendency status on date.xlsx</strong> into the upload box above to load and filter all individual site records.
-          </p>
-        </div>
-
-        <!-- Table & Pagination Wrapper -->
-        <div id="mainSheetTableWrapper" class="hidden">
-          <div class="overflow-x-auto custom-scroll">
-            <table class="w-full text-left border-collapse">
-              <thead id="mainSheetHead" class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500"></thead>
-              <tbody id="mainSheetBody" class="divide-y divide-slate-100 text-xs"></tbody>
-            </table>
-          </div>
-          <div class="px-5 py-3 border-t border-slate-100 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-600">
-            <span id="mainPaginationInfo">Showing 0 of 0 records</span>
-            <div class="flex items-center gap-2">
-              <button id="prevPageBtn" type="button" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors cursor-pointer">Prev</button>
-              <span id="pageIndicator" class="font-semibold text-slate-700">Page 1 / 1</span>
-              <button id="nextPageBtn" type="button" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed font-medium transition-colors cursor-pointer">Next</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: MCN RCOM BILL -->
-    <section id="tab-mcn" class="tab-panel hidden space-y-6">
-      <div class="bg-white rounded-2xl border border-slate-200/80 card-shadow overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">MCN Rcom Bill Status</h2>
-            <p class="text-xs text-slate-500">Dedicated tracking for RCOM JCN/MCN electricity bills</p>
-          </div>
-          <span id="mcnStatusSummary" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            2 MCN Rows Loaded
-          </span>
-        </div>
-        <div class="overflow-x-auto custom-scroll">
-          <table class="w-full text-left border-collapse">
-            <thead id="mcnTableHead" class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500"></thead>
-            <tbody id="mcnTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400">
-    Billpro vs IEM Bill Pendency Dashboard &bull; 100% Client-Side Processing with SheetJS &bull; Your Excel data never leaves your browser.
-  </footer>
-
-  <script>
-    /*************************************************************************
-     * 1. DEFAULT PRE-LOADED DATA (Snapshot from Jul-2026 to Dec-2026)
-     *************************************************************************/
-    const CMP_LIST = ['Ambikapur', 'Bilaspur', 'Durg Bhilainagar', 'Jagdalpur', 'Raipur'];
-    const MONTH_ORDER = ['Jul-2026', 'Aug-2026', 'Sep-2026', 'Oct-2026', 'Nov-2026', 'Dec-2026'];
-
-    function cloneDefaultSummary() {
-      return {
-        'Dec-2026': {
-          rows: [
-            { cmp: 'Ambikapur', total: 1704, received: 1123, notGen: 569, ownerInvPending: 12, approved: 1034, pending: 89, pendingPct: 7.93, approvePct: 92.07, finalStatusPct: 65.90 },
-            { cmp: 'Bilaspur', total: 1522, received: 1095, notGen: 399, ownerInvPending: 28, approved: 1065, pending: 30, pendingPct: 2.74, approvePct: 97.26, finalStatusPct: 71.94 },
-            { cmp: 'Durg Bhilainagar', total: 1157, received: 879, notGen: 268, ownerInvPending: 10, approved: 838, pending: 41, pendingPct: 4.66, approvePct: 95.34, finalStatusPct: 75.97 },
-            { cmp: 'Jagdalpur', total: 1758, received: 1229, notGen: 525, ownerInvPending: 4, approved: 922, pending: 307, pendingPct: 24.98, approvePct: 75.02, finalStatusPct: 69.91 },
-            { cmp: 'Raipur', total: 1532, received: 1257, notGen: 243, ownerInvPending: 32, approved: 1127, pending: 130, pendingPct: 10.34, approvePct: 89.66, finalStatusPct: 82.05 },
-          ],
-          total: { cmp: 'Total', total: 7673, received: 5583, notGen: 2004, ownerInvPending: 86, approved: 4986, pending: 597, pendingPct: 10.69, approvePct: 89.31, finalStatusPct: 64.98 },
-          hasNotGen: true,
-          hasOwnerInv: true,
-        },
-        'Nov-2026': {
-          rows: [
-            { cmp: 'Ambikapur', total: 1704, received: 1633, notGen: 71, ownerInvPending: 0, approved: 1631, pending: 2, pendingPct: 0.12, approvePct: 99.88, finalStatusPct: 95.83 },
-            { cmp: 'Bilaspur', total: 1522, received: 1487, notGen: 35, ownerInvPending: 0, approved: 1478, pending: 9, pendingPct: 0.61, approvePct: 99.39, finalStatusPct: 97.70 },
-            { cmp: 'Durg Bhilainagar', total: 1157, received: 1146, notGen: 11, ownerInvPending: 0, approved: 1145, pending: 1, pendingPct: 0.09, approvePct: 99.91, finalStatusPct: 99.05 },
-            { cmp: 'Jagdalpur', total: 1753, received: 1726, notGen: 27, ownerInvPending: 0, approved: 1719, pending: 7, pendingPct: 0.41, approvePct: 99.59, finalStatusPct: 98.46 },
-            { cmp: 'Raipur', total: 1531, received: 1494, notGen: 38, ownerInvPending: 0, approved: 1482, pending: 12, pendingPct: 0.80, approvePct: 99.20, finalStatusPct: 97.58 },
-          ],
-          total: { cmp: 'Total', total: 7667, received: 7486, notGen: 182, ownerInvPending: 0, approved: 7455, pending: 31, pendingPct: 0.42, approvePct: 99.59, finalStatusPct: 97.64 },
-          hasNotGen: true,
-          hasOwnerInv: true,
-        },
-        'Oct-2026': {
-          rows: [
-            { cmp: 'Ambikapur', total: 1703, received: 1669, notGen: 34, ownerInvPending: 0, approved: 1652, pending: 17, pendingPct: 1.02, approvePct: 98.98 },
-            { cmp: 'Bilaspur', total: 1522, received: 1467, notGen: 55, ownerInvPending: 0, approved: 1458, pending: 9, pendingPct: 0.61, approvePct: 99.39 },
-            { cmp: 'Durg Bhilainagar', total: 1156, received: 1148, notGen: 8, ownerInvPending: 0, approved: 1147, pending: 1, pendingPct: 0.09, approvePct: 99.91 },
-            { cmp: 'Jagdalpur', total: 1752, received: 1727, notGen: 25, ownerInvPending: 0, approved: 1722, pending: 5, pendingPct: 0.29, approvePct: 99.71 },
-            { cmp: 'Raipur', total: 1532, received: 1496, notGen: 36, ownerInvPending: 0, approved: 1493, pending: 3, pendingPct: 0.20, approvePct: 99.80 },
-          ],
-          total: { cmp: 'Total', total: 7665, received: 7507, notGen: 158, ownerInvPending: 0, approved: 7472, pending: 35, pendingPct: 0.47, approvePct: 99.53, finalStatusPct: 97.94 },
-          hasNotGen: true,
-          hasOwnerInv: true,
-        },
-        'Sep-2026': {
-          rows: [
-            { cmp: 'Ambikapur', total: 1702, received: 1652, notGen: 50, ownerInvPending: 0, approved: 1636, pending: 16, pendingPct: 0.97, approvePct: 99.03 },
-            { cmp: 'Bilaspur', total: 1522, received: 1462, notGen: 60, ownerInvPending: 0, approved: 1447, pending: 15, pendingPct: 1.03, approvePct: 98.97 },
-            { cmp: 'Durg Bhilainagar', total: 1153, received: 1137, notGen: 16, ownerInvPending: 0, approved: 1135, pending: 2, pendingPct: 0.18, approvePct: 99.82 },
-            { cmp: 'Jagdalpur', total: 1747, received: 1733, notGen: 14, ownerInvPending: 0, approved: 1731, pending: 2, pendingPct: 0.12, approvePct: 99.88 },
-            { cmp: 'Raipur', total: 1520, received: 1479, notGen: 41, ownerInvPending: 0, approved: 1479, pending: 0, pendingPct: 0.00, approvePct: 100.00 },
-          ],
-          total: { cmp: 'Total', total: 7644, received: 7463, notGen: 181, ownerInvPending: 0, approved: 7428, pending: 35, pendingPct: 0.47, approvePct: 99.53, finalStatusPct: 97.63 },
-          hasNotGen: true,
-          hasOwnerInv: true,
-        },
-        'Aug-2026': {
-          rows: [
-            { cmp: 'Ambikapur', total: 1700, received: 1648, notGen: 52, ownerInvPending: 0, approved: 1632, pending: 16, pendingPct: 0.97, approvePct: 99.03 },
-            { cmp: 'Bilaspur', total: 1520, received: 1458, notGen: 62, ownerInvPending: 0, approved: 1445, pending: 13, pendingPct: 0.89, approvePct: 99.11 },
-            { cmp: 'Durg Bhilainagar', total: 1150, received: 1134, notGen: 16, ownerInvPending: 0, approved: 1131, pending: 3, pendingPct: 0.26, approvePct: 99.74 },
-            { cmp: 'Jagdalpur', total: 1744, received: 1728, notGen: 16, ownerInvPending: 0, approved: 1724, pending: 4, pendingPct: 0.23, approvePct: 99.77 },
-            { cmp: 'Raipur', total: 1518, received: 1476, notGen: 42, ownerInvPending: 0, approved: 1474, pending: 2, pendingPct: 0.14, approvePct: 99.86 },
-          ],
-          total: { cmp: 'Total', total: 7632, received: 7444, notGen: 188, ownerInvPending: 0, approved: 7406, pending: 38, pendingPct: 0.51, approvePct: 99.49, finalStatusPct: 97.54 },
-          hasNotGen: true,
-          hasOwnerInv: true,
-        },
-        'Jul-2026': {
-          rows: [
-            { cmp: 'Ambikapur', total: 1698, received: 1640, notGen: 58, ownerInvPending: 0, approved: 1622, pending: 18, pendingPct: 1.10, approvePct: 98.90 },
-            { cmp: 'Bilaspur', total: 1518, received: 1452, notGen: 66, ownerInvPending: 0, approved: 1438, pending: 14, pendingPct: 0.96, approvePct: 99.04 },
-            { cmp: 'Durg Bhilainagar', total: 1148, received: 1130, notGen: 18, ownerInvPending: 0, approved: 1127, pending: 3, pendingPct: 0.27, approvePct: 99.73 },
-            { cmp: 'Jagdalpur', total: 1740, received: 1720, notGen: 20, ownerInvPending: 0, approved: 1715, pending: 5, pendingPct: 0.29, approvePct: 99.71 },
-            { cmp: 'Raipur', total: 1515, received: 1470, notGen: 45, ownerInvPending: 0, approved: 1467, pending: 3, pendingPct: 0.20, approvePct: 99.80 },
-          ],
-          total: { cmp: 'Total', total: 7619, received: 7412, notGen: 207, ownerInvPending: 0, approved: 7369, pending: 43, pendingPct: 0.58, approvePct: 99.42, finalStatusPct: 97.28 },
-          hasNotGen: true,
-          hasOwnerInv: true,
-        },
-      };
-    }
-
-    const DEFAULT_MCN_ROWS = [
-      {
-        'Site ID': 'I-MP-RGRH-JCN-6000',
-        'SAP ID': '1000089',
-        'Type': 'JCN',
-        'Operator': 'RCOM',
-        'EB Category': 'EB_With_DG',
-        'CMP': 'Ambikapur',
-        'District': 'Raigarh',
-        'Site Name': 'Raigarh MCN',
-        'Technician': 'Tuleshwar Prasad Sahu',
-        'Contact': '9329737606',
-        'Nov': 'Received',
-        'Dec': 'Received',
-      },
-      {
-        'Site ID': 'I-MP-BLPR-JCN-6000',
-        'SAP ID': '1000113',
-        'Type': 'JCN',
-        'Operator': 'RCOM',
-        'EB Category': 'EB_With_DG',
-        'CMP': 'Bilaspur',
-        'District': 'Bilaspur',
-        'Site Name': 'MCN Bilaspur',
-        'Technician': 'Deendayal Singh Parmar',
-        'Contact': '9183389918',
-        'Nov': 'Received',
-        'Dec': 'Received',
-      },
-    ];
-
-    /*************************************************************************
-     * 2. APPLICATION STATE
-     *************************************************************************/
-    let state = {
-      selectedMonth: 'Dec-2026',
-      selectedCmp: 'All',
-      activeTab: 'overview',
-      summaryData: cloneDefaultSummary(),
-      mainSheetRows: [],
-      mainSheetHeaders: [],
-      mcnRows: DEFAULT_MCN_ROWS.map((r) => ({ ...r })),
-      mcnHeaders: Object.keys(DEFAULT_MCN_ROWS[0]),
-      mainPage: 1,
-      pageSize: 25,
-      mainSearch: '',
-      mainStatusFilter: 'All',
-    };
-
-    /*************************************************************************
-     * 3. UTILITY HELPERS & CSV EXPORT
-     *************************************************************************/
-    const fmtNum = (n) => (Number(n) || 0).toLocaleString('en-IN');
-    const fmtPct = (n) => `${(Number(n) || 0).toFixed(2)}%`;
-
-    function showToast(title, message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const colors = {
-        success: 'bg-emerald-900 text-white border-emerald-700',
-        info: 'bg-slate-900 text-white border-slate-700',
-        error: 'bg-rose-900 text-white border-rose-700',
-      };
-      const iconName = type === 'success' ? 'check-circle-2' : type === 'error' ? 'alert-circle' : 'info';
-
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto toast-animate flex items-start gap-3 px-4 py-3 rounded-xl border shadow-lg max-w-sm ${colors[type] || colors.info}`;
-      toast.innerHTML = `
-        <i data-lucide="${iconName}" class="w-4 h-4 mt-0.5 shrink-0 ${type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-rose-400' : 'text-indigo-400'}"></i>
-        <div class="text-xs leading-relaxed">
-          <div class="font-bold">${title}</div>
-          <div class="opacity-85">${message}</div>
-        </div>
-      `;
-      container.appendChild(toast);
-      lucide.createIcons();
-
-      setTimeout(() => {
-        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(10px)';
-        setTimeout(() => toast.remove(), 250);
-      }, 4200);
-    }
-
-    function downloadCSV(filename, rows) {
-      try {
-        if (!rows || !rows.length) {
-          showToast('Nothing to Export', 'No data rows available for CSV export.', 'info');
-          return;
-        }
-        const headers = Object.keys(rows[0]);
-        const csvLines = [
-          headers.map((h) => `"${String(h).replace(/"/g, '""')}"`).join(','),
-          ...rows.map((r) =>
-            headers.map((h) => `"${String(r[h] ?? '').replace(/"/g, '""')}"`).join(',')
-          ),
-        ];
-        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast('CSV Exported', `Saved as ${filename}`, 'success');
-      } catch (err) {
-        console.error('CSV export error:', err);
-        showToast('Export Failed', 'Unable to generate CSV file in this browser context.', 'error');
-      }
-    }
-
-    /*************************************************************************
-     * 4. RENDER FUNCTIONS FOR KPIs, INSIGHTS, MATRICES & TABLES
-     *************************************************************************/
-    function getActiveRow() {
-      const mData = state.summaryData[state.selectedMonth];
-      if (!mData) return null;
-      if (state.selectedCmp === 'All') return mData.total;
-      return mData.rows.find((r) => r.cmp.toLowerCase() === state.selectedCmp.toLowerCase()) || mData.total;
-    }
-
-    function statusBadgeHtml(pct) {
-      const val = Number(pct) || 0;
-      if (val >= 10) return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">${fmtPct(val)}</span>`;
-      if (val >= 2) return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${fmtPct(val)}</span>`;
-      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${fmtPct(val)}</span>`;
-    }
-
-    function renderKPIs() {
-      const mData = state.summaryData[state.selectedMonth];
-      const row = getActiveRow();
-      if (!row || !mData) return;
-      document.querySelectorAll('.currentMonthLabel').forEach((el) => {
-        el.textContent = state.selectedMonth;
-      });
-      const notGenVal = mData.hasNotGen && row.notGen !== undefined
-        ? Number(row.notGen) || 0
-        : Math.max(0, (Number(row.total) || 0) - (Number(row.received) || 0));
-      const ownerInvVal = Number(row.ownerInvPending) || 0;
-
-      const kpis = [
-        { label: 'Total Sites', value: fmtNum(row.total), icon: 'layers', color: 'text-slate-700', bg: 'bg-slate-100' },
-        { label: 'Bill Received', value: fmtNum(row.received), icon: 'inbox', color: 'text-blue-700', bg: 'bg-blue-50' },
-        { label: 'Bill Not Generated', value: fmtNum(notGenVal), icon: 'file-x-2', color: 'text-rose-700', bg: 'bg-rose-50' },
-        { label: 'Owner Inv. Pending', value: fmtNum(ownerInvVal), icon: 'file-warning', color: 'text-violet-700', bg: 'bg-violet-50' },
-        { label: 'IEM Approved', value: fmtNum(row.approved), icon: 'check-circle-2', color: 'text-emerald-700', bg: 'bg-emerald-50' },
-        { label: 'IEM Pending', value: fmtNum(row.pending), icon: 'clock', color: 'text-amber-700', bg: 'bg-amber-50' },
-        { label: 'Approval %', value: fmtPct(row.approvePct), icon: 'trending-up', color: 'text-emerald-700', bg: 'bg-emerald-50' },
-        { label: 'Pending %', value: fmtPct(row.pendingPct), icon: 'alert-circle', color: 'text-rose-700', bg: 'bg-rose-50' },
-      ];
-      document.getElementById('kpiGrid').innerHTML = kpis
-        .map(
-          (k) => `
-          <div class="bg-white rounded-2xl border border-slate-200/80 p-4 card-shadow card-shadow-hover">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-medium text-slate-500">${k.label}</span>
-              <div class="w-8 h-8 rounded-lg ${k.bg} ${k.color} flex items-center justify-center">
-                <i data-lucide="${k.icon}" class="w-4 h-4"></i>
-              </div>
-            </div>
-            <div class="text-xl sm:text-2xl font-extrabold tracking-tight ${k.color}">${k.value}</div>
-          </div>
-        `
-        )
-        .join('');
-    }
-
-    function renderSummaryTable() {
-      const mData = state.summaryData[state.selectedMonth];
-      if (!mData) return;
-
-      const head = document.getElementById('summaryTableHead');
-      const body = document.getElementById('summaryTableBody');
-
-      const headerDefs = [
-        { label: 'CMP / NAME', align: 'text-left', cls: 'bg-slate-900' },
-        { label: 'TOTAL SITES', align: 'text-right', cls: 'bg-slate-900' },
-        { label: 'BILL RECEIVED', align: 'text-right', cls: 'bg-blue-700' },
-        { label: 'BILL NOT GEN.', align: 'text-right', cls: 'bg-rose-700' },
-        { label: 'OWNER INV. PEN.', align: 'text-right', cls: 'bg-violet-700' },
-        { label: 'IEM APPROVED', align: 'text-right', cls: 'bg-emerald-700' },
-        { label: 'IEM PENDING', align: 'text-right', cls: 'bg-amber-700' },
-        { label: 'PENDING %', align: 'text-right', cls: 'bg-slate-900' },
-        { label: 'APPROVAL %', align: 'text-right', cls: 'bg-slate-900' },
-        { label: 'FINAL COMPLETION %', align: 'text-left', cls: 'bg-slate-900' },
-      ];
-
-      head.innerHTML = headerDefs
-        .map((h) => `<th class="px-2.5 py-3 ${h.align} ${h.cls} whitespace-nowrap">${h.label}</th>`)
-        .join('');
-
-      const rowsToRender =
-        state.selectedCmp === 'All'
-          ? [...mData.rows, mData.total]
-          : mData.rows.filter((r) => r.cmp.toLowerCase() === state.selectedCmp.toLowerCase());
-
-      body.innerHTML = rowsToRender
-        .map((r) => {
-          const isTotal = r.cmp === 'Total';
-          const notGenCount = mData.hasNotGen && r.notGen !== undefined
-            ? Number(r.notGen) || 0
-            : Math.max(0, (Number(r.total) || 0) - (Number(r.received) || 0));
-          const ownerInvCount = Number(r.ownerInvPending) || 0;
-          const finalPct = r.total > 0 ? (r.approved / r.total) * 100 : 0;
-          const barWidth = Math.max(0, Math.min(100, finalPct)).toFixed(1);
-
-          if (isTotal) {
-            return `
-              <tr class="bg-slate-900 text-white font-bold text-xs">
-                <td class="px-2.5 py-3 whitespace-nowrap">GRAND TOTAL (${mData.rows.length})</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap">${fmtNum(r.total)}</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-blue-300">${fmtNum(r.received)}</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-rose-300">${fmtNum(notGenCount)}</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-violet-300">${fmtNum(ownerInvCount)}</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-emerald-300">${fmtNum(r.approved)}</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-amber-300">${fmtNum(r.pending)}</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-amber-300">${r.pendingPct.toFixed(1)}%</td>
-                <td class="px-2.5 py-3 text-right whitespace-nowrap text-emerald-300">${r.approvePct.toFixed(1)}%</td>
-                <td class="px-2.5 py-3 whitespace-nowrap text-[11px]">${barWidth}% Final Done</td>
-              </tr>
-            `;
-          }
-
-          return `
-            <tr class="hover:bg-slate-50/80 transition-colors">
-              <td class="px-2.5 py-2.5 whitespace-nowrap font-bold text-slate-900">${r.cmp}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-slate-900">${fmtNum(r.total)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-blue-700 bg-blue-50/50">${fmtNum(r.received)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-rose-700 bg-rose-50/50">${fmtNum(notGenCount)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-violet-700 bg-violet-50/40">${fmtNum(ownerInvCount)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-emerald-700 bg-emerald-50/50">${fmtNum(r.approved)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-amber-700 bg-amber-50/50">${fmtNum(r.pending)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-amber-700">${r.pendingPct.toFixed(1)}%</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap font-semibold text-emerald-700">${r.approvePct.toFixed(1)}%</td>
-              <td class="px-2.5 py-2.5 whitespace-nowrap">
-                <div class="flex items-center gap-1.5 w-24">
-                  <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full bg-emerald-600 rounded-full" style="width: ${barWidth}%"></div>
-                  </div>
-                  <span class="text-[11px] font-bold text-slate-800 w-9 text-right">${barWidth}%</span>
+    <!-- Top Executive Header -->
+    <header class="bg-white/90 dark:bg-[#0A101E]/90 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+            <!-- Row 1: Title, Date Pill, Refresh & CSV Export -->
+            <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
+                                CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage
+                            </h1>
+                            <span id="header-date-range-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                01-12-2026 to 17-12-2026 (17 Days)
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                            5 Clusters (Ambikapur, Bilaspur, Durg Bhilainagar, Jagdalpur, Raipur) • Outage Min &amp; Avg. eNB Avail %
+                        </p>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-1.5">
+                            <span>Created by <strong class="font-semibold text-slate-700 dark:text-slate-200">Susan khan</strong></span>
+                            <span aria-hidden="true">•</span>
+                            <a href="mailto:susan.khan@ril.com" class="font-medium text-emerald-600 dark:text-emerald-400 hover:underline">susan.khan@ril.com</a>
+                        </p>
+                    </div>
                 </div>
-              </td>
-            </tr>
-          `;
-        })
-        .join('');
-    }
 
-    function renderOverviewInsights() {
-      const mData = state.summaryData[state.selectedMonth];
-      if (!mData) return;
+                <!-- Right Action Controls -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <button onclick="refreshDashboardData()" id="btn-refresh-data" title="Refresh data and view" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
 
-      const highest = [...mData.rows].sort((a, b) => b.pending - a.pending)[0];
-      const best = [...mData.rows].sort((a, b) => b.approvePct - a.approvePct)[0];
-      document.getElementById('insightsList').innerHTML = `
-        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-rose-50/70 border border-rose-100">
-          <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 mt-0.5 shrink-0"></i>
-          <div><strong>Highest Pendency:</strong> ${highest.cmp} leads with <span class="font-bold text-rose-700">${fmtNum(highest.pending)}</span> pending bills (${fmtPct(highest.pendingPct)}).</div>
+                    <button onclick="exportCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm shadow-emerald-600/20 active:scale-[0.99] transition-all cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span>Export CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Row 2: Quick Period & Cluster Filter Bar -->
+            <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 no-print">
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Cluster:</span>
+                    <button onclick="selectAllRegions()" id="filter-cluster-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        All 5 Clusters
+                    </button>
+                    <button onclick="spotlightCluster('Ambikapur')" id="filter-cluster-Ambikapur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Ambikapur
+                    </button>
+                    <button onclick="spotlightCluster('Bilaspur')" id="filter-cluster-Bilaspur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Bilaspur
+                    </button>
+                    <button onclick="spotlightCluster('Durg Bhilainagar')" id="filter-cluster-Durg Bhilainagar" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Durg Bhilainagar
+                    </button>
+                    <button onclick="spotlightCluster('Jagdalpur')" id="filter-cluster-Jagdalpur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Jagdalpur
+                    </button>
+                    <button onclick="spotlightCluster('Raipur')" id="filter-cluster-Raipur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Raipur
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 17 Days (01-12-2026 to 17-12-2026)</strong>
+                    </span>
+                    <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900/95 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                        <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                            All Days
+                        </button>
+                        <button onclick="setDateRange('week1')" id="btn-range-week1" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                            Week 1 (01–07 Dec)
+                        </button>
+                        <button onclick="setDateRange('week2')" id="btn-range-week2" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                            Week 2 (08–14 Dec)
+                        </button>
+                        <button onclick="setDateRange('week3')" id="btn-range-week3" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                            Week 3 (15-12–17-12)
+                        </button>
+                        <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                            Week 4 (22+ Dec)
+                        </button>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50/70 border border-emerald-100">
-          <i data-lucide="award" class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0"></i>
-          <div><strong>Top Approval Rate:</strong> ${best.cmp} achieved <span class="font-bold text-emerald-700">${fmtPct(best.approvePct)}</span> approval (${fmtNum(best.approved)} approved).</div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Non-blocking Status / Toast Banner -->
+        <div id="status-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
+            <svg id="status-banner-icon" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            </svg>
+            <span id="status-banner-text">Ready</span>
         </div>
-        <div class="flex items-start gap-2.5 p-3 rounded-xl bg-indigo-50/70 border border-indigo-100">
-          <i data-lucide="activity" class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0"></i>
-          <div><strong>Overall Completion:</strong> ${fmtNum(mData.total.approved)} of ${fmtNum(mData.total.received)} received bills are IEM approved (${fmtPct(mData.total.approvePct)}).</div>
+
+        <!-- =================================================================== -->
+        <!-- HERO KPI CARDS                                                      -->
+        <!-- =================================================================== -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <!-- KPI 1: Overall CMP Availability -->
+            <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
+                <div class="flex items-start justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overall CMP Availability</span>
+                        <div id="kpi-overall-avail" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">99.83% Avg</div>
+                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 3,18,438</div>
+                        <div class="mt-2">
+                            <span id="kpi-sla-badge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">SLA &lt; 99.85%</span>
+                        </div>
+                    </div>
+                    <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                        <svg class="w-16 h-16" viewBox="0 0 64 64">
+                            <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5.5" class="text-slate-200 dark:text-slate-800" />
+                            <circle id="ring-overall" cx="32" cy="32" r="26" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="55.54" class="radial-progress" />
+                        </svg>
+                        <span id="ring-overall-label" class="absolute text-[11px] font-extrabold text-slate-800 dark:text-slate-100 tabular-nums">99.8%</span>
+                    </div>
+                </div>
+                <div id="kpi-overall-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span>Target SLA: <strong class="text-slate-700 dark:text-slate-200">&ge; 99.85%</strong></span>
+                    <span>Status: <strong class="text-amber-600 dark:text-amber-400">Below SLA</strong></span>
+                </div>
+            </div>
+
+            <!-- KPI 2: Best Cluster -->
+            <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Best Performing Cluster</span>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Rank #1</span>
+                    </div>
+                    <div id="kpi-best-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Durg Bhilainagar</div>
+                    <div class="flex items-baseline justify-between gap-2 mt-1">
+                        <span id="kpi-best-avail" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">99.95% Avg</span>
+                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 13,949</span>
+                    </div>
+                </div>
+                <div id="kpi-best-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">17 Days</strong></span>
+                    <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">99.99%</strong></span>
+                </div>
+            </div>
+
+            <!-- KPI 3: Highest Outage / Lowest Avail -->
+            <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Highest Outage Cluster</span>
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-500/15 text-rose-700 dark:text-rose-300">Watchlist</span>
+                    </div>
+                    <div id="kpi-worst-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Jagdalpur</div>
+                    <div class="flex items-baseline justify-between gap-2 mt-1">
+                        <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.70% Avg</span>
+                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,34,784</span>
+                    </div>
+                </div>
+                <div id="kpi-worst-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">17 Days</strong></span>
+                    <span>Min: <strong class="text-rose-600 dark:text-rose-400">99.53%</strong></span>
+                </div>
+            </div>
+
+            <!-- KPI 4: Worst Outage Day -->
+            <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Peak Outage Day</span>
+                        <span id="kpi-worst-day-date" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-orange-500/15 text-orange-700 dark:text-orange-300 tabular-nums">05-12-2026</span>
+                    </div>
+                    <div class="flex items-baseline justify-between gap-2 mt-1">
+                        <span id="kpi-worst-day-outage" class="text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">26,471 min</span>
+                        <span id="kpi-worst-day-avg" class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">99.76% CMP Avg</span>
+                    </div>
+                    <div id="kpi-worst-day-jag" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 truncate tabular-nums">
+                        Jagdalpur 12,576 min / 99.53%
+                    </div>
+                </div>
+                <div id="kpi-worst-day-sub" class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    <span>Click row in matrix for details</span>
+                    <button onclick="openDailyDrawer('05-12-2026')" class="font-semibold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">Inspect</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- 5-CLUSTER SPOTLIGHT CARDS                                           -->
+        <!-- =================================================================== -->
+        <section class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Cluster Performance Spotlight</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Click any cluster card to cross-filter charts and highlight columns in the matrix</p>
+                </div>
+                <button onclick="selectAllRegions()" id="btn-reset-spotlight" class="hidden self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all cursor-pointer">
+                    Clear Cluster Spotlight
+                </button>
+            </div>
+            <div id="cluster-scorecards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- DUAL INTERACTIVE CHARTS                                             -->
+        <!-- =================================================================== -->
+        <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
+            <!-- Chart 1: Daily eNB Availability % Trajectory -->
+            <div class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Daily eNB Availability % Trajectory</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Cluster availability vs. Total Avg &amp; 99.85% SLA target</p>
+                    </div>
+                    <button onclick="toggleGrandTotalLine()" id="btn-toggle-gt" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
+                        Total Avg: ON
+                    </button>
+                </div>
+                <div id="avail-trend-chart-wrap" class="relative h-72 w-full">
+                    <canvas id="availTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Daily Sum of Overall Outage -->
+            <div class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white">Daily Sum of Overall Outage (Min)</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Cluster outage contribution across selected dates</p>
+                    </div>
+                    <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                        <button onclick="setOutageChartMode('stacked')" id="btn-outage-stacked" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                            Stacked
+                        </button>
+                        <button onclick="setOutageChartMode('grouped')" id="btn-outage-grouped" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                            Grouped
+                        </button>
+                    </div>
+                </div>
+                <div id="outage-daily-chart-wrap" class="relative h-72 w-full">
+                    <canvas id="outageDailyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- FULL CMP AVAILABILITY & OUTAGE MATRIX TABLE                         -->
+        <!-- =================================================================== -->
+        <section class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs space-y-4">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Full CMP Availability &amp; Outage Matrix</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Click column headers to sort &bull; Click any date row to open daily telemetry details</p>
+                </div>
+
+                <!-- View Mode Switcher: Availability % Only, Split View (Both), Outage Min Only -->
+                <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 no-print">
+                    <button onclick="setMatrixViewMode('avail')" id="btn-matrix-avail" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        Availability % Only
+                    </button>
+                    <button onclick="setMatrixViewMode('both')" id="btn-matrix-both" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Split View (Both)
+                    </button>
+                    <button onclick="setMatrixViewMode('outage')" id="btn-matrix-outage" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Outage Min Only
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Mode Summary Strip -->
+            <div id="matrix-mode-strip" class="grid grid-cols-1 gap-3 pt-1"></div>
+
+            <!-- Search & SLA Filter Bar -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+                <div class="relative w-full md:w-64">
+                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 17-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+                    </svg>
+                </div>
+
+                <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
+                    <button onclick="setSLAFilter('all')" id="pill-sla-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        All Days
+                    </button>
+                    <button onclick="setSLAFilter('high')" id="pill-sla-high" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        SLA &ge; 99.85%
+                    </button>
+                    <button onclick="setSLAFilter('low')" id="pill-sla-low" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        Below 99.85%
+                    </button>
+                    <button onclick="setSLAFilter('peakOutage')" id="pill-sla-peakOutage" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
+                        High Outage (&gt;19k)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Matrix Container -->
+            <div class="matrix-scroll-wrap rounded-xl border border-slate-200 dark:border-slate-800">
+                <table id="cmp-matrix-table" class="matrix-table mode-avail tabular-nums">
+                    <thead class="sticky top-0 z-10 bg-slate-50 dark:bg-slate-900/95 backdrop-blur-xs">
+                        <tr id="table-head-row"></tr>
+                    </thead>
+                    <tbody id="table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+                    <tfoot id="table-foot" class="sticky bottom-0 z-10 bg-slate-100/95 dark:bg-slate-900/95 border-t-2 border-slate-300 dark:border-slate-700"></tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER                            -->
+        <!-- =================================================================== -->
+        <div id="daily-drawer-backdrop" onclick="closeDailyDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
+            <div id="daily-drawer-panel" onclick="event.stopPropagation()" class="drawer-panel translate-x-full w-full max-w-md bg-white dark:bg-[#0E1629] h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between overflow-y-auto">
+                <div class="space-y-5">
+                    <div class="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Daily Telemetry Breakdown</span>
+                            <h3 id="drawer-date-title" class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5 tabular-nums">01-12-2026</h3>
+                        </div>
+                        <button onclick="closeDailyDrawer()" aria-label="Close daily telemetry drawer" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+                        </button>
+                    </div>
+
+                    <div id="drawer-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Cluster Metrics</div>
+                        <div id="drawer-cluster-list" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+                <div class="pt-4 mt-6 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+                    <button onclick="closeDailyDrawer()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                        Close Drawer
+                    </button>
+                </div>
+            </div>
         </div>
-      `;
-    }
+    </main>
 
-    function renderTrendTab() {
-      const scope = state.selectedCmp;
-      document.getElementById('trendCmpBadge').textContent = `Scope: ${scope === 'All' ? 'All CMPs' : scope}`;
-      document.getElementById('genMatrixBadge').textContent = `Scope: ${scope === 'All' ? 'All CMPs' : scope}`;
-      document.getElementById('notGenTableBadge').textContent = `Scope: ${scope === 'All' ? 'All CMPs' : scope}`;
-      document.getElementById('ownerInvTableBadge').textContent = `Scope: ${scope === 'All' ? 'All CMPs' : scope}`;
+    <!-- Footer -->
+    <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <div>
+            CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 17-12-2026)
+        </div>
+        <div class="font-medium text-slate-700 dark:text-slate-300">
+            Executive NOC Intelligence
+        </div>
+    </footer>
 
-      const series = MONTH_ORDER.map((m) => {
-        const md = state.summaryData[m];
-        if (!md) return { month: m, total: 0, received: 0, approved: 0, pending: 0, approvePct: 0, pendingPct: 0 };
-        const row =
-          scope === 'All'
-            ? md.total
-            : md.rows.find((r) => r.cmp.toLowerCase() === scope.toLowerCase()) || md.total;
-        return { month: m, ...row };
-      });
+    <script>
+        // =====================================================================
+        // 1. 17-DAY DATASET (01-12-2026 to 17-12-2026) & GRAND TOTALS
+        // =====================================================================
+        const RAW_DATA = [
+            {
+                date: "01-12-2026",
+                Ambikapur: { outage: 4231, avail: 99.82 },
+                Bilaspur: { outage: 2275, avail: 99.90 },
+                "Durg Bhilainagar": { outage: 453, avail: 99.97 },
+                Jagdalpur: { outage: 7072, avail: 99.73 },
+                Raipur: { outage: 2280, avail: 99.90 },
+                totalOutage: 16311,
+                totalAvail: 99.85
+            },
+            {
+                date: "02-12-2026",
+                Ambikapur: { outage: 4296, avail: 99.82 },
+                Bilaspur: { outage: 2015, avail: 99.91 },
+                "Durg Bhilainagar": { outage: 694, avail: 99.96 },
+                Jagdalpur: { outage: 9298, avail: 99.65 },
+                Raipur: { outage: 3335, avail: 99.85 },
+                totalOutage: 19639,
+                totalAvail: 99.82
+            },
+            {
+                date: "03-12-2026",
+                Ambikapur: { outage: 3872, avail: 99.84 },
+                Bilaspur: { outage: 2735, avail: 99.88 },
+                "Durg Bhilainagar": { outage: 1252, avail: 99.92 },
+                Jagdalpur: { outage: 7391, avail: 99.72 },
+                Raipur: { outage: 2920, avail: 99.87 },
+                totalOutage: 18169,
+                totalAvail: 99.84
+            },
+            {
+                date: "04-12-2026",
+                Ambikapur: { outage: 2692, avail: 99.89 },
+                Bilaspur: { outage: 2939, avail: 99.87 },
+                "Durg Bhilainagar": { outage: 881, avail: 99.94 },
+                Jagdalpur: { outage: 6890, avail: 99.74 },
+                Raipur: { outage: 1660, avail: 99.92 },
+                totalOutage: 15061,
+                totalAvail: 99.86
+            },
+            {
+                date: "05-12-2026",
+                Ambikapur: { outage: 5249, avail: 99.78 },
+                Bilaspur: { outage: 3599, avail: 99.85 },
+                "Durg Bhilainagar": { outage: 931, avail: 99.94 },
+                Jagdalpur: { outage: 12576, avail: 99.53 },
+                Raipur: { outage: 4116, avail: 99.81 },
+                totalOutage: 26471,
+                totalAvail: 99.76
+            },
+            {
+                date: "06-12-2026",
+                Ambikapur: { outage: 4570, avail: 99.81 },
+                Bilaspur: { outage: 2161, avail: 99.91 },
+                "Durg Bhilainagar": { outage: 937, avail: 99.94 },
+                Jagdalpur: { outage: 7266, avail: 99.73 },
+                Raipur: { outage: 3989, avail: 99.82 },
+                totalOutage: 18923,
+                totalAvail: 99.83
+            },
+            {
+                date: "07-12-2026",
+                Ambikapur: { outage: 4265, avail: 99.82 },
+                Bilaspur: { outage: 1829, avail: 99.92 },
+                "Durg Bhilainagar": { outage: 867, avail: 99.94 },
+                Jagdalpur: { outage: 5881, avail: 99.78 },
+                Raipur: { outage: 2704, avail: 99.88 },
+                totalOutage: 15546,
+                totalAvail: 99.86
+            },
+            {
+                date: "08-12-2026",
+                Ambikapur: { outage: 5861, avail: 99.76 },
+                Bilaspur: { outage: 4018, avail: 99.83 },
+                "Durg Bhilainagar": { outage: 600, avail: 99.96 },
+                Jagdalpur: { outage: 4808, avail: 99.82 },
+                Raipur: { outage: 3049, avail: 99.86 },
+                totalOutage: 18336,
+                totalAvail: 99.84
+            },
+            {
+                date: "09-12-2026",
+                Ambikapur: { outage: 4846, avail: 99.80 },
+                Bilaspur: { outage: 2027, avail: 99.91 },
+                "Durg Bhilainagar": { outage: 843, avail: 99.95 },
+                Jagdalpur: { outage: 6638, avail: 99.75 },
+                Raipur: { outage: 1972, avail: 99.91 },
+                totalOutage: 16325,
+                totalAvail: 99.85
+            },
+            {
+                date: "10-12-2026",
+                Ambikapur: { outage: 3620, avail: 99.85 },
+                Bilaspur: { outage: 1622, avail: 99.93 },
+                "Durg Bhilainagar": { outage: 1137, avail: 99.93 },
+                Jagdalpur: { outage: 8396, avail: 99.68 },
+                Raipur: { outage: 3327, avail: 99.85 },
+                totalOutage: 18101,
+                totalAvail: 99.84
+            },
+            {
+                date: "11-12-2026",
+                Ambikapur: { outage: 5254, avail: 99.78 },
+                Bilaspur: { outage: 2539, avail: 99.89 },
+                "Durg Bhilainagar": { outage: 1241, avail: 99.92 },
+                Jagdalpur: { outage: 8114, avail: 99.70 },
+                Raipur: { outage: 2484, avail: 99.89 },
+                totalOutage: 19632,
+                totalAvail: 99.82
+            },
+            {
+                date: "12-12-2026",
+                Ambikapur: { outage: 4661, avail: 99.81 },
+                Bilaspur: { outage: 2449, avail: 99.89 },
+                "Durg Bhilainagar": { outage: 553, avail: 99.96 },
+                Jagdalpur: { outage: 8741, avail: 99.67 },
+                Raipur: { outage: 2382, avail: 99.89 },
+                totalOutage: 18787,
+                totalAvail: 99.83
+            },
+            {
+                date: "13-12-2026",
+                Ambikapur: { outage: 5590, avail: 99.77 },
+                Bilaspur: { outage: 2252, avail: 99.90 },
+                "Durg Bhilainagar": { outage: 216, avail: 99.99 },
+                Jagdalpur: { outage: 9423, avail: 99.65 },
+                Raipur: { outage: 2472, avail: 99.89 },
+                totalOutage: 19953,
+                totalAvail: 99.82
+            },
+            {
+                date: "14-12-2026",
+                Ambikapur: { outage: 4212, avail: 99.82 },
+                Bilaspur: { outage: 1555, avail: 99.93 },
+                "Durg Bhilainagar": { outage: 394, avail: 99.97 },
+                Jagdalpur: { outage: 7543, avail: 99.72 },
+                Raipur: { outage: 3650, avail: 99.83 },
+                totalOutage: 17354,
+                totalAvail: 99.84
+            },
+            {
+                date: "15-12-2026",
+                Ambikapur: { outage: 5296, avail: 99.78 },
+                Bilaspur: { outage: 1967, avail: 99.92 },
+                "Durg Bhilainagar": { outage: 807, avail: 99.95 },
+                Jagdalpur: { outage: 7586, avail: 99.72 },
+                Raipur: { outage: 3079, avail: 99.86 },
+                totalOutage: 18736,
+                totalAvail: 99.83
+            },
+            {
+                date: "16-12-2026",
+                Ambikapur: { outage: 8371, avail: 99.65 },
+                Bilaspur: { outage: 1386, avail: 99.94 },
+                "Durg Bhilainagar": { outage: 1778, avail: 99.89 },
+                Jagdalpur: { outage: 6419, avail: 99.76 },
+                Raipur: { outage: 3865, avail: 99.82 },
+                totalOutage: 21819,
+                totalAvail: 99.80
+            },
+            {
+                date: "17-12-2026",
+                Ambikapur: { outage: 4946, avail: 99.79 },
+                Bilaspur: { outage: 1785, avail: 99.92 },
+                "Durg Bhilainagar": { outage: 365, avail: 99.98 },
+                Jagdalpur: { outage: 10742, avail: 99.60 },
+                Raipur: { outage: 1438, avail: 99.93 },
+                totalOutage: 19276,
+                totalAvail: 99.83
+            }
+        ];
 
-      document.getElementById('trendTableBody').innerHTML = series
-        .map(
-          (s) => `
-          <tr class="hover:bg-slate-50">
-            <td class="px-5 py-3 font-semibold text-slate-900">${s.month}</td>
-            <td class="px-4 py-3 text-right">${fmtNum(s.total)}</td>
-            <td class="px-4 py-3 text-right text-indigo-700 font-medium">${fmtNum(s.received)}</td>
-            <td class="px-4 py-3 text-right text-emerald-700 font-medium">${fmtNum(s.approved)}</td>
-            <td class="px-4 py-3 text-right font-semibold text-amber-700">${fmtNum(s.pending)}</td>
-            <td class="px-4 py-3 text-right text-emerald-700 font-medium">${fmtPct(s.approvePct)}</td>
-            <td class="px-4 py-3 text-right">${statusBadgeHtml(s.pendingPct)}</td>
-          </tr>
-        `
-        )
-        .join('');
+        const OFFICIAL_GRAND_TOTAL = {
+            Ambikapur: { outage: 81831, avail: 99.80 },
+            Bilaspur: { outage: 39152, avail: 99.90 },
+            "Durg Bhilainagar": { outage: 13949, avail: 99.95 },
+            Jagdalpur: { outage: 134784, avail: 99.70 },
+            Raipur: { outage: 48721, avail: 99.87 },
+            totalOutage: 318438,
+            totalAvail: 99.83
+        };
 
-      renderGenMatrixTable();
-      renderNotGenTable();
-      renderOwnerInvTable();
-    }
+        const SLA_TARGET = 99.85;
 
-    function getGenMatrixData() {
-      const scope = state.selectedCmp;
-      const cmpNames = scope === 'All' ? [...CMP_LIST, 'Total'] : [scope];
+        const CLUSTERS = [
+            { name: "Ambikapur", color: "#3b82f6" },
+            { name: "Bilaspur", color: "#8b5cf6" },
+            { name: "Durg Bhilainagar", color: "#10b981" },
+            { name: "Jagdalpur", color: "#f97316" },
+            { name: "Raipur", color: "#06b6d4" }
+        ];
 
-      return cmpNames.map((cmpName) => {
-        const isTotal = cmpName === 'Total';
-        const rowObj = { cmp: cmpName, isTotal, months: {} };
+        const ORDERED_CLUSTERS = CLUSTERS.map(c => c.name);
 
-        MONTH_ORDER.forEach((m) => {
-          const md = state.summaryData[m];
-          if (!md) {
-            rowObj.months[m] = { total: 0, gen: 0, notGen: 0, ownerInv: 0 };
-            return;
-          }
-          const rec = isTotal
-            ? md.total
-            : md.rows.find((r) => r.cmp.toLowerCase() === cmpName.toLowerCase());
-          const total = rec ? Number(rec.total) || 0 : 0;
-          const notGen = rec
-            ? (md.hasNotGen && rec.notGen !== undefined
-                ? Number(rec.notGen) || 0
-                : Math.max(0, total - (Number(rec.received) || 0)))
-            : 0;
-          const gen = Math.max(0, total - notGen);
-          const ownerInv = rec ? Number(rec.ownerInvPending) || 0 : 0;
-          rowObj.months[m] = { total, gen, notGen, ownerInv };
-        });
+        const state = {
+            dateRange: "all",
+            spotlightCluster: null,
+            outageChartMode: "stacked",
+            matrixViewMode: "avail",
+            slaFilter: "all",
+            sortCol: "date",
+            sortAsc: true,
+            showTotalAvgLine: true
+        };
 
-        return rowObj;
-      });
-    }
+        let availTrendChartInstance = null;
+        let outageDailyChartInstance = null;
+        let statusBannerTimer = null;
 
-    function renderGenMatrixTable() {
-      const body = document.getElementById('genMatrixTableBody');
-      if (!body) return;
-      const data = getGenMatrixData();
-
-      body.innerHTML = data
-        .map((row) => {
-          const cells = MONTH_ORDER.map((m, idx) => {
-            const val = row.months[m];
-            const borderCls = idx < MONTH_ORDER.length - 1 ? 'border-r border-slate-200' : '';
-            return `
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap">${fmtNum(val.total)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap text-emerald-700 font-medium">${fmtNum(val.gen)}</td>
-              <td class="px-2.5 py-2.5 text-right whitespace-nowrap ${val.notGen > 200 ? 'text-rose-600 font-semibold' : 'text-slate-600'} ${borderCls}">${fmtNum(val.notGen)}</td>
-            `;
-          }).join('');
-
-          return `
-            <tr class="${row.isTotal ? 'bg-slate-50 font-bold text-slate-900 border-t-2 border-slate-200' : 'hover:bg-slate-50/70 text-slate-700'} transition-colors">
-              <td class="px-4 py-2.5 whitespace-nowrap font-semibold text-slate-900 border-r border-slate-200">${row.cmp}</td>
-              ${cells}
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    // Renders CMP-wise Bill Not Generated counts across all months plus 6-month sum
-    function renderNotGenTable() {
-      const body = document.getElementById('notGenTableBody');
-      if (!body) return;
-      const matrixData = getGenMatrixData();
-
-      body.innerHTML = matrixData
-        .map((row) => {
-          let sixMonthSum = 0;
-          const cells = MONTH_ORDER.map((m) => {
-            const val = row.months[m];
-            const notGen = Number(val?.notGen) || 0;
-            const total = Number(val?.total) || 0;
-            sixMonthSum += notGen;
-            const pct = total > 0 ? ((notGen / total) * 100).toFixed(1) : '0.0';
-            const isDec = m === 'Dec-2026';
-
-            return `
-              <td class="px-4 py-2.5 text-right whitespace-nowrap ${isDec ? 'bg-rose-50/40' : ''}">
-                <span class="font-semibold ${notGen > 200 ? 'text-rose-700' : 'text-slate-800'}">${fmtNum(notGen)}</span>
-                <span class="block text-[10px] text-slate-400">${pct}%</span>
-              </td>
-            `;
-          }).join('');
-
-          return `
-            <tr class="${row.isTotal ? 'bg-slate-50 font-bold text-slate-900 border-t-2 border-slate-200' : 'hover:bg-slate-50/70 text-slate-700'} transition-colors">
-              <td class="px-4 py-2.5 whitespace-nowrap font-semibold text-slate-900">${row.cmp}</td>
-              ${cells}
-              <td class="px-4 py-2.5 text-right whitespace-nowrap font-bold text-rose-700">${fmtNum(sixMonthSum)}</td>
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    // Renders CMP-wise Owner Invoice Pending counts across Jul–Dec 2026 plus 6-month total
-    function renderOwnerInvTable() {
-      const body = document.getElementById('ownerInvTableBody');
-      if (!body) return;
-      const matrixData = getGenMatrixData();
-
-      body.innerHTML = matrixData
-        .map((row) => {
-          let sixMonthSum = 0;
-          const cells = MONTH_ORDER.map((m) => {
-            const val = row.months[m];
-            const ownerInv = Number(val?.ownerInv) || 0;
-            const total = Number(val?.total) || 0;
-            sixMonthSum += ownerInv;
-            const pct = total > 0 ? ((ownerInv / total) * 100).toFixed(2) : '0.00';
-            const isDec = m === 'Dec-2026';
-
-            return `
-              <td class="px-4 py-2.5 text-right whitespace-nowrap ${isDec ? 'bg-violet-50/40' : ''}">
-                <span class="font-semibold ${ownerInv > 0 ? 'text-violet-700' : 'text-slate-700'}">${fmtNum(ownerInv)}</span>
-                <span class="block text-[10px] text-slate-400">${pct}%</span>
-              </td>
-            `;
-          }).join('');
-
-          return `
-            <tr class="${row.isTotal ? 'bg-slate-50 font-bold text-slate-900 border-t-2 border-slate-200' : 'hover:bg-slate-50/70 text-slate-700'} transition-colors">
-              <td class="px-4 py-2.5 whitespace-nowrap font-semibold text-slate-900">${row.cmp}</td>
-              ${cells}
-              <td class="px-4 py-2.5 text-right whitespace-nowrap font-bold text-violet-700">${fmtNum(sixMonthSum)}</td>
-            </tr>
-          `;
-        })
-        .join('');
-    }
-
-    function getFilteredMainRows() {
-      const q = state.mainSearch.trim().toLowerCase();
-      const cmp = state.selectedCmp.toLowerCase();
-      const st = state.mainStatusFilter.toLowerCase();
-
-      return state.mainSheetRows.filter((row) => {
-        const valuesStr = Object.values(row).join(' ').toLowerCase();
-        if (q && !valuesStr.includes(q)) return false;
-        if (cmp !== 'all' && !valuesStr.includes(cmp)) return false;
-        if (st !== 'all' && !valuesStr.includes(st)) return false;
-        return true;
-      });
-    }
-
-    function renderMainSheetTab() {
-      const badge = document.getElementById('mainSheetCountBadge');
-      badge.textContent = fmtNum(state.mainSheetRows.length);
-
-      const emptyEl = document.getElementById('mainSheetEmptyState');
-      const wrapEl = document.getElementById('mainSheetTableWrapper');
-
-      if (!state.mainSheetRows.length) {
-        emptyEl.classList.remove('hidden');
-        wrapEl.classList.add('hidden');
-        return;
-      }
-      emptyEl.classList.add('hidden');
-      wrapEl.classList.remove('hidden');
-
-      const filtered = getFilteredMainRows();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
-      if (state.mainPage > totalPages) state.mainPage = totalPages;
-
-      const startIdx = (state.mainPage - 1) * state.pageSize;
-      const pageRows = filtered.slice(startIdx, startIdx + state.pageSize);
-      const headers = state.mainSheetHeaders.slice(0, 14);
-
-      document.getElementById('mainSheetHead').innerHTML = `<tr>${headers
-        .map((h) => `<th class="px-3.5 py-2.5 whitespace-nowrap">${h}</th>`)
-        .join('')}</tr>`;
-
-      document.getElementById('mainSheetBody').innerHTML = pageRows.length
-        ? pageRows
-            .map(
-              (r) => `<tr class="hover:bg-slate-50">${headers
-                .map((h) => `<td class="px-3.5 py-2 whitespace-nowrap text-slate-700">${r[h] ?? ''}</td>`)
-                .join('')}</tr>`
-            )
-            .join('')
-        : `<tr><td colspan="${headers.length}" class="py-10 text-center text-slate-500">No matching records found.</td></tr>`;
-
-      document.getElementById('mainPaginationInfo').textContent = filtered.length
-        ? `Showing ${fmtNum(startIdx + 1)}–${fmtNum(Math.min(startIdx + state.pageSize, filtered.length))} of ${fmtNum(filtered.length)} records`
-        : 'Showing 0 of 0 records';
-      document.getElementById('pageIndicator').textContent = `Page ${state.mainPage} / ${totalPages}`;
-      document.getElementById('prevPageBtn').disabled = state.mainPage <= 1;
-      document.getElementById('nextPageBtn').disabled = state.mainPage >= totalPages;
-    }
-
-    function renderMcnTab() {
-      document.getElementById('mcnCountBadge').textContent = state.mcnRows.length;
-      const headers = state.mcnHeaders;
-      document.getElementById('mcnTableHead').innerHTML = `<tr>${headers
-        .map((h) => `<th class="px-4 py-3 whitespace-nowrap">${h}</th>`)
-        .join('')}</tr>`;
-
-      document.getElementById('mcnTableBody').innerHTML = state.mcnRows
-        .map(
-          (r) => `<tr class="hover:bg-slate-50">${headers
-            .map((h) => {
-              const val = String(r[h] ?? '');
-              if (val.toLowerCase() === 'received') {
-                return `<td class="px-4 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${val}</span></td>`;
-              }
-              if (val.toLowerCase().includes('pending')) {
-                return `<td class="px-4 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">${val}</span></td>`;
-              }
-              return `<td class="px-4 py-3 whitespace-nowrap text-slate-700">${val}</td>`;
-            })
-            .join('')}</tr>`
-        )
-        .join('');
-    }
-
-    function renderAll() {
-      renderKPIs();
-      renderOverviewInsights();
-      renderSummaryTable();
-      renderTrendTab();
-      renderMainSheetTab();
-      renderMcnTab();
-      lucide.createIcons();
-    }
-
-    function resetToDefault() {
-      state.selectedMonth = 'Dec-2026';
-      state.selectedCmp = 'All';
-      state.summaryData = cloneDefaultSummary();
-      state.mainSheetRows = [];
-      state.mainSheetHeaders = [];
-      state.mcnRows = DEFAULT_MCN_ROWS.map((r) => ({ ...r }));
-      state.mcnHeaders = Object.keys(DEFAULT_MCN_ROWS[0]);
-      state.mainPage = 1;
-      state.mainSearch = '';
-      state.mainStatusFilter = 'All';
-
-      document.getElementById('cmpFilter').value = 'All';
-      document.getElementById('mainSearchInput').value = '';
-      document.getElementById('mainStatusFilter').value = 'All';
-      document.getElementById('mainSheetSubtitle').textContent =
-        'Upload your Excel workbook to explore, search, and filter all Main Sheet records.';
-      document.getElementById('mcnStatusSummary').textContent = '2 MCN Rows Loaded';
-      const sourceEl = document.getElementById('sourceFileName');
-      if (sourceEl) sourceEl.textContent = 'Billpro vs IEM Bill Pendency status on date_5.xlsx';
-      const lastUpdatedEl = document.getElementById('lastUpdatedTime');
-      if (lastUpdatedEl) lastUpdatedEl.textContent = 'Default Pre-loaded Snapshot (date_5 · Dec-2026)';
-
-      document.querySelectorAll('.month-pill').forEach((p) => {
-        const isActive = p.dataset.month === state.selectedMonth;
-        p.className = isActive
-          ? 'month-pill px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm cursor-pointer'
-          : 'month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-      });
-
-      renderAll();
-      showToast('Reset Complete', 'Dashboard restored to default snapshot.', 'info');
-    }
-
-    /*************************************************************************
-     * 6. EVENT LISTENERS & INITIALIZATION
-     *************************************************************************/
-    document.addEventListener('DOMContentLoaded', () => {
-      // Tab switching
-      document.querySelectorAll('.tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          state.activeTab = target;
-
-          document.querySelectorAll('.tab-btn').forEach((b) => {
-            b.className = 'tab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100 cursor-pointer';
-          });
-          btn.className = 'tab-btn active-tab inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white shadow-sm cursor-pointer';
-
-          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
-          document.getElementById(`tab-${target}`).classList.remove('hidden');
-
-          if (target === 'trend') renderTrendTab();
-        });
-      });
-
-      // Month selector pills
-      document.querySelectorAll('.month-pill').forEach((pill) => {
-        pill.addEventListener('click', () => {
-          state.selectedMonth = pill.dataset.month;
-          document.querySelectorAll('.month-pill').forEach((p) => {
-            p.className = 'month-pill px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-all cursor-pointer';
-          });
-          pill.className = 'month-pill px-2.5 py-1 rounded-md text-xs font-semibold transition-all bg-white text-indigo-700 shadow-sm cursor-pointer';
-          renderAll();
-        });
-      });
-
-      // CMP filter dropdown
-      document.getElementById('cmpFilter').addEventListener('change', (e) => {
-        state.selectedCmp = e.target.value;
-        state.mainPage = 1;
-        renderAll();
-      });
-
-      // Reset Default button
-      document.getElementById('resetDefaultBtn').addEventListener('click', resetToDefault);
-
-      // Main Sheet search, filter, pagination
-      document.getElementById('mainSearchInput').addEventListener('input', (e) => {
-        state.mainSearch = e.target.value;
-        state.mainPage = 1;
-        renderMainSheetTab();
-      });
-      document.getElementById('mainStatusFilter').addEventListener('change', (e) => {
-        state.mainStatusFilter = e.target.value;
-        state.mainPage = 1;
-        renderMainSheetTab();
-      });
-      document.getElementById('prevPageBtn').addEventListener('click', () => {
-        if (state.mainPage > 1) {
-          state.mainPage--;
-          renderMainSheetTab();
+        function isDarkMode() {
+            return document.documentElement.classList.contains("dark");
         }
-      });
-      document.getElementById('nextPageBtn').addEventListener('click', () => {
-        state.mainPage++;
-        renderMainSheetTab();
-      });
 
-      // Export CSV buttons
-      const exportSummary = () => {
-        const mData = state.summaryData[state.selectedMonth];
-        downloadCSV(`Billpro_IEM_Summary_${state.selectedMonth}.csv`, [...mData.rows, mData.total]);
-      };
-      document.getElementById('exportCsvBtn').addEventListener('click', exportSummary);
-      document.getElementById('exportTableCsvBtn').addEventListener('click', exportSummary);
-      document.getElementById('exportMainCsvBtn').addEventListener('click', () => {
-        downloadCSV(`Billpro_IEM_MainSheet_Filtered.csv`, getFilteredMainRows());
-      });
-      document.getElementById('exportGenMatrixCsvBtn').addEventListener('click', () => {
-        const matrixRows = getGenMatrixData().map((r) => {
-          const flat = { CMP: r.cmp };
-          MONTH_ORDER.forEach((m) => {
-            flat[`${m} Total`] = r.months[m].total;
-            flat[`${m} Generated`] = r.months[m].gen;
-            flat[`${m} Not Generated`] = r.months[m].notGen;
-          });
-          return flat;
-        });
-        downloadCSV('Billpro_IEM_Generated_vs_NotGenerated_Matrix.csv', matrixRows);
-      });
-      document.getElementById('exportNotGenCsvBtn').addEventListener('click', () => {
-        const notGenRows = getGenMatrixData().map((r) => {
-          const flat = { CMP: r.cmp };
-          let sixMonthTotal = 0;
-          MONTH_ORDER.forEach((m) => {
-            const val = Number(r.months[m].notGen) || 0;
-            sixMonthTotal += val;
-            flat[`${m} Not Generated`] = val;
-          });
-          flat['6M Total Not Generated'] = sixMonthTotal;
-          return flat;
-        });
-        downloadCSV('Billpro_IEM_MonthWise_Bill_Not_Generated.csv', notGenRows);
-      });
-      document.getElementById('exportOwnerInvCsvBtn').addEventListener('click', () => {
-        const ownerInvRows = getGenMatrixData().map((r) => {
-          const flat = { CMP: r.cmp };
-          let sixMonthTotal = 0;
-          MONTH_ORDER.forEach((m) => {
-            const val = Number(r.months[m].ownerInv) || 0;
-            sixMonthTotal += val;
-            flat[`${m} Owner Inv. Pending`] = val;
-          });
-          flat['6M Total Owner Inv. Pending'] = sixMonthTotal;
-          return flat;
-        });
-        downloadCSV('Billpro_IEM_MonthWise_Owner_Invoice_Pending.csv', ownerInvRows);
-      });
+        function formatInt(val) {
+            const num = Number(val);
+            if (!Number.isFinite(num)) return "0";
+            return Math.round(num).toLocaleString("en-IN");
+        }
 
-      // Initial render
-      renderAll();
-    });
-  </script>
+        function showStatusBanner(message, isError = false) {
+            const banner = document.getElementById("status-banner");
+            const textEl = document.getElementById("status-banner-text");
+            const iconEl = document.getElementById("status-banner-icon");
+            if (!banner || !textEl) return;
+
+            textEl.textContent = message;
+            if (iconEl) {
+                iconEl.setAttribute("class", isError ? "w-4 h-4 text-rose-400 shrink-0" : "w-4 h-4 text-emerald-400 shrink-0");
+            }
+            banner.classList.remove("hidden");
+
+            if (statusBannerTimer) clearTimeout(statusBannerTimer);
+            statusBannerTimer = setTimeout(() => {
+                banner.classList.add("hidden");
+            }, 3500);
+        }
+
+        function getSLATier(avail) {
+            const v = Number(avail) || 0;
+            if (v >= 99.95) {
+                return {
+                    shortLabel: "SLA+",
+                    bgHex: "#38a169",
+                    badgeStyle: "background-color: #38a169; color: #ffffff; font-weight: 700;"
+                };
+            }
+            if (v >= 99.90) {
+                return {
+                    shortLabel: "OPT",
+                    bgHex: "#68d391",
+                    badgeStyle: "background-color: #68d391; color: #064e3b; font-weight: 700;"
+                };
+            }
+            if (v >= 99.85) {
+                return {
+                    shortLabel: "OK",
+                    bgHex: "#c6f6d5",
+                    badgeStyle: "background-color: #c6f6d5; color: #065f46; font-weight: 700;"
+                };
+            }
+            if (v >= 99.80) {
+                return {
+                    shortLabel: "WARN",
+                    bgHex: "#eab308",
+                    badgeStyle: "background-color: #fefcbf; color: #713f12; font-weight: 700;"
+                };
+            }
+            if (v >= 99.65) {
+                return {
+                    shortLabel: "DIP",
+                    bgHex: "#f97316",
+                    badgeStyle: "background-color: #fbd38d; color: #7c2d12; font-weight: 700;"
+                };
+            }
+            return {
+                shortLabel: "CRIT",
+                bgHex: "#ef4444",
+                badgeStyle: "background-color: #fc8181; color: #7f1d1d; font-weight: 800;"
+            };
+        }
+
+        function getOutageIntensityStyle(val, maxRef = 13000) {
+            const num = Number(val) || 0;
+            const ratio = Math.max(0, Math.min(1, num / maxRef));
+            const barWidth = `${Math.max(8, Math.round(ratio * 100))}%`;
+            if (ratio >= 0.7) {
+                return {
+                    style: "background-color: rgba(245, 158, 11, 0.24);",
+                    textClass: "font-extrabold text-amber-800 dark:text-amber-200",
+                    barWidth
+                };
+            }
+            if (ratio >= 0.35) {
+                return {
+                    style: "background-color: rgba(245, 158, 11, 0.14);",
+                    textClass: "font-semibold text-amber-700 dark:text-amber-300",
+                    barWidth
+                };
+            }
+            return {
+                style: "background-color: rgba(245, 158, 11, 0.06);",
+                textClass: "font-medium text-slate-700 dark:text-slate-300",
+                barWidth
+            };
+        }
+
+        let activeDataset = RAW_DATA.map(r => ({
+            date: r.date,
+            Ambikapur: { ...r.Ambikapur },
+            Bilaspur: { ...r.Bilaspur },
+            "Durg Bhilainagar": { ...r["Durg Bhilainagar"] },
+            Jagdalpur: { ...r.Jagdalpur },
+            Raipur: { ...r.Raipur },
+            totalOutage: r.totalOutage,
+            totalAvail: r.totalAvail
+        }));
+
+        function computeGrandTotalFromRows(rows) {
+            const clusters = {};
+            ORDERED_CLUSTERS.forEach(c => {
+                const sumOut = rows.reduce((acc, r) => acc + (Number(r?.[c]?.outage) || 0), 0);
+                const avgAv = rows.length
+                    ? Number((rows.reduce((acc, r) => acc + (Number(r?.[c]?.avail) || 0), 0) / rows.length).toFixed(2))
+                    : 0;
+                clusters[c] = { outage: sumOut, avail: avgAv };
+            });
+            const totalOutage = rows.reduce((acc, r) => acc + (Number(r?.totalOutage) || 0), 0);
+            const totalAvail = rows.length
+                ? Number((rows.reduce((acc, r) => acc + (Number(r?.totalAvail) || 0), 0) / rows.length).toFixed(2))
+                : 0;
+            return { ...clusters, totalOutage, totalAvail };
+        }
+
+        function getDateSortKey(dateStr) {
+            const parts = String(dateStr || "").trim().split(/[-/]/);
+            if (parts.length === 3) {
+                const dd = parts[0].padStart(2, "0");
+                const mm = parts[1].padStart(2, "0");
+                const yyyy = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
+                const numericKey = Number(`${yyyy}${mm}${dd}`);
+                if (Number.isFinite(numericKey)) return numericKey;
+            }
+            return Number.MAX_SAFE_INTEGER;
+        }
+
+        function syncWeekRangeButtons() {
+            const totalDays = Array.isArray(activeDataset) ? activeDataset.length : 0;
+            const w3Btn = document.getElementById("btn-range-week3");
+            const w4Btn = document.getElementById("btn-range-week4");
+
+            const hasWeek3 = totalDays > 14;
+            const hasWeek4 = totalDays > 21;
+
+            if (w3Btn) {
+                w3Btn.classList.toggle("hidden", !hasWeek3);
+                if (hasWeek3 && activeDataset[14]) {
+                    const startLabel = activeDataset[14].date.slice(0, 5);
+                    const endRow = activeDataset[Math.min(20, totalDays - 1)] || activeDataset[14];
+                    const endLabel = endRow.date.slice(0, 5);
+                    w3Btn.textContent = startLabel === endLabel
+                        ? `Week 3 (${startLabel})`
+                        : `Week 3 (${startLabel}–${endLabel})`;
+                }
+            }
+
+            if (w4Btn) {
+                w4Btn.classList.toggle("hidden", !hasWeek4);
+                if (hasWeek4 && activeDataset[21]) {
+                    const startLabel = activeDataset[21].date.slice(0, 5);
+                    const endLabel = activeDataset[totalDays - 1].date.slice(0, 5);
+                    w4Btn.textContent = `Week 4 (${startLabel}–${endLabel})`;
+                }
+            }
+
+            if ((state.dateRange === "week3" && !hasWeek3) || (state.dateRange === "week4" && !hasWeek4)) {
+                state.dateRange = "all";
+            }
+        }
+
+        function refreshPeriodHeaderLabel(dataset) {
+            const labelEl = document.getElementById("active-period-label");
+            const headerPillEl = document.getElementById("header-date-range-pill");
+
+            syncWeekRangeButtons();
+            const fullRows = Array.isArray(activeDataset) && activeDataset.length > 0 ? activeDataset : [];
+            if (headerPillEl) {
+                const pillText = fullRows.length > 0
+                    ? `${fullRows[0].date} to ${fullRows[fullRows.length - 1].date} (${fullRows.length} Days)`
+                    : "No Data Loaded";
+                headerPillEl.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                    ${pillText}
+                `;
+            }
+
+            if (!labelEl) return;
+
+            const activeRows = Array.isArray(dataset) && dataset.length > 0 ? dataset : activeDataset;
+            if (!activeRows || activeRows.length === 0) {
+                labelEl.textContent = "No Data Loaded";
+                return;
+            }
+
+            const firstDate = activeRows[0].date;
+            const lastDate = activeRows[activeRows.length - 1].date;
+            if (state.dateRange === "all") {
+                labelEl.textContent = `All ${activeRows.length} Days (${firstDate} to ${lastDate})`;
+            } else if (state.dateRange === "week1") {
+                labelEl.textContent = `Week 1 (${firstDate} to ${lastDate})`;
+            } else if (state.dateRange === "week2") {
+                labelEl.textContent = `Week 2 (${firstDate} to ${lastDate})`;
+            } else if (state.dateRange === "week3") {
+                labelEl.textContent = `Week 3 (${firstDate} to ${lastDate})`;
+            } else {
+                labelEl.textContent = `Week 4 (${firstDate} to ${lastDate})`;
+            }
+        }
+
+        function getFilteredDataset() {
+            try {
+                if (!Array.isArray(activeDataset) || activeDataset.length === 0) return [];
+                if (state.dateRange === "week1") return activeDataset.slice(0, 7);
+                if (state.dateRange === "week2") return activeDataset.slice(7, 14);
+                if (state.dateRange === "week3") return activeDataset.slice(14, 21);
+                if (state.dateRange === "week4") return activeDataset.slice(21);
+                return activeDataset;
+            } catch (err) {
+                console.error("Error filtering dataset:", err);
+                return activeDataset || [];
+            }
+        }
+
+        function computePeriodSummary(dataset) {
+            if (!Array.isArray(dataset) || dataset.length === 0) {
+                return {
+                    clusters: {
+                        Ambikapur: { outage: 0, avail: 0 },
+                        Bilaspur: { outage: 0, avail: 0 },
+                        "Durg Bhilainagar": { outage: 0, avail: 0 },
+                        Jagdalpur: { outage: 0, avail: 0 },
+                        Raipur: { outage: 0, avail: 0 }
+                    },
+                    totalOutage: 0,
+                    totalAvail: 0
+                };
+            }
+
+            if (state.dateRange === "all" && dataset.length === RAW_DATA.length) {
+                return {
+                    clusters: {
+                        Ambikapur: { ...OFFICIAL_GRAND_TOTAL.Ambikapur },
+                        Bilaspur: { ...OFFICIAL_GRAND_TOTAL.Bilaspur },
+                        "Durg Bhilainagar": { ...OFFICIAL_GRAND_TOTAL["Durg Bhilainagar"] },
+                        Jagdalpur: { ...OFFICIAL_GRAND_TOTAL.Jagdalpur },
+                        Raipur: { ...OFFICIAL_GRAND_TOTAL.Raipur }
+                    },
+                    totalOutage: OFFICIAL_GRAND_TOTAL.totalOutage,
+                    totalAvail: OFFICIAL_GRAND_TOTAL.totalAvail
+                };
+            }
+
+            const computed = computeGrandTotalFromRows(dataset);
+            const clusters = {};
+            ORDERED_CLUSTERS.forEach(c => {
+                clusters[c] = { ...computed[c] };
+            });
+
+            return {
+                clusters,
+                totalOutage: computed.totalOutage,
+                totalAvail: computed.totalAvail
+            };
+        }
+
+        // =====================================================================
+        // 3. HEADER INTERACTIONS (PERIOD, CLUSTER FILTER, REFRESH, CSV)
+        // =====================================================================
+        function refreshDashboardData() {
+            try {
+                state.spotlightCluster = null;
+                state.slaFilter = "all";
+                state.sortCol = "date";
+                state.sortAsc = true;
+                const searchEl = document.getElementById("table-search");
+                if (searchEl) searchEl.value = "";
+                setSLAFilter("all");
+                setDateRange("all");
+                showStatusBanner("Dashboard refreshed.");
+            } catch (err) {
+                console.error("Refresh error:", err);
+                showStatusBanner("Could not refresh dashboard.", true);
+            }
+        }
+
+        function updateClusterFilterButtons() {
+            const allBtn = document.getElementById("filter-cluster-all");
+            if (allBtn) {
+                allBtn.className = !state.spotlightCluster
+                    ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-600 text-white shadow-xs"
+                    : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+            }
+
+            ORDERED_CLUSTERS.forEach(cName => {
+                const btn = document.getElementById(`filter-cluster-${cName}`);
+                if (!btn) return;
+                const active = state.spotlightCluster === cName;
+                btn.className = active
+                    ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40"
+                    : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+            });
+        }
+
+        function setDateRange(range) {
+            syncWeekRangeButtons();
+            state.dateRange = range;
+            refreshPeriodHeaderLabel(getFilteredDataset());
+
+            ["all", "week1", "week2", "week3", "week4"].forEach(r => {
+                const btn = document.getElementById(`btn-range-${r}`);
+                if (!btn) return;
+                if (r === range) {
+                    btn.className = `${btn.classList.contains("hidden") ? "hidden " : ""}px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs`;
+                } else {
+                    btn.className = `${btn.classList.contains("hidden") ? "hidden " : ""}px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white`;
+                }
+            });
+            updateDashboard();
+        }
+
+        function setOutageChartMode(mode) {
+            state.outageChartMode = mode;
+            ["stacked", "grouped"].forEach(m => {
+                const btn = document.getElementById(`btn-outage-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+                }
+            });
+            renderCharts();
+        }
+
+        function setMatrixViewMode(mode) {
+            state.matrixViewMode = mode;
+            const tableEl = document.getElementById("cmp-matrix-table");
+            if (tableEl) {
+                tableEl.classList.remove("mode-avail", "mode-both", "mode-outage");
+                tableEl.classList.add(`mode-${mode}`);
+            }
+            ["avail", "both", "outage"].forEach(m => {
+                const btn = document.getElementById(`btn-matrix-${m}`);
+                if (!btn) return;
+                if (m === mode) {
+                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+                }
+            });
+            renderTable();
+        }
+
+        function setSLAFilter(filterVal) {
+            state.slaFilter = filterVal;
+            ["all", "high", "low", "peakOutage"].forEach(f => {
+                const btn = document.getElementById(`pill-sla-${f}`);
+                if (!btn) return;
+                if (f === filterVal) {
+                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer";
+                } else {
+                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer";
+                }
+            });
+            renderTable();
+        }
+
+        function spotlightCluster(clusterName) {
+            if (state.spotlightCluster === clusterName) {
+                selectAllRegions();
+            } else {
+                state.spotlightCluster = clusterName;
+                updateDashboard();
+            }
+        }
+
+        function selectAllRegions() {
+            state.spotlightCluster = null;
+            updateDashboard();
+        }
+
+        function toggleGrandTotalLine() {
+            state.showTotalAvgLine = !state.showTotalAvgLine;
+            const btn = document.getElementById("btn-toggle-gt");
+            if (btn) btn.textContent = state.showTotalAvgLine ? "Total Avg: ON" : "Total Avg: OFF";
+            renderCharts();
+        }
+
+        // =====================================================================
+        // 4. HERO KPI CARDS
+        // =====================================================================
+        function setRadialGauge(circleId, percentageFilled) {
+            const el = document.getElementById(circleId);
+            if (!el) return;
+            const circumference = 2 * Math.PI * 26;
+            const clamped = Math.max(5, Math.min(100, Number(percentageFilled) || 0));
+            const offset = circumference - (clamped / 100) * circumference;
+            el.style.strokeDashoffset = offset.toFixed(2);
+        }
+
+        function updateKPICards() {
+            try {
+                const dataset = getFilteredDataset();
+                const summary = computePeriodSummary(dataset);
+                const isSLAOk = summary.totalAvail >= SLA_TARGET;
+
+                document.getElementById("kpi-overall-avail").textContent = `${summary.totalAvail.toFixed(2)}% Avg`;
+                document.getElementById("kpi-overall-outage").textContent = `Total Outage ${formatInt(summary.totalOutage)}`;
+                document.getElementById("ring-overall-label").textContent = `${summary.totalAvail.toFixed(1)}%`;
+                setRadialGauge("ring-overall", ((summary.totalAvail - 99.50) / 0.50) * 100);
+
+                const slaBadge = document.getElementById("kpi-sla-badge");
+                if (slaBadge) {
+                    slaBadge.textContent = isSLAOk ? "SLA ≥ 99.85%" : "SLA < 99.85%";
+                    slaBadge.className = isSLAOk
+                        ? "inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                        : "inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300";
+                }
+                document.getElementById("kpi-overall-sub").innerHTML = `
+                    <span>Target SLA: <strong class="text-slate-700 dark:text-slate-200">&ge; 99.85%</strong></span>
+                    <span>Status: <strong class="${isSLAOk ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}">${isSLAOk ? "Compliant" : "Below SLA"}</strong></span>
+                `;
+
+                const rankedByAvail = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
+                const bestCluster = rankedByAvail[0];
+                const bestData = summary.clusters[bestCluster];
+                const bestPeak = Math.max(...dataset.map(r => r[bestCluster].avail)).toFixed(2);
+
+                document.getElementById("kpi-best-name").textContent = bestCluster;
+                document.getElementById("kpi-best-avail").textContent = `${bestData.avail.toFixed(2)}% Avg`;
+                document.getElementById("kpi-best-outage").textContent = `Outage ${formatInt(bestData.outage)}`;
+                document.getElementById("kpi-best-sub").innerHTML = `
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">${dataset.length} Days</strong></span>
+                    <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">${bestPeak}%</strong></span>
+                `;
+
+                const rankedByOutage = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].outage - summary.clusters[a].outage);
+                const worstCluster = rankedByOutage[0];
+                const worstData = summary.clusters[worstCluster];
+                const worstMin = Math.min(...dataset.map(r => r[worstCluster].avail)).toFixed(2);
+
+                document.getElementById("kpi-worst-name").textContent = worstCluster;
+                document.getElementById("kpi-worst-avail").textContent = `${worstData.avail.toFixed(2)}% Avg`;
+                document.getElementById("kpi-worst-outage").textContent = `Outage ${formatInt(worstData.outage)}`;
+                document.getElementById("kpi-worst-sub").innerHTML = `
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">${dataset.length} Days</strong></span>
+                    <span>Min: <strong class="text-rose-600 dark:text-rose-400">${worstMin}%</strong></span>
+                `;
+
+                const worstDayRow = dataset.reduce(
+                    (best, r) => (r.totalOutage > best.totalOutage ? r : best),
+                    dataset[0] || RAW_DATA[4]
+                );
+                const topDayCluster = [...ORDERED_CLUSTERS].sort(
+                    (a, b) => worstDayRow[b].outage - worstDayRow[a].outage
+                )[0];
+                const topDayClusterStats = worstDayRow[topDayCluster];
+
+                document.getElementById("kpi-worst-day-date").textContent = worstDayRow.date;
+                document.getElementById("kpi-worst-day-outage").textContent = `${formatInt(worstDayRow.totalOutage)} min`;
+                document.getElementById("kpi-worst-day-avg").textContent = `${worstDayRow.totalAvail.toFixed(2)}% CMP Avg`;
+                document.getElementById("kpi-worst-day-jag").textContent = `${topDayCluster} ${formatInt(topDayClusterStats.outage)} min / ${topDayClusterStats.avail.toFixed(2)}%`;
+                document.getElementById("kpi-worst-day-sub").innerHTML = `
+                    <span>Click row in matrix for details</span>
+                    <button onclick="openDailyDrawer('${worstDayRow.date}')" class="font-semibold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">Inspect</button>
+                `;
+            } catch (err) {
+                console.error("KPI update failed:", err);
+            }
+        }
+
+        // =====================================================================
+        // 5. CLUSTER SPOTLIGHT CARDS (OUTAGE MIN FIRST, AVG. eNB AVAIL % SECOND)
+        // =====================================================================
+        function buildSparklineSVG(values, strokeHex) {
+            if (!Array.isArray(values) || values.length === 0) return "";
+            const width = 130;
+            const height = 28;
+            const pad = 3;
+            const minV = Math.min(...values);
+            const maxV = Math.max(...values);
+            const span = maxV - minV || 1;
+            const stepX = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
+
+            const points = values.map((v, i) => {
+                const x = pad + i * stepX;
+                const normY = (v - minV) / span;
+                const y = height - pad - normY * (height - pad * 2);
+                return `${x.toFixed(1)},${y.toFixed(1)}`;
+            });
+
+            const lastPt = points[points.length - 1].split(",");
+            return `
+                <svg class="w-full h-7 overflow-visible" viewBox="0 0 ${width} ${height}">
+                    <polyline fill="none" stroke="${strokeHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${points.join(" ")}" />
+                    <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.6" fill="${strokeHex}" />
+                </svg>
+            `;
+        }
+
+        function renderClusterScorecards() {
+            const grid = document.getElementById("cluster-scorecards-grid");
+            const resetBtn = document.getElementById("btn-reset-spotlight");
+            if (!grid) return;
+
+            try {
+                const dataset = getFilteredDataset();
+                const summary = computePeriodSummary(dataset);
+
+                if (resetBtn) {
+                    if (state.spotlightCluster) resetBtn.classList.remove("hidden");
+                    else resetBtn.classList.add("hidden");
+                }
+
+                const rankedOrder = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
+
+                grid.innerHTML = rankedOrder
+                    .map((name, idx) => {
+                        const cSummary = summary.clusters[name];
+                        const tier = getSLATier(cSummary.avail);
+                        const availSeries = dataset.map(d => d[name].avail);
+                        const outageSeries = dataset.map(d => d[name].outage);
+                        const minAvail = Math.min(...availSeries).toFixed(2);
+                        const maxAvail = Math.max(...availSeries).toFixed(2);
+
+                        const isSpotlight = state.spotlightCluster === name;
+                        const isDimmed = state.spotlightCluster && !isSpotlight;
+
+                        return `
+                            <div onclick="spotlightCluster('${name}')" class="noc-card rounded-2xl p-4 border cursor-pointer select-none flex flex-col justify-between ${
+                                isSpotlight
+                                    ? "bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500 ring-2 ring-emerald-500/30"
+                                    : "bg-white dark:bg-[#0E1629]/95 border-slate-200/80 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700"
+                            } ${isDimmed ? "opacity-45" : "opacity-100"}">
+                                <div>
+                                    <div class="flex items-center justify-between gap-1.5 mb-2">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-extrabold text-slate-600 dark:text-slate-300">#${idx + 1}</span>
+                                            <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${name}</span>
+                                        </div>
+                                        <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0" style="${tier.badgeStyle}">${tier.shortLabel}</span>
+                                    </div>
+
+                                    <div class="flex items-baseline justify-between gap-2 my-1">
+                                        <div>
+                                            <div class="text-[10px] font-semibold uppercase text-amber-600 dark:text-amber-400">Outage Min</div>
+                                            <span class="text-lg font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">${formatInt(cSummary.outage)}</span>
+                                        </div>
+                                        <div class="text-right">
+                                            <div class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">Avg. eNB Avail</div>
+                                            <span class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">${cSummary.avail.toFixed(2)}%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="my-1.5">
+                                    ${buildSparklineSVG(availSeries, tier.bgHex)}
+                                </div>
+
+                                <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                    <span>Avail: <strong class="text-slate-700 dark:text-slate-200">${minAvail}%–${maxAvail}%</strong></span>
+                                    <span>Peak Out: <strong class="text-slate-700 dark:text-slate-200">${formatInt(Math.max(...outageSeries))}</strong></span>
+                                </div>
+                            </div>
+                        `;
+                    })
+                    .join("");
+            } catch (err) {
+                console.error("Error rendering cluster scorecards:", err);
+                grid.innerHTML = `<div class="col-span-5 p-4 rounded-xl bg-rose-500/10 text-rose-500 text-xs">Unable to render cluster cards.</div>`;
+            }
+        }
+
+        // =====================================================================
+        // 6. DUAL INTERACTIVE CHART.JS CHARTS (WITH SAFE FALLBACK)
+        // =====================================================================
+        function renderCharts() {
+            const availWrap = document.getElementById("avail-trend-chart-wrap");
+            const outageWrap = document.getElementById("outage-daily-chart-wrap");
+
+            if (typeof Chart === "undefined") {
+                if (availWrap) {
+                    availWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all 17 days of availability &amp; outage data.</div>`;
+                }
+                if (outageWrap) {
+                    outageWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all daily outage totals.</div>`;
+                }
+                return;
+            }
+
+            try {
+                if (typeof ChartDataLabels !== "undefined" && !Chart.registry.plugins.get("datalabels")) {
+                    Chart.register(ChartDataLabels);
+                }
+
+                const dataset = getFilteredDataset();
+                const labels = dataset.map(d => d.date.slice(0, 5));
+                const dark = isDarkMode();
+                const gridColor = dark ? "rgba(148, 163, 184, 0.1)" : "#f1f5f9";
+                const tickColor = dark ? "#94a3b8" : "#64748b";
+
+                const trendCanvas = document.getElementById("availTrendChart");
+                if (trendCanvas) {
+                    const trendDatasets = CLUSTERS.map(cluster => {
+                        const isSpot = state.spotlightCluster === cluster.name;
+                        const isDim = state.spotlightCluster && !isSpot;
+                        return {
+                            label: cluster.name,
+                            data: dataset.map(d => d[cluster.name].avail),
+                            borderColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color,
+                            backgroundColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color,
+                            borderWidth: isSpot ? 3.2 : 2.1,
+                            pointRadius: isSpot ? 4 : 3,
+                            pointHoverRadius: 5.5,
+                            tension: 0.25,
+                            datalabels: { display: false }
+                        };
+                    });
+
+                    if (state.showTotalAvgLine) {
+                        trendDatasets.push({
+                            label: "Total Average Avail",
+                            data: dataset.map(d => d.totalAvail),
+                            borderColor: dark ? "#f8fafc" : "#0f172a",
+                            backgroundColor: dark ? "#f8fafc" : "#0f172a",
+                            borderWidth: 2.6,
+                            borderDash: [5, 4],
+                            pointRadius: 3.5,
+                            tension: 0.25,
+                            datalabels: { display: false }
+                        });
+                    }
+
+                    trendDatasets.push({
+                        label: "99.85% SLA Target",
+                        data: dataset.map(() => SLA_TARGET),
+                        borderColor: "#ef4444",
+                        backgroundColor: "#ef4444",
+                        borderWidth: 1.8,
+                        borderDash: [3, 3],
+                        pointRadius: 0,
+                        pointHoverRadius: 0,
+                        fill: false,
+                        datalabels: { display: false }
+                    });
+
+                    if (availTrendChartInstance) availTrendChartInstance.destroy();
+                    availTrendChartInstance = new Chart(trendCanvas.getContext("2d"), {
+                        type: "line",
+                        data: { labels, datasets: trendDatasets },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: { mode: "index", intersect: false },
+                            plugins: {
+                                legend: {
+                                    position: "bottom",
+                                    labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { family: "Inter", size: 11, weight: "600" }, color: tickColor }
+                                },
+                                tooltip: {
+                                    backgroundColor: "rgba(15, 23, 42, 0.96)",
+                                    padding: 11,
+                                    cornerRadius: 10,
+                                    callbacks: {
+                                        title: items => `Date: ${items[0].label}-2026`,
+                                        label: c => ` ${c.dataset.label}: ${Number(c.parsed.y).toFixed(2)}%`
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
+                                y: {
+                                    min: 99.50,
+                                    max: 100.00,
+                                    grid: { color: gridColor },
+                                    ticks: { color: tickColor, font: { size: 11 }, stepSize: 0.10, callback: v => Number(v).toFixed(2) + "%" }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                const outageCanvas = document.getElementById("outageDailyChart");
+                if (outageCanvas) {
+                    const isStacked = state.outageChartMode === "stacked";
+                    const outageDatasets = CLUSTERS.map(cluster => {
+                        const isSpot = state.spotlightCluster === cluster.name;
+                        const isDim = state.spotlightCluster && !isSpot;
+                        return {
+                            type: "bar",
+                            label: cluster.name,
+                            data: dataset.map(d => d[cluster.name].outage),
+                            backgroundColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color,
+                            borderColor: isSpot ? (dark ? "#ffffff" : "#0f172a") : "transparent",
+                            borderWidth: isSpot ? 1.5 : 0,
+                            borderRadius: 4,
+                            stack: isStacked ? "outageStack" : undefined,
+                            datalabels: { display: false }
+                        };
+                    });
+
+                    if (outageDailyChartInstance) outageDailyChartInstance.destroy();
+                    outageDailyChartInstance = new Chart(outageCanvas.getContext("2d"), {
+                        type: "bar",
+                        data: { labels, datasets: outageDatasets },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: { mode: "index", intersect: false },
+                            plugins: {
+                                legend: {
+                                    position: "bottom",
+                                    labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { family: "Inter", size: 11, weight: "600" }, color: tickColor }
+                                },
+                                tooltip: {
+                                    backgroundColor: "rgba(15, 23, 42, 0.96)",
+                                    padding: 11,
+                                    cornerRadius: 10,
+                                    callbacks: {
+                                        title: items => `Date: ${items[0].label}-2026`,
+                                        label: c => ` ${c.dataset.label}: ${formatInt(c.parsed.y)} min`
+                                    }
+                                }
+                            },
+                            scales: {
+                                x: { stacked: isStacked, grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
+                                y: {
+                                    stacked: isStacked,
+                                    min: 0,
+                                    grid: { color: gridColor },
+                                    ticks: { color: tickColor, font: { size: 11 }, callback: v => formatInt(v) }
+                                }
+                            }
+                        }
+                    });
+                }
+            } catch (err) {
+                console.error("Chart rendering error:", err);
+                showStatusBanner("Charts encountered a rendering issue; table data remains active.", true);
+            }
+        }
+
+        // =====================================================================
+        // 7. FULL CMP AVAILABILITY & OUTAGE MATRIX TABLE
+        // =====================================================================
+        function renderMatrixModeStrip(dataset, summary) {
+            const strip = document.getElementById("matrix-mode-strip");
+            if (!strip) return;
+
+            const peakOutageRow = dataset.reduce(
+                (best, r) => (r.totalOutage > best.totalOutage ? r : best),
+                dataset[0] || RAW_DATA[0]
+            );
+            const avgDailyOutage = dataset.length ? Math.round(summary.totalOutage / dataset.length) : 0;
+            const highestOutageCluster = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].outage - summary.clusters[a].outage)[0];
+            const compliantDays = dataset.filter(r => r.totalAvail >= SLA_TARGET).length;
+            const bestAvailCluster = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail)[0];
+
+            const outageCard = `
+                <div class="rounded-xl p-3 bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums ${
+                    state.matrixViewMode === "avail" ? "opacity-55" : "ring-1 ring-amber-500/20"
+                }">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-800 dark:text-amber-300">Outage Min</span>
+                        <span class="font-bold text-slate-900 dark:text-white">Sum: ${formatInt(summary.totalOutage)} min</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
+                        <span>Avg/Day: <strong>${formatInt(avgDailyOutage)}</strong></span>
+                        <span>Top: <strong class="text-amber-700 dark:text-amber-300">${highestOutageCluster}</strong></span>
+                        <span>Peak: <strong class="text-amber-700 dark:text-amber-300">${peakOutageRow.date.slice(0, 5)}</strong></span>
+                    </div>
+                </div>
+            `;
+
+            const availCard = `
+                <div class="rounded-xl p-3 bg-emerald-500/8 dark:bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums ${
+                    state.matrixViewMode === "outage" ? "opacity-55" : "ring-1 ring-emerald-500/20"
+                }">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">Availability %</span>
+                        <span class="font-bold text-slate-900 dark:text-white">Avg: ${summary.totalAvail.toFixed(2)}%</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
+                        <span>&ge;99.85% Days: <strong>${compliantDays}/${dataset.length}</strong></span>
+                        <span>Leader: <strong class="text-emerald-700 dark:text-emerald-300">${bestAvailCluster} (${summary.clusters[bestAvailCluster].avail.toFixed(2)}%)</strong></span>
+                    </div>
+                </div>
+            `;
+
+            if (state.matrixViewMode === "outage") {
+                strip.className = "grid grid-cols-1 gap-3 pt-1";
+                strip.innerHTML = outageCard;
+            } else if (state.matrixViewMode === "avail") {
+                strip.className = "grid grid-cols-1 gap-3 pt-1";
+                strip.innerHTML = availCard;
+            } else {
+                strip.className = "grid grid-cols-1 md:grid-cols-2 gap-3 pt-1";
+                strip.innerHTML = outageCard + availCard;
+            }
+        }
+
+        function handleSort(colKey) {
+            if (state.sortCol === colKey) {
+                state.sortAsc = !state.sortAsc;
+            } else {
+                state.sortCol = colKey;
+                state.sortAsc = colKey === "date";
+            }
+            renderTable();
+        }
+
+        function getSortValue(row, colKey) {
+            if (colKey === "date") return getDateSortKey(row.date);
+            if (colKey === "totalOutage") return row.totalOutage;
+            if (colKey === "totalAvail") return row.totalAvail;
+            if (colKey.endsWith("_outage")) return row[colKey.replace("_outage", "")].outage;
+            if (colKey.endsWith("_avail")) return row[colKey.replace("_avail", "")].avail;
+            return row.date;
+        }
+
+        function renderTable() {
+            const headRow = document.getElementById("table-head-row");
+            const tbody = document.getElementById("table-body");
+            const tfoot = document.getElementById("table-foot");
+            if (!headRow || !tbody || !tfoot) return;
+
+            try {
+                const baseDataset = getFilteredDataset();
+                const summary = computePeriodSummary(baseDataset);
+                renderMatrixModeStrip(baseDataset, summary);
+
+                const isCompactMulti = state.matrixViewMode !== "avail";
+                const outageLabel = isCompactMulti ? "Outage" : "Outage Min";
+                const availLabel = isCompactMulti ? "Avail %" : "Avg. Avail %";
+                const totalOutLabel = isCompactMulti ? "Total Outage" : "Total Sum Outage";
+                const totalAvLabel = isCompactMulti ? "Total Avail %" : "Total Avg. Avail %";
+
+                const cols = [{ key: "date", label: "Date", align: "text-left", kind: "date", clusterName: null }];
+
+                ORDERED_CLUSTERS.forEach(c => {
+                    if (state.matrixViewMode === "both" || state.matrixViewMode === "outage") {
+                        cols.push({ key: `${c}_outage`, label: `${c} • ${outageLabel}`, align: "text-center", kind: "outage", clusterName: c });
+                    }
+                    if (state.matrixViewMode === "both" || state.matrixViewMode === "avail") {
+                        cols.push({ key: `${c}_avail`, label: `${c} • ${availLabel}`, align: "text-center", kind: "avail", clusterName: c });
+                    }
+                });
+
+                if (state.matrixViewMode === "both" || state.matrixViewMode === "outage") {
+                    cols.push({ key: "totalOutage", label: totalOutLabel, align: "text-center", kind: "outage", clusterName: null });
+                }
+                if (state.matrixViewMode === "both" || state.matrixViewMode === "avail") {
+                    cols.push({ key: "totalAvail", label: totalAvLabel, align: "text-center", kind: "avail", clusterName: null });
+                }
+
+                headRow.innerHTML = cols.map(col => {
+                    const isSorted = state.sortCol === col.key;
+                    const arrow = isSorted ? (state.sortAsc ? "↑" : "↓") : "↕";
+                    const isSpotCol = col.clusterName && state.spotlightCluster === col.clusterName;
+                    const accentClass = col.kind === "outage"
+                        ? "bg-amber-500/10 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-b-2 border-amber-500/50"
+                        : col.kind === "avail"
+                            ? "bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-b-2 border-emerald-500/50"
+                            : "text-slate-700 dark:text-slate-200 border-b-2 border-slate-300 dark:border-slate-700";
+
+                    return `
+                        <th onclick="handleSort('${col.key}')" class="${col.align} ${accentClass} ${isSpotCol ? "ring-2 ring-inset ring-emerald-500/60" : ""} cursor-pointer hover:brightness-95 dark:hover:brightness-110 transition-all">
+                            <div class="inline-flex items-center gap-0.5 ${col.align === "text-center" ? "justify-center" : ""}">
+                                <span>${col.label}</span>
+                                <span class="text-[9px] ${isSorted ? "text-slate-900 dark:text-white font-extrabold" : "opacity-60"}">${arrow}</span>
+                            </div>
+                        </th>
+                    `;
+                }).join("");
+
+                let rows = [...baseDataset];
+                const searchInput = document.getElementById("table-search");
+                const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+                if (query) rows = rows.filter(r => r.date.toLowerCase().includes(query));
+                if (state.slaFilter === "high") rows = rows.filter(r => r.totalAvail >= SLA_TARGET);
+                else if (state.slaFilter === "low") rows = rows.filter(r => r.totalAvail < SLA_TARGET);
+                else if (state.slaFilter === "peakOutage") rows = rows.filter(r => r.totalOutage > 19000);
+
+                rows.sort((a, b) => {
+                    const valA = getSortValue(a, state.sortCol);
+                    const valB = getSortValue(b, state.sortCol);
+                    return state.sortAsc ? valA - valB : valB - valA;
+                });
+
+                if (rows.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="${cols.length}" class="py-8 text-center text-xs text-slate-400">
+                                No dates match the current filter selection.
+                            </td>
+                        </tr>
+                    `;
+                } else {
+                    tbody.innerHTML = rows.map(row => {
+                        return `
+                            <tr onclick="openDailyDrawer('${row.date}')" title="Click to view ${row.date} telemetry details" class="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+                                ${cols.map(col => {
+                                    const dimCell = col.clusterName && state.spotlightCluster && state.spotlightCluster !== col.clusterName ? "opacity-45" : "";
+                                    if (col.key === "date") {
+                                        return `<td class="font-semibold text-slate-800 dark:text-slate-200">${row.date}</td>`;
+                                    }
+                                    if (col.key === "totalOutage") {
+                                        const intensity = getOutageIntensityStyle(row.totalOutage, 28000);
+                                        return `
+                                            <td class="text-center bg-amber-500/8 border-l border-amber-500/20">
+                                                <div class="inline-flex flex-col items-center">
+                                                    <span class="px-1.5 py-0.5 rounded font-extrabold text-amber-800 dark:text-amber-300" style="${intensity.style}">${formatInt(row.totalOutage)}</span>
+                                                    <span class="w-12 h-0.5 rounded-full bg-amber-500/15 mt-0.5 overflow-hidden">
+                                                        <span class="block h-full bg-amber-500 rounded-full" style="width: ${intensity.barWidth}"></span>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                        `;
+                                    }
+                                    if (col.key === "totalAvail") {
+                                        const tier = getSLATier(row.totalAvail);
+                                        const padCls = isCompactMulti ? "px-1.5 py-0.5" : "px-2 py-0.5";
+                                        return `
+                                            <td class="text-center bg-emerald-500/6 border-l border-emerald-500/20">
+                                                <span class="inline-block ${padCls} rounded ring-1 ring-slate-900/20 dark:ring-white/25" style="${tier.badgeStyle}">
+                                                    ${row.totalAvail.toFixed(2)}%
+                                                </span>
+                                            </td>
+                                        `;
+                                    }
+                                    if (col.key.endsWith("_outage")) {
+                                        const cName = col.key.replace("_outage", "");
+                                        const val = row[cName].outage;
+                                        const intensity = getOutageIntensityStyle(val, 13000);
+                                        return `
+                                            <td class="text-center bg-amber-500/[0.03] ${dimCell}">
+                                                <div class="inline-flex flex-col items-center">
+                                                    <span class="px-1.5 py-0.5 rounded ${intensity.textClass}" style="${intensity.style}">${formatInt(val)}</span>
+                                                    <span class="w-10 h-0.5 rounded-full bg-amber-500/10 mt-0.5 overflow-hidden">
+                                                        <span class="block h-full bg-amber-500/80 rounded-full" style="width: ${intensity.barWidth}"></span>
+                                                    </span>
+                                                </div>
+                                            </td>
+                                        `;
+                                    }
+                                    if (col.key.endsWith("_avail")) {
+                                        const cName = col.key.replace("_avail", "");
+                                        const val = row[cName].avail;
+                                        const tier = getSLATier(val);
+                                        const padCls = isCompactMulti ? "px-1.5 py-0.5" : "px-2 py-0.5";
+                                        return `
+                                            <td class="text-center bg-emerald-500/[0.03] ${dimCell}">
+                                                <span class="inline-block ${padCls} rounded" style="${tier.badgeStyle}">
+                                                    ${val.toFixed(2)}%
+                                                </span>
+                                            </td>
+                                        `;
+                                    }
+                                    return "";
+                                }).join("")}
+                            </tr>
+                        `;
+                    }).join("");
+                }
+
+                tfoot.innerHTML = `
+                    <tr>
+                        ${cols.map(col => {
+                            if (col.key === "date") {
+                                return `<td class="text-slate-900 dark:text-white font-extrabold">Grand Total</td>`;
+                            }
+                            if (col.key === "totalOutage") {
+                                return `<td class="text-center font-extrabold text-amber-700 dark:text-amber-300 bg-amber-500/15 border-l border-amber-500/30">${formatInt(summary.totalOutage)}</td>`;
+                            }
+                            if (col.key === "totalAvail") {
+                                return `<td class="text-center font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border-l border-emerald-500/30">${summary.totalAvail.toFixed(2)}%</td>`;
+                            }
+                            if (col.key.endsWith("_outage")) {
+                                const cName = col.key.replace("_outage", "");
+                                return `<td class="text-center font-extrabold text-amber-800 dark:text-amber-300 bg-amber-500/10">${formatInt(summary.clusters[cName].outage)}</td>`;
+                            }
+                            if (col.key.endsWith("_avail")) {
+                                const cName = col.key.replace("_avail", "");
+                                return `<td class="text-center font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10">${summary.clusters[cName].avail.toFixed(2)}%</td>`;
+                            }
+                            return "";
+                        }).join("")}
+                    </tr>
+                `;
+            } catch (err) {
+                console.error("Table render error:", err);
+                tbody.innerHTML = `<tr><td class="py-6 px-4 text-center text-xs text-rose-500">Error rendering matrix table.</td></tr>`;
+            }
+        }
+
+        // =====================================================================
+        // 8. SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER
+        // =====================================================================
+        function openDailyDrawer(dateStr) {
+            try {
+                const row = activeDataset.find(r => r.date === dateStr) || activeDataset[0];
+                if (!row) return;
+
+                document.getElementById("drawer-date-title").textContent = row.date;
+                document.getElementById("drawer-summary-grid").innerHTML = `
+                    <div class="p-3 rounded-xl bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/25">
+                        <div class="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">Total Sum of Overall Outage</div>
+                        <div class="text-lg font-extrabold text-amber-700 dark:text-amber-300 mt-0.5 tabular-nums">${formatInt(row.totalOutage)} min</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-500/8 dark:bg-emerald-500/10 border border-emerald-500/25">
+                        <div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">Total Average Availability</div>
+                        <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5 tabular-nums">${row.totalAvail.toFixed(2)}%</div>
+                    </div>
+                `;
+
+                document.getElementById("drawer-cluster-list").innerHTML = ORDERED_CLUSTERS.map(cName => {
+                    const cVal = row[cName];
+                    const tier = getSLATier(cVal.avail);
+                    return `
+                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs">
+                            <div>
+                                <div class="font-bold text-slate-900 dark:text-white">${cName}</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
+                                    Outage Min: <strong class="text-amber-600 dark:text-amber-400">${formatInt(cVal.outage)}</strong> &bull; Avg. eNB Avail: <strong class="text-slate-800 dark:text-slate-200">${cVal.avail.toFixed(2)}%</strong>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg font-bold tabular-nums shrink-0" style="${tier.badgeStyle}">${cVal.avail.toFixed(2)}%</span>
+                        </div>
+                    `;
+                }).join("");
+
+                const backdrop = document.getElementById("daily-drawer-backdrop");
+                const panel = document.getElementById("daily-drawer-panel");
+                backdrop.classList.remove("hidden");
+                requestAnimationFrame(() => panel.classList.remove("translate-x-full"));
+            } catch (err) {
+                console.error("Drawer error:", err);
+                showStatusBanner("Unable to open daily telemetry drawer.", true);
+            }
+        }
+
+        function closeDailyDrawer() {
+            const backdrop = document.getElementById("daily-drawer-backdrop");
+            const panel = document.getElementById("daily-drawer-panel");
+            if (!backdrop || !panel) return;
+            panel.classList.add("translate-x-full");
+            setTimeout(() => backdrop.classList.add("hidden"), 250);
+        }
+
+        // =====================================================================
+        // 9. CSV EXPORT & MASTER ORCHESTRATOR
+        // =====================================================================
+        function exportCSV() {
+            try {
+                const dataset = getFilteredDataset();
+                const summary = computePeriodSummary(dataset);
+
+                const headers = ["Date"];
+                ORDERED_CLUSTERS.forEach(c => {
+                    headers.push(`${c} Outage Min`, `${c} Avg. eNB Avail (%)`);
+                });
+                headers.push("Total Sum of Overall Outage", "Total Average of Overall eNB(Cell) Availability");
+
+                const csvLines = [headers.join(",")];
+                dataset.forEach(row => {
+                    const line = [row.date];
+                    ORDERED_CLUSTERS.forEach(c => {
+                        line.push(row[c].outage, row[c].avail.toFixed(2));
+                    });
+                    line.push(row.totalOutage, row.totalAvail.toFixed(2));
+                    csvLines.push(line.join(","));
+                });
+
+                const gtLine = ["Grand Total"];
+                ORDERED_CLUSTERS.forEach(c => {
+                    gtLine.push(summary.clusters[c].outage, summary.clusters[c].avail.toFixed(2));
+                });
+                gtLine.push(summary.totalOutage, summary.totalAvail.toFixed(2));
+                csvLines.push(gtLine.join(","));
+
+                const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement("a");
+                link.href = url;
+                link.setAttribute("download", `CMP_eNB_Availability_and_Outage_${state.dateRange}_Dec2026.csv`);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+
+                showStatusBanner("CSV export downloaded successfully.");
+            } catch (err) {
+                console.error("CSV export failed:", err);
+                showStatusBanner("Could not export CSV in this environment.", true);
+            }
+        }
+
+        function updateDashboard() {
+            refreshPeriodHeaderLabel(getFilteredDataset());
+            updateClusterFilterButtons();
+            updateKPICards();
+            renderClusterScorecards();
+            renderCharts();
+            renderTable();
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            try {
+                setDateRange("all");
+                setOutageChartMode("stacked");
+                setMatrixViewMode("avail");
+                setSLAFilter("all");
+            } catch (err) {
+                console.error("Initialization error:", err);
+                showStatusBanner("Dashboard initialized with fallback mode.", true);
+            }
+        });
+    </script>
 </body>
 </html>
