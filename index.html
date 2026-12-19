@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage</title>
+    <title>CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -128,19 +128,21 @@
             <!-- Row 1: Title, Date Pill, Refresh & CSV Export -->
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
                 <div class="flex items-start sm:items-center gap-3.5">
+                    <!-- Telecom Tower SVG Logo -->
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-label="Telecom Tower Logo">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0a2 2 0 100 4 2 2 0 000-4zm0 4l-4.5 11m4.5-11l4.5 11M6 21h12M9.2 14.5h5.6M8.3 17.5h7.4" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 5.5a6.5 6.5 0 000 4.5m9-4.5a6.5 6.5 0 010 4.5" />
                         </svg>
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
                             <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">
-                                CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage
+                                CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage
                             </h1>
                             <span id="header-date-range-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                01-12-2026 to 17-12-2026 (17 Days)
+                                01-12-2026 to 18-12-2026 (18 Days)
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -198,7 +200,7 @@
 
                 <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
                     <span class="text-xs text-slate-500 dark:text-slate-400">
-                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 17 Days (01-12-2026 to 17-12-2026)</strong>
+                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 18 Days (01-12-2026 to 18-12-2026)</strong>
                     </span>
                     <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900/95 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
                         <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
@@ -211,7 +213,7 @@
                             Week 2 (08–14 Dec)
                         </button>
                         <button onclick="setDateRange('week3')" id="btn-range-week3" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 3 (15-12–17-12)
+                            Week 3 (15-12–18-12)
                         </button>
                         <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
                             Week 4 (22+ Dec)
@@ -233,17 +235,15 @@
             <span id="status-banner-text">Ready</span>
         </div>
 
-        <!-- =================================================================== -->
-        <!-- HERO KPI CARDS                                                      -->
-        <!-- =================================================================== -->
+        <!-- HERO KPI CARDS -->
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <!-- KPI 1: Overall CMP Availability -->
+            <!-- KPI 1: Overall CG Circle Availability -->
             <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overall CMP Availability</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overall CG Circle Availability</span>
                         <div id="kpi-overall-avail" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">99.83% Avg</div>
-                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 3,18,438</div>
+                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 3,41,319</div>
                         <div class="mt-2">
                             <span id="kpi-sla-badge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">SLA &lt; 99.85%</span>
                         </div>
@@ -272,11 +272,11 @@
                     <div id="kpi-best-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Durg Bhilainagar</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-best-avail" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">99.95% Avg</span>
-                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 13,949</span>
+                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 14,581</span>
                     </div>
                 </div>
                 <div id="kpi-best-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">17 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">18 Days</strong></span>
                     <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">99.99%</strong></span>
                 </div>
             </div>
@@ -290,13 +290,13 @@
                     </div>
                     <div id="kpi-worst-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Jagdalpur</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
-                        <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.70% Avg</span>
-                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,34,784</span>
+                        <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.69% Avg</span>
+                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,47,667</span>
                     </div>
                 </div>
                 <div id="kpi-worst-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">17 Days</strong></span>
-                    <span>Min: <strong class="text-rose-600 dark:text-rose-400">99.53%</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">18 Days</strong></span>
+                    <span>Min: <strong class="text-rose-600 dark:text-rose-400">99.52%</strong></span>
                 </div>
             </div>
 
@@ -309,7 +309,7 @@
                     </div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-worst-day-outage" class="text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">26,471 min</span>
-                        <span id="kpi-worst-day-avg" class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">99.76% CMP Avg</span>
+                        <span id="kpi-worst-day-avg" class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">99.76% CG Circle Avg</span>
                     </div>
                     <div id="kpi-worst-day-jag" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 truncate tabular-nums">
                         Jagdalpur 12,576 min / 99.53%
@@ -322,9 +322,7 @@
             </div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- 5-CLUSTER SPOTLIGHT CARDS                                           -->
-        <!-- =================================================================== -->
+        <!-- 5-CLUSTER SPOTLIGHT CARDS -->
         <section class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -338,9 +336,7 @@
             <div id="cluster-scorecards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- DUAL INTERACTIVE CHARTS                                             -->
-        <!-- =================================================================== -->
+        <!-- DUAL INTERACTIVE CHARTS -->
         <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
             <!-- Chart 1: Daily eNB Availability % Trajectory -->
             <div class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col">
@@ -380,13 +376,11 @@
             </div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- FULL CMP AVAILABILITY & OUTAGE MATRIX TABLE                         -->
-        <!-- =================================================================== -->
+        <!-- FULL CG CIRCLE AVAILABILITY & OUTAGE MATRIX TABLE -->
         <section class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs space-y-4">
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                 <div>
-                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Full CMP Availability &amp; Outage Matrix</h2>
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">Full CG Circle Availability &amp; Outage Matrix</h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Click column headers to sort &bull; Click any date row to open daily telemetry details</p>
                 </div>
 
@@ -410,7 +404,7 @@
             <!-- Search & SLA Filter Bar -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
                 <div class="relative w-full md:w-64">
-                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 17-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 18-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
@@ -444,9 +438,7 @@
             </div>
         </section>
 
-        <!-- =================================================================== -->
-        <!-- SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER                            -->
-        <!-- =================================================================== -->
+        <!-- SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER -->
         <div id="daily-drawer-backdrop" onclick="closeDailyDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
             <div id="daily-drawer-panel" onclick="event.stopPropagation()" class="drawer-panel translate-x-full w-full max-w-md bg-white dark:bg-[#0E1629] h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between overflow-y-auto">
                 <div class="space-y-5">
@@ -480,7 +472,7 @@
     <!-- Footer -->
     <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div>
-            CMP — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 17-12-2026)
+            CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 18-12-2026)
         </div>
         <div class="font-medium text-slate-700 dark:text-slate-300">
             Executive NOC Intelligence
@@ -489,7 +481,7 @@
 
     <script>
         // =====================================================================
-        // 1. 17-DAY DATASET (01-12-2026 to 17-12-2026) & GRAND TOTALS
+        // 1. 18-DAY DATASET (01-12-2026 to 18-12-2026) & OFFICIAL GRAND TOTALS
         // =====================================================================
         const RAW_DATA = [
             {
@@ -661,16 +653,26 @@
                 Raipur: { outage: 1438, avail: 99.93 },
                 totalOutage: 19276,
                 totalAvail: 99.83
+            },
+            {
+                date: "18-12-2026",
+                Ambikapur: { outage: 4027, avail: 99.83 },
+                Bilaspur: { outage: 2405, avail: 99.90 },
+                "Durg Bhilainagar": { outage: 632, avail: 99.96 },
+                Jagdalpur: { outage: 12882, avail: 99.52 },
+                Raipur: { outage: 2935, avail: 99.87 },
+                totalOutage: 22881,
+                totalAvail: 99.79
             }
         ];
 
         const OFFICIAL_GRAND_TOTAL = {
-            Ambikapur: { outage: 81831, avail: 99.80 },
-            Bilaspur: { outage: 39152, avail: 99.90 },
-            "Durg Bhilainagar": { outage: 13949, avail: 99.95 },
-            Jagdalpur: { outage: 134784, avail: 99.70 },
-            Raipur: { outage: 48721, avail: 99.87 },
-            totalOutage: 318438,
+            Ambikapur: { outage: 85858, avail: 99.80 },
+            Bilaspur: { outage: 41558, avail: 99.90 },
+            "Durg Bhilainagar": { outage: 14581, avail: 99.95 },
+            Jagdalpur: { outage: 147667, avail: 99.69 },
+            Raipur: { outage: 51656, avail: 99.87 },
+            totalOutage: 341319,
             totalAvail: 99.83
         };
 
@@ -1161,7 +1163,7 @@
 
                 document.getElementById("kpi-worst-day-date").textContent = worstDayRow.date;
                 document.getElementById("kpi-worst-day-outage").textContent = `${formatInt(worstDayRow.totalOutage)} min`;
-                document.getElementById("kpi-worst-day-avg").textContent = `${worstDayRow.totalAvail.toFixed(2)}% CMP Avg`;
+                document.getElementById("kpi-worst-day-avg").textContent = `${worstDayRow.totalAvail.toFixed(2)}% CG Circle Avg`;
                 document.getElementById("kpi-worst-day-jag").textContent = `${topDayCluster} ${formatInt(topDayClusterStats.outage)} min / ${topDayClusterStats.avail.toFixed(2)}%`;
                 document.getElementById("kpi-worst-day-sub").innerHTML = `
                     <span>Click row in matrix for details</span>
@@ -1173,7 +1175,7 @@
         }
 
         // =====================================================================
-        // 5. CLUSTER SPOTLIGHT CARDS (OUTAGE MIN FIRST, AVG. eNB AVAIL % SECOND)
+        // 5. CLUSTER SPOTLIGHT CARDS
         // =====================================================================
         function buildSparklineSVG(values, strokeHex) {
             if (!Array.isArray(values) || values.length === 0) return "";
@@ -1283,7 +1285,7 @@
 
             if (typeof Chart === "undefined") {
                 if (availWrap) {
-                    availWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all 17 days of availability &amp; outage data.</div>`;
+                    availWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all 18 days of availability &amp; outage data.</div>`;
                 }
                 if (outageWrap) {
                     outageWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all daily outage totals.</div>`;
@@ -1444,7 +1446,7 @@
         }
 
         // =====================================================================
-        // 7. FULL CMP AVAILABILITY & OUTAGE MATRIX TABLE
+        // 7. FULL CG CIRCLE AVAILABILITY & OUTAGE MATRIX TABLE
         // =====================================================================
         function renderMatrixModeStrip(dataset, summary) {
             const strip = document.getElementById("matrix-mode-strip");
@@ -1786,7 +1788,7 @@
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement("a");
                 link.href = url;
-                link.setAttribute("download", `CMP_eNB_Availability_and_Outage_${state.dateRange}_Dec2026.csv`);
+                link.setAttribute("download", `CG_Circle_eNB_Availability_and_Outage_${state.dateRange}_Dec2026.csv`);
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
