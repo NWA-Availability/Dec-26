@@ -61,7 +61,6 @@
         .drawer-panel {
             transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
-        /* Scrollable matrix table container for vertical and horizontal scrolling */
         .matrix-scroll-wrap {
             width: 100%;
             max-width: 100%;
@@ -142,7 +141,7 @@
                             </h1>
                             <span id="header-date-range-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                01-12-2026 to 19-12-2026 (19 Days)
+                                01-12-2026 to 20-12-2026 (20 Days)
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -200,7 +199,7 @@
 
                 <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
                     <span class="text-xs text-slate-500 dark:text-slate-400">
-                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 19 Days (01-12-2026 to 19-12-2026)</strong>
+                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 20 Days (01-12-2026 to 20-12-2026)</strong>
                     </span>
                     <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900/95 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
                         <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
@@ -213,7 +212,7 @@
                             Week 2 (08–14 Dec)
                         </button>
                         <button onclick="setDateRange('week3')" id="btn-range-week3" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 3 (15-12–19-12)
+                            Week 3 (15-12–20-12)
                         </button>
                         <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
                             Week 4 (22+ Dec)
@@ -243,7 +242,7 @@
                     <div>
                         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overall CG Circle Availability</span>
                         <div id="kpi-overall-avail" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">99.83% Avg</div>
-                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 3,62,639</div>
+                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 3,81,755</div>
                         <div class="mt-2">
                             <span id="kpi-sla-badge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">SLA &lt; 99.85%</span>
                         </div>
@@ -272,11 +271,11 @@
                     <div id="kpi-best-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Durg Bhilainagar</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-best-avail" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">99.95% Avg</span>
-                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 15,207</span>
+                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 15,853</span>
                     </div>
                 </div>
                 <div id="kpi-best-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">19 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">20 Days</strong></span>
                     <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">99.99%</strong></span>
                 </div>
             </div>
@@ -291,11 +290,11 @@
                     <div id="kpi-worst-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Jagdalpur</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.69% Avg</span>
-                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,58,061</span>
+                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,66,404</span>
                     </div>
                 </div>
                 <div id="kpi-worst-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">19 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">20 Days</strong></span>
                     <span>Min: <strong class="text-rose-600 dark:text-rose-400">99.52%</strong></span>
                 </div>
             </div>
@@ -404,7 +403,7 @@
             <!-- Search & SLA Filter Bar -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
                 <div class="relative w-full md:w-64">
-                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 19-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 20-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
@@ -472,7 +471,7 @@
     <!-- Footer -->
     <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <div>
-            CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 19-12-2026)
+            CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 20-12-2026)
         </div>
         <div class="font-medium text-slate-700 dark:text-slate-300">
             Executive NOC Intelligence
@@ -481,7 +480,7 @@
 
     <script>
         // =====================================================================
-        // 1. 19-DAY DATASET (01-12-2026 to 19-12-2026) & OFFICIAL GRAND TOTALS
+        // 1. 20-DAY DATASET (01-12-2026 to 20-12-2026) & OFFICIAL GRAND TOTALS
         // =====================================================================
         const RAW_DATA = [
             {
@@ -673,16 +672,26 @@
                 Raipur: { outage: 2758, avail: 99.87 },
                 totalOutage: 21320,
                 totalAvail: 99.81
+            },
+            {
+                date: "20-12-2026",
+                Ambikapur: { outage: 5086, avail: 99.79 },
+                Bilaspur: { outage: 2540, avail: 99.89 },
+                "Durg Bhilainagar": { outage: 646, avail: 99.96 },
+                Jagdalpur: { outage: 8343, avail: 99.69 },
+                Raipur: { outage: 2500, avail: 99.89 },
+                totalOutage: 19116,
+                totalAvail: 99.83
             }
         ];
 
         const OFFICIAL_GRAND_TOTAL = {
-            Ambikapur: { outage: 91074, avail: 99.80 },
-            Bilaspur: { outage: 43883, avail: 99.90 },
-            "Durg Bhilainagar": { outage: 15207, avail: 99.95 },
-            Jagdalpur: { outage: 158061, avail: 99.69 },
-            Raipur: { outage: 54414, avail: 99.87 },
-            totalOutage: 362639,
+            Ambikapur: { outage: 96160, avail: 99.80 },
+            Bilaspur: { outage: 46424, avail: 99.90 },
+            "Durg Bhilainagar": { outage: 15853, avail: 99.95 },
+            Jagdalpur: { outage: 166404, avail: 99.69 },
+            Raipur: { outage: 56914, avail: 99.87 },
+            totalOutage: 381755,
             totalAvail: 99.83
         };
 
@@ -978,9 +987,6 @@
             };
         }
 
-        // =====================================================================
-        // 3. HEADER INTERACTIONS (PERIOD, CLUSTER FILTER, REFRESH, CSV)
-        // =====================================================================
         function refreshDashboardData() {
             try {
                 state.spotlightCluster = null;
@@ -1101,9 +1107,6 @@
             renderCharts();
         }
 
-        // =====================================================================
-        // 4. HERO KPI CARDS
-        // =====================================================================
         function setRadialGauge(circleId, percentageFilled) {
             const el = document.getElementById(circleId);
             if (!el) return;
@@ -1184,9 +1187,6 @@
             }
         }
 
-        // =====================================================================
-        // 5. CLUSTER SPOTLIGHT CARDS
-        // =====================================================================
         function buildSparklineSVG(values, strokeHex) {
             if (!Array.isArray(values) || values.length === 0) return "";
             const width = 130;
@@ -1286,16 +1286,13 @@
             }
         }
 
-        // =====================================================================
-        // 6. DUAL INTERACTIVE CHART.JS CHARTS (WITH SAFE FALLBACK)
-        // =====================================================================
         function renderCharts() {
             const availWrap = document.getElementById("avail-trend-chart-wrap");
             const outageWrap = document.getElementById("outage-daily-chart-wrap");
 
             if (typeof Chart === "undefined") {
                 if (availWrap) {
-                    availWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all 19 days of availability &amp; outage data.</div>`;
+                    availWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all 20 days of availability &amp; outage data.</div>`;
                 }
                 if (outageWrap) {
                     outageWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all daily outage totals.</div>`;
@@ -1455,9 +1452,6 @@
             }
         }
 
-        // =====================================================================
-        // 7. FULL CG CIRCLE AVAILABILITY & OUTAGE MATRIX TABLE
-        // =====================================================================
         function renderMatrixModeStrip(dataset, summary) {
             const strip = document.getElementById("matrix-mode-strip");
             if (!strip) return;
@@ -1709,9 +1703,6 @@
             }
         }
 
-        // =====================================================================
-        // 8. SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER
-        // =====================================================================
         function openDailyDrawer(dateStr) {
             try {
                 const row = activeDataset.find(r => r.date === dateStr) || activeDataset[0];
@@ -1763,9 +1754,6 @@
             setTimeout(() => backdrop.classList.add("hidden"), 250);
         }
 
-        // =====================================================================
-        // 9. CSV EXPORT & MASTER ORCHESTRATOR
-        // =====================================================================
         function exportCSV() {
             try {
                 const dataset = getFilteredDataset();
