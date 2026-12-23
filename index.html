@@ -124,10 +124,8 @@
     <!-- Top Executive Header -->
     <header class="bg-white/90 dark:bg-[#0A101E]/90 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-            <!-- Row 1: Title, Date Pill, Refresh & CSV Export -->
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
                 <div class="flex items-start sm:items-center gap-3.5">
-                    <!-- Telecom Tower SVG Logo -->
                     <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-label="Telecom Tower Logo">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 0a2 2 0 100 4 2 2 0 000-4zm0 4l-4.5 11m4.5-11l4.5 11M6 21h12M9.2 14.5h5.6M8.3 17.5h7.4" />
@@ -141,7 +139,7 @@
                             </h1>
                             <span id="header-date-range-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                01-12-2026 to 21-12-2026 (21 Days)
+                                01-12-2026 to 22-12-2026 (22 Days)
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -155,7 +153,6 @@
                     </div>
                 </div>
 
-                <!-- Right Action Controls -->
                 <div class="flex flex-wrap items-center gap-2 no-print">
                     <button onclick="refreshDashboardData()" id="btn-refresh-data" title="Refresh data and view" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white hover:bg-slate-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all cursor-pointer">
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -173,60 +170,36 @@
                 </div>
             </div>
 
-            <!-- Row 2: Quick Period & Cluster Filter Bar -->
+            <!-- Quick Period & Cluster Filter Bar -->
             <div class="mt-3 pt-2.5 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 no-print">
                 <div class="flex flex-wrap items-center gap-1.5">
                     <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Cluster:</span>
-                    <button onclick="selectAllRegions()" id="filter-cluster-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                        All 5 Clusters
-                    </button>
-                    <button onclick="spotlightCluster('Ambikapur')" id="filter-cluster-Ambikapur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Ambikapur
-                    </button>
-                    <button onclick="spotlightCluster('Bilaspur')" id="filter-cluster-Bilaspur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Bilaspur
-                    </button>
-                    <button onclick="spotlightCluster('Durg Bhilainagar')" id="filter-cluster-Durg Bhilainagar" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Durg Bhilainagar
-                    </button>
-                    <button onclick="spotlightCluster('Jagdalpur')" id="filter-cluster-Jagdalpur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Jagdalpur
-                    </button>
-                    <button onclick="spotlightCluster('Raipur')" id="filter-cluster-Raipur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Raipur
-                    </button>
+                    <button onclick="selectAllRegions()" id="filter-cluster-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">All 5 Clusters</button>
+                    <button onclick="spotlightCluster('Ambikapur')" id="filter-cluster-Ambikapur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Ambikapur</button>
+                    <button onclick="spotlightCluster('Bilaspur')" id="filter-cluster-Bilaspur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Bilaspur</button>
+                    <button onclick="spotlightCluster('Durg Bhilainagar')" id="filter-cluster-Durg Bhilainagar" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Durg Bhilainagar</button>
+                    <button onclick="spotlightCluster('Jagdalpur')" id="filter-cluster-Jagdalpur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Jagdalpur</button>
+                    <button onclick="spotlightCluster('Raipur')" id="filter-cluster-Raipur" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Raipur</button>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
                     <span class="text-xs text-slate-500 dark:text-slate-400">
-                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 21 Days (01-12-2026 to 21-12-2026)</strong>
+                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 22 Days (01-12-2026 to 22-12-2026)</strong>
                     </span>
                     <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900/95 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                        <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                            All Days
-                        </button>
-                        <button onclick="setDateRange('week1')" id="btn-range-week1" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 1 (01–07 Dec)
-                        </button>
-                        <button onclick="setDateRange('week2')" id="btn-range-week2" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 2 (08–14 Dec)
-                        </button>
-                        <button onclick="setDateRange('week3')" id="btn-range-week3" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 3 (15–21 Dec)
-                        </button>
-                        <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Week 4 (22+ Dec)
-                        </button>
+                        <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">All Days</button>
+                        <button onclick="setDateRange('week1')" id="btn-range-week1" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 1 (01–07 Dec)</button>
+                        <button onclick="setDateRange('week2')" id="btn-range-week2" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 2 (08–14 Dec)</button>
+                        <button onclick="setDateRange('week3')" id="btn-range-week3" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 3 (15–21 Dec)</button>
+                        <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 4 (22+ Dec)</button>
                     </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Main Container -->
     <main class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-        <!-- Non-blocking Status / Toast Banner -->
+        <!-- Non-blocking Toast Banner -->
         <div id="status-banner" role="status" aria-live="polite" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 dark:bg-slate-800 text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
             <svg id="status-banner-icon" class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -234,15 +207,14 @@
             <span id="status-banner-text">Ready</span>
         </div>
 
-        <!-- HERO KPI CARDS -->
+        <!-- Hero KPI Cards -->
         <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            <!-- KPI 1: Overall CG Circle Availability -->
             <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overall CG Circle Availability</span>
                         <div id="kpi-overall-avail" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">99.83% Avg</div>
-                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 3,97,156</div>
+                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 4,15,133</div>
                         <div class="mt-2">
                             <span id="kpi-sla-badge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">SLA &lt; 99.85%</span>
                         </div>
@@ -261,7 +233,6 @@
                 </div>
             </div>
 
-            <!-- KPI 2: Best Cluster -->
             <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2">
@@ -271,16 +242,15 @@
                     <div id="kpi-best-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Durg Bhilainagar</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-best-avail" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">99.95% Avg</span>
-                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 15,944</span>
+                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 17,773</span>
                     </div>
                 </div>
                 <div id="kpi-best-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">21 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">22 Days</strong></span>
                     <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">99.99%</strong></span>
                 </div>
             </div>
 
-            <!-- KPI 3: Highest Outage / Lowest Avail -->
             <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2">
@@ -290,16 +260,15 @@
                     <div id="kpi-worst-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Jagdalpur</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.69% Avg</span>
-                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,72,724</span>
+                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,79,926</span>
                     </div>
                 </div>
                 <div id="kpi-worst-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">21 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">22 Days</strong></span>
                     <span>Min: <strong class="text-rose-600 dark:text-rose-400">99.52%</strong></span>
                 </div>
             </div>
 
-            <!-- KPI 4: Worst Outage Day -->
             <div class="noc-card bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col justify-between">
                 <div>
                     <div class="flex items-center justify-between gap-2">
@@ -310,9 +279,7 @@
                         <span id="kpi-worst-day-outage" class="text-xl font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">26,471 min</span>
                         <span id="kpi-worst-day-avg" class="text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">99.76% CG Circle Avg</span>
                     </div>
-                    <div id="kpi-worst-day-jag" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 truncate tabular-nums">
-                        Jagdalpur 12,576 min / 99.53%
-                    </div>
+                    <div id="kpi-worst-day-jag" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1 truncate tabular-nums">Jagdalpur 12,576 min / 99.53%</div>
                 </div>
                 <div id="kpi-worst-day-sub" class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                     <span>Click row in matrix for details</span>
@@ -321,39 +288,31 @@
             </div>
         </section>
 
-        <!-- 5-CLUSTER SPOTLIGHT CARDS -->
+        <!-- 5-Cluster Spotlight Cards -->
         <section class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                     <h2 class="text-base font-bold text-slate-900 dark:text-white">Cluster Performance Spotlight</h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Click any cluster card to cross-filter charts and highlight columns in the matrix</p>
                 </div>
-                <button onclick="selectAllRegions()" id="btn-reset-spotlight" class="hidden self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all cursor-pointer">
-                    Clear Cluster Spotlight
-                </button>
+                <button onclick="selectAllRegions()" id="btn-reset-spotlight" class="hidden self-start sm:self-auto px-3 py-1 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition-all cursor-pointer">Clear Cluster Spotlight</button>
             </div>
             <div id="cluster-scorecards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5"></div>
         </section>
 
-        <!-- DUAL INTERACTIVE CHARTS -->
+        <!-- Dual Interactive Charts -->
         <section class="grid grid-cols-1 xl:grid-cols-2 gap-5">
-            <!-- Chart 1: Daily eNB Availability % Trajectory -->
             <div class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
                         <h2 class="text-base font-bold text-slate-900 dark:text-white">Daily eNB Availability % Trajectory</h2>
                         <p class="text-xs text-slate-500 dark:text-slate-400">Cluster availability vs. Total Avg &amp; 99.85% SLA target</p>
                     </div>
-                    <button onclick="toggleGrandTotalLine()" id="btn-toggle-gt" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">
-                        Total Avg: ON
-                    </button>
+                    <button onclick="toggleGrandTotalLine()" id="btn-toggle-gt" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer">Total Avg: ON</button>
                 </div>
-                <div id="avail-trend-chart-wrap" class="relative h-72 w-full">
-                    <canvas id="availTrendChart"></canvas>
-                </div>
+                <div id="avail-trend-chart-wrap" class="relative h-72 w-full"><canvas id="availTrendChart"></canvas></div>
             </div>
 
-            <!-- Chart 2: Daily Sum of Overall Outage -->
             <div class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs flex flex-col">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
@@ -361,83 +320,55 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400">Cluster outage contribution across selected dates</p>
                     </div>
                     <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                        <button onclick="setOutageChartMode('stacked')" id="btn-outage-stacked" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                            Stacked
-                        </button>
-                        <button onclick="setOutageChartMode('grouped')" id="btn-outage-grouped" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                            Grouped
-                        </button>
+                        <button onclick="setOutageChartMode('stacked')" id="btn-outage-stacked" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">Stacked</button>
+                        <button onclick="setOutageChartMode('grouped')" id="btn-outage-grouped" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Grouped</button>
                     </div>
                 </div>
-                <div id="outage-daily-chart-wrap" class="relative h-72 w-full">
-                    <canvas id="outageDailyChart"></canvas>
-                </div>
+                <div id="outage-daily-chart-wrap" class="relative h-72 w-full"><canvas id="outageDailyChart"></canvas></div>
             </div>
         </section>
 
-        <!-- FULL CG CIRCLE AVAILABILITY & OUTAGE MATRIX TABLE -->
+        <!-- Full Availability & Outage Matrix -->
         <section class="bg-white dark:bg-[#0E1629]/95 backdrop-blur-md rounded-2xl p-5 border border-slate-200/80 dark:border-slate-800/90 shadow-xs space-y-4">
             <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base font-bold text-slate-900 dark:text-white">Full CG Circle Availability &amp; Outage Matrix</h2>
                     <p class="text-xs text-slate-500 dark:text-slate-400">Click column headers to sort &bull; Click any date row to open daily telemetry details</p>
                 </div>
-
-                <!-- View Mode Switcher: Availability % Only, Split View (Both), Outage Min Only -->
                 <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800 no-print">
-                    <button onclick="setMatrixViewMode('avail')" id="btn-matrix-avail" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                        Availability % Only
-                    </button>
-                    <button onclick="setMatrixViewMode('both')" id="btn-matrix-both" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Split View (Both)
-                    </button>
-                    <button onclick="setMatrixViewMode('outage')" id="btn-matrix-outage" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Outage Min Only
-                    </button>
+                    <button onclick="setMatrixViewMode('avail')" id="btn-matrix-avail" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">Availability % Only</button>
+                    <button onclick="setMatrixViewMode('both')" id="btn-matrix-both" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Split View (Both)</button>
+                    <button onclick="setMatrixViewMode('outage')" id="btn-matrix-outage" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Outage Min Only</button>
                 </div>
             </div>
 
-            <!-- Dynamic Mode Summary Strip -->
             <div id="matrix-mode-strip" class="grid grid-cols-1 gap-3 pt-1"></div>
 
-            <!-- Search & SLA Filter Bar -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
                 <div class="relative w-full md:w-64">
-                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 21-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 22-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
                 </div>
-
                 <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
-                    <button onclick="setSLAFilter('all')" id="pill-sla-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                        All Days
-                    </button>
-                    <button onclick="setSLAFilter('high')" id="pill-sla-high" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        SLA &ge; 99.85%
-                    </button>
-                    <button onclick="setSLAFilter('low')" id="pill-sla-low" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        Below 99.85%
-                    </button>
-                    <button onclick="setSLAFilter('peakOutage')" id="pill-sla-peakOutage" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">
-                        High Outage (&gt;19k)
-                    </button>
+                    <button onclick="setSLAFilter('all')" id="pill-sla-all" class="px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">All Days</button>
+                    <button onclick="setSLAFilter('high')" id="pill-sla-high" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">SLA &ge; 99.85%</button>
+                    <button onclick="setSLAFilter('low')" id="pill-sla-low" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Below 99.85%</button>
+                    <button onclick="setSLAFilter('peakOutage')" id="pill-sla-peakOutage" class="px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">High Outage (&gt;19k)</button>
                 </div>
             </div>
 
-            <!-- Scrollable Matrix Container -->
             <div class="matrix-scroll-wrap rounded-xl border border-slate-200 dark:border-slate-800">
                 <table id="cmp-matrix-table" class="matrix-table mode-avail tabular-nums">
-                    <thead class="sticky top-0 z-10 bg-slate-50 dark:bg-slate-900/95 backdrop-blur-xs">
-                        <tr id="table-head-row"></tr>
-                    </thead>
+                    <thead class="sticky top-0 z-10 bg-slate-50 dark:bg-slate-900/95 backdrop-blur-xs"><tr id="table-head-row"></tr></thead>
                     <tbody id="table-body" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
                     <tfoot id="table-foot" class="sticky bottom-0 z-10 bg-slate-100/95 dark:bg-slate-900/95 border-t-2 border-slate-300 dark:border-slate-700"></tfoot>
                 </table>
             </div>
         </section>
 
-        <!-- SLIDE-OVER DAILY TELEMETRY DETAIL DRAWER -->
+        <!-- Slide-Over Daily Telemetry Drawer -->
         <div id="daily-drawer-backdrop" onclick="closeDailyDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex justify-end">
             <div id="daily-drawer-panel" onclick="event.stopPropagation()" class="drawer-panel translate-x-full w-full max-w-md bg-white dark:bg-[#0E1629] h-full shadow-2xl border-l border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between overflow-y-auto">
                 <div class="space-y-5">
@@ -450,263 +381,62 @@
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
                         </button>
                     </div>
-
                     <div id="drawer-summary-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
                     <div>
                         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Cluster Metrics</div>
                         <div id="drawer-cluster-list" class="space-y-2.5"></div>
                     </div>
                 </div>
-
                 <div class="pt-4 mt-6 border-t border-slate-200 dark:border-slate-800 flex justify-end">
-                    <button onclick="closeDailyDrawer()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">
-                        Close Drawer
-                    </button>
+                    <button onclick="closeDailyDrawer()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">Close Drawer</button>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- Footer -->
     <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <div>
-            CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 21-12-2026)
-        </div>
-        <div class="font-medium text-slate-700 dark:text-slate-300">
-            Executive NOC Intelligence
-        </div>
+        <div>CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 22-12-2026)</div>
+        <div class="font-medium text-slate-700 dark:text-slate-300">Executive NOC Intelligence</div>
     </footer>
 
     <script>
-        // =====================================================================
-        // 1. 21-DAY DATASET (01-12-2026 to 21-12-2026) & OFFICIAL GRAND TOTALS
-        // =====================================================================
+        // 22-day dataset (01-12-2026 to 22-12-2026)
         const RAW_DATA = [
-            {
-                date: "01-12-2026",
-                Ambikapur: { outage: 4231, avail: 99.82 },
-                Bilaspur: { outage: 2275, avail: 99.90 },
-                "Durg Bhilainagar": { outage: 453, avail: 99.97 },
-                Jagdalpur: { outage: 7072, avail: 99.73 },
-                Raipur: { outage: 2280, avail: 99.90 },
-                totalOutage: 16311,
-                totalAvail: 99.85
-            },
-            {
-                date: "02-12-2026",
-                Ambikapur: { outage: 4296, avail: 99.82 },
-                Bilaspur: { outage: 2015, avail: 99.91 },
-                "Durg Bhilainagar": { outage: 694, avail: 99.96 },
-                Jagdalpur: { outage: 9298, avail: 99.65 },
-                Raipur: { outage: 3335, avail: 99.85 },
-                totalOutage: 19639,
-                totalAvail: 99.82
-            },
-            {
-                date: "03-12-2026",
-                Ambikapur: { outage: 3872, avail: 99.84 },
-                Bilaspur: { outage: 2735, avail: 99.88 },
-                "Durg Bhilainagar": { outage: 1252, avail: 99.92 },
-                Jagdalpur: { outage: 7391, avail: 99.72 },
-                Raipur: { outage: 2920, avail: 99.87 },
-                totalOutage: 18169,
-                totalAvail: 99.84
-            },
-            {
-                date: "04-12-2026",
-                Ambikapur: { outage: 2692, avail: 99.89 },
-                Bilaspur: { outage: 2939, avail: 99.87 },
-                "Durg Bhilainagar": { outage: 881, avail: 99.94 },
-                Jagdalpur: { outage: 6890, avail: 99.74 },
-                Raipur: { outage: 1660, avail: 99.92 },
-                totalOutage: 15061,
-                totalAvail: 99.86
-            },
-            {
-                date: "05-12-2026",
-                Ambikapur: { outage: 5249, avail: 99.78 },
-                Bilaspur: { outage: 3599, avail: 99.85 },
-                "Durg Bhilainagar": { outage: 931, avail: 99.94 },
-                Jagdalpur: { outage: 12576, avail: 99.53 },
-                Raipur: { outage: 4116, avail: 99.81 },
-                totalOutage: 26471,
-                totalAvail: 99.76
-            },
-            {
-                date: "06-12-2026",
-                Ambikapur: { outage: 4570, avail: 99.81 },
-                Bilaspur: { outage: 2161, avail: 99.91 },
-                "Durg Bhilainagar": { outage: 937, avail: 99.94 },
-                Jagdalpur: { outage: 7266, avail: 99.73 },
-                Raipur: { outage: 3989, avail: 99.82 },
-                totalOutage: 18923,
-                totalAvail: 99.83
-            },
-            {
-                date: "07-12-2026",
-                Ambikapur: { outage: 4265, avail: 99.82 },
-                Bilaspur: { outage: 1829, avail: 99.92 },
-                "Durg Bhilainagar": { outage: 867, avail: 99.94 },
-                Jagdalpur: { outage: 5881, avail: 99.78 },
-                Raipur: { outage: 2704, avail: 99.88 },
-                totalOutage: 15546,
-                totalAvail: 99.86
-            },
-            {
-                date: "08-12-2026",
-                Ambikapur: { outage: 5861, avail: 99.76 },
-                Bilaspur: { outage: 4018, avail: 99.83 },
-                "Durg Bhilainagar": { outage: 600, avail: 99.96 },
-                Jagdalpur: { outage: 4808, avail: 99.82 },
-                Raipur: { outage: 3049, avail: 99.86 },
-                totalOutage: 18336,
-                totalAvail: 99.84
-            },
-            {
-                date: "09-12-2026",
-                Ambikapur: { outage: 4846, avail: 99.80 },
-                Bilaspur: { outage: 2027, avail: 99.91 },
-                "Durg Bhilainagar": { outage: 843, avail: 99.95 },
-                Jagdalpur: { outage: 6638, avail: 99.75 },
-                Raipur: { outage: 1972, avail: 99.91 },
-                totalOutage: 16325,
-                totalAvail: 99.85
-            },
-            {
-                date: "10-12-2026",
-                Ambikapur: { outage: 3620, avail: 99.85 },
-                Bilaspur: { outage: 1622, avail: 99.93 },
-                "Durg Bhilainagar": { outage: 1137, avail: 99.93 },
-                Jagdalpur: { outage: 8396, avail: 99.68 },
-                Raipur: { outage: 3327, avail: 99.85 },
-                totalOutage: 18101,
-                totalAvail: 99.84
-            },
-            {
-                date: "11-12-2026",
-                Ambikapur: { outage: 5254, avail: 99.78 },
-                Bilaspur: { outage: 2539, avail: 99.89 },
-                "Durg Bhilainagar": { outage: 1241, avail: 99.92 },
-                Jagdalpur: { outage: 8114, avail: 99.70 },
-                Raipur: { outage: 2484, avail: 99.89 },
-                totalOutage: 19632,
-                totalAvail: 99.82
-            },
-            {
-                date: "12-12-2026",
-                Ambikapur: { outage: 4661, avail: 99.81 },
-                Bilaspur: { outage: 2449, avail: 99.89 },
-                "Durg Bhilainagar": { outage: 553, avail: 99.96 },
-                Jagdalpur: { outage: 8741, avail: 99.67 },
-                Raipur: { outage: 2382, avail: 99.89 },
-                totalOutage: 18787,
-                totalAvail: 99.83
-            },
-            {
-                date: "13-12-2026",
-                Ambikapur: { outage: 5590, avail: 99.77 },
-                Bilaspur: { outage: 2252, avail: 99.90 },
-                "Durg Bhilainagar": { outage: 216, avail: 99.99 },
-                Jagdalpur: { outage: 9423, avail: 99.65 },
-                Raipur: { outage: 2472, avail: 99.89 },
-                totalOutage: 19953,
-                totalAvail: 99.82
-            },
-            {
-                date: "14-12-2026",
-                Ambikapur: { outage: 4212, avail: 99.82 },
-                Bilaspur: { outage: 1555, avail: 99.93 },
-                "Durg Bhilainagar": { outage: 394, avail: 99.97 },
-                Jagdalpur: { outage: 7543, avail: 99.72 },
-                Raipur: { outage: 3650, avail: 99.83 },
-                totalOutage: 17354,
-                totalAvail: 99.84
-            },
-            {
-                date: "15-12-2026",
-                Ambikapur: { outage: 5296, avail: 99.78 },
-                Bilaspur: { outage: 1967, avail: 99.92 },
-                "Durg Bhilainagar": { outage: 807, avail: 99.95 },
-                Jagdalpur: { outage: 7586, avail: 99.72 },
-                Raipur: { outage: 3079, avail: 99.86 },
-                totalOutage: 18736,
-                totalAvail: 99.83
-            },
-            {
-                date: "16-12-2026",
-                Ambikapur: { outage: 8371, avail: 99.65 },
-                Bilaspur: { outage: 1386, avail: 99.94 },
-                "Durg Bhilainagar": { outage: 1778, avail: 99.89 },
-                Jagdalpur: { outage: 6419, avail: 99.76 },
-                Raipur: { outage: 3865, avail: 99.82 },
-                totalOutage: 21819,
-                totalAvail: 99.80
-            },
-            {
-                date: "17-12-2026",
-                Ambikapur: { outage: 4946, avail: 99.79 },
-                Bilaspur: { outage: 1785, avail: 99.92 },
-                "Durg Bhilainagar": { outage: 365, avail: 99.98 },
-                Jagdalpur: { outage: 10742, avail: 99.60 },
-                Raipur: { outage: 1438, avail: 99.93 },
-                totalOutage: 19276,
-                totalAvail: 99.83
-            },
-            {
-                date: "18-12-2026",
-                Ambikapur: { outage: 4027, avail: 99.83 },
-                Bilaspur: { outage: 2405, avail: 99.90 },
-                "Durg Bhilainagar": { outage: 632, avail: 99.96 },
-                Jagdalpur: { outage: 12882, avail: 99.52 },
-                Raipur: { outage: 2935, avail: 99.87 },
-                totalOutage: 22881,
-                totalAvail: 99.79
-            },
-            {
-                date: "19-12-2026",
-                Ambikapur: { outage: 5216, avail: 99.78 },
-                Bilaspur: { outage: 2326, avail: 99.90 },
-                "Durg Bhilainagar": { outage: 627, avail: 99.96 },
-                Jagdalpur: { outage: 10394, avail: 99.61 },
-                Raipur: { outage: 2758, avail: 99.87 },
-                totalOutage: 21320,
-                totalAvail: 99.81
-            },
-            {
-                date: "20-12-2026",
-                Ambikapur: { outage: 5086, avail: 99.79 },
-                Bilaspur: { outage: 2540, avail: 99.89 },
-                "Durg Bhilainagar": { outage: 646, avail: 99.96 },
-                Jagdalpur: { outage: 8343, avail: 99.69 },
-                Raipur: { outage: 2500, avail: 99.89 },
-                totalOutage: 19116,
-                totalAvail: 99.83
-            },
-            {
-                date: "21-12-2026",
-                Ambikapur: { outage: 4469, avail: 99.81 },
-                Bilaspur: { outage: 2040, avail: 99.91 },
-                "Durg Bhilainagar": { outage: 91, avail: 99.99 },
-                Jagdalpur: { outage: 6320, avail: 99.76 },
-                Raipur: { outage: 2481, avail: 99.89 },
-                totalOutage: 15401,
-                totalAvail: 99.86
-            }
+            { date: "01-12-2026", Ambikapur: { outage: 4231, avail: 99.82 }, Bilaspur: { outage: 2275, avail: 99.90 }, "Durg Bhilainagar": { outage: 453, avail: 99.97 }, Jagdalpur: { outage: 7072, avail: 99.73 }, Raipur: { outage: 2280, avail: 99.90 }, totalOutage: 16311, totalAvail: 99.85 },
+            { date: "02-12-2026", Ambikapur: { outage: 4296, avail: 99.82 }, Bilaspur: { outage: 2015, avail: 99.91 }, "Durg Bhilainagar": { outage: 694, avail: 99.96 }, Jagdalpur: { outage: 9298, avail: 99.65 }, Raipur: { outage: 3335, avail: 99.85 }, totalOutage: 19639, totalAvail: 99.82 },
+            { date: "03-12-2026", Ambikapur: { outage: 3872, avail: 99.84 }, Bilaspur: { outage: 2735, avail: 99.88 }, "Durg Bhilainagar": { outage: 1252, avail: 99.92 }, Jagdalpur: { outage: 7391, avail: 99.72 }, Raipur: { outage: 2920, avail: 99.87 }, totalOutage: 18169, totalAvail: 99.84 },
+            { date: "04-12-2026", Ambikapur: { outage: 2692, avail: 99.89 }, Bilaspur: { outage: 2939, avail: 99.87 }, "Durg Bhilainagar": { outage: 881, avail: 99.94 }, Jagdalpur: { outage: 6890, avail: 99.74 }, Raipur: { outage: 1660, avail: 99.92 }, totalOutage: 15061, totalAvail: 99.86 },
+            { date: "05-12-2026", Ambikapur: { outage: 5249, avail: 99.78 }, Bilaspur: { outage: 3599, avail: 99.85 }, "Durg Bhilainagar": { outage: 931, avail: 99.94 }, Jagdalpur: { outage: 12576, avail: 99.53 }, Raipur: { outage: 4116, avail: 99.81 }, totalOutage: 26471, totalAvail: 99.76 },
+            { date: "06-12-2026", Ambikapur: { outage: 4570, avail: 99.81 }, Bilaspur: { outage: 2161, avail: 99.91 }, "Durg Bhilainagar": { outage: 937, avail: 99.94 }, Jagdalpur: { outage: 7266, avail: 99.73 }, Raipur: { outage: 3989, avail: 99.82 }, totalOutage: 18923, totalAvail: 99.83 },
+            { date: "07-12-2026", Ambikapur: { outage: 4265, avail: 99.82 }, Bilaspur: { outage: 1829, avail: 99.92 }, "Durg Bhilainagar": { outage: 867, avail: 99.94 }, Jagdalpur: { outage: 5881, avail: 99.78 }, Raipur: { outage: 2704, avail: 99.88 }, totalOutage: 15546, totalAvail: 99.86 },
+            { date: "08-12-2026", Ambikapur: { outage: 5861, avail: 99.76 }, Bilaspur: { outage: 4018, avail: 99.83 }, "Durg Bhilainagar": { outage: 600, avail: 99.96 }, Jagdalpur: { outage: 4808, avail: 99.82 }, Raipur: { outage: 3049, avail: 99.86 }, totalOutage: 18336, totalAvail: 99.84 },
+            { date: "09-12-2026", Ambikapur: { outage: 4846, avail: 99.80 }, Bilaspur: { outage: 2027, avail: 99.91 }, "Durg Bhilainagar": { outage: 843, avail: 99.95 }, Jagdalpur: { outage: 6638, avail: 99.75 }, Raipur: { outage: 1972, avail: 99.91 }, totalOutage: 16325, totalAvail: 99.85 },
+            { date: "10-12-2026", Ambikapur: { outage: 3620, avail: 99.85 }, Bilaspur: { outage: 1622, avail: 99.93 }, "Durg Bhilainagar": { outage: 1137, avail: 99.93 }, Jagdalpur: { outage: 8396, avail: 99.68 }, Raipur: { outage: 3327, avail: 99.85 }, totalOutage: 18101, totalAvail: 99.84 },
+            { date: "11-12-2026", Ambikapur: { outage: 5254, avail: 99.78 }, Bilaspur: { outage: 2539, avail: 99.89 }, "Durg Bhilainagar": { outage: 1241, avail: 99.92 }, Jagdalpur: { outage: 8114, avail: 99.70 }, Raipur: { outage: 2484, avail: 99.89 }, totalOutage: 19632, totalAvail: 99.82 },
+            { date: "12-12-2026", Ambikapur: { outage: 4661, avail: 99.81 }, Bilaspur: { outage: 2449, avail: 99.89 }, "Durg Bhilainagar": { outage: 553, avail: 99.96 }, Jagdalpur: { outage: 8741, avail: 99.67 }, Raipur: { outage: 2382, avail: 99.89 }, totalOutage: 18787, totalAvail: 99.83 },
+            { date: "13-12-2026", Ambikapur: { outage: 5590, avail: 99.77 }, Bilaspur: { outage: 2252, avail: 99.90 }, "Durg Bhilainagar": { outage: 216, avail: 99.99 }, Jagdalpur: { outage: 9423, avail: 99.65 }, Raipur: { outage: 2472, avail: 99.89 }, totalOutage: 19953, totalAvail: 99.82 },
+            { date: "14-12-2026", Ambikapur: { outage: 4212, avail: 99.82 }, Bilaspur: { outage: 1555, avail: 99.93 }, "Durg Bhilainagar": { outage: 394, avail: 99.97 }, Jagdalpur: { outage: 7543, avail: 99.72 }, Raipur: { outage: 3650, avail: 99.83 }, totalOutage: 17354, totalAvail: 99.84 },
+            { date: "15-12-2026", Ambikapur: { outage: 5296, avail: 99.78 }, Bilaspur: { outage: 1967, avail: 99.92 }, "Durg Bhilainagar": { outage: 807, avail: 99.95 }, Jagdalpur: { outage: 7586, avail: 99.72 }, Raipur: { outage: 3079, avail: 99.86 }, totalOutage: 18736, totalAvail: 99.83 },
+            { date: "16-12-2026", Ambikapur: { outage: 8371, avail: 99.65 }, Bilaspur: { outage: 1386, avail: 99.94 }, "Durg Bhilainagar": { outage: 1778, avail: 99.89 }, Jagdalpur: { outage: 6419, avail: 99.76 }, Raipur: { outage: 3865, avail: 99.82 }, totalOutage: 21819, totalAvail: 99.80 },
+            { date: "17-12-2026", Ambikapur: { outage: 4946, avail: 99.79 }, Bilaspur: { outage: 1785, avail: 99.92 }, "Durg Bhilainagar": { outage: 365, avail: 99.98 }, Jagdalpur: { outage: 10742, avail: 99.60 }, Raipur: { outage: 1438, avail: 99.93 }, totalOutage: 19276, totalAvail: 99.83 },
+            { date: "18-12-2026", Ambikapur: { outage: 4027, avail: 99.83 }, Bilaspur: { outage: 2405, avail: 99.90 }, "Durg Bhilainagar": { outage: 632, avail: 99.96 }, Jagdalpur: { outage: 12882, avail: 99.52 }, Raipur: { outage: 2935, avail: 99.87 }, totalOutage: 22881, totalAvail: 99.79 },
+            { date: "19-12-2026", Ambikapur: { outage: 5216, avail: 99.78 }, Bilaspur: { outage: 2326, avail: 99.90 }, "Durg Bhilainagar": { outage: 627, avail: 99.96 }, Jagdalpur: { outage: 10394, avail: 99.61 }, Raipur: { outage: 2758, avail: 99.87 }, totalOutage: 21320, totalAvail: 99.81 },
+            { date: "20-12-2026", Ambikapur: { outage: 5086, avail: 99.79 }, Bilaspur: { outage: 2540, avail: 99.89 }, "Durg Bhilainagar": { outage: 646, avail: 99.96 }, Jagdalpur: { outage: 8343, avail: 99.69 }, Raipur: { outage: 2500, avail: 99.89 }, totalOutage: 19116, totalAvail: 99.83 },
+            { date: "21-12-2026", Ambikapur: { outage: 4469, avail: 99.81 }, Bilaspur: { outage: 2040, avail: 99.91 }, "Durg Bhilainagar": { outage: 91, avail: 99.99 }, Jagdalpur: { outage: 6320, avail: 99.76 }, Raipur: { outage: 2481, avail: 99.89 }, totalOutage: 15401, totalAvail: 99.86 },
+            { date: "22-12-2026", Ambikapur: { outage: 5026, avail: 99.79 }, Bilaspur: { outage: 1726, avail: 99.93 }, "Durg Bhilainagar": { outage: 1829, avail: 99.88 }, Jagdalpur: { outage: 7203, avail: 99.73 }, Raipur: { outage: 2193, avail: 99.90 }, totalOutage: 17977, totalAvail: 99.84 }
         ];
 
         const OFFICIAL_GRAND_TOTAL = {
-            Ambikapur: { outage: 100630, avail: 99.80 },
-            Bilaspur: { outage: 48464, avail: 99.90 },
-            "Durg Bhilainagar": { outage: 15944, avail: 99.95 },
-            Jagdalpur: { outage: 172724, avail: 99.69 },
-            Raipur: { outage: 59395, avail: 99.87 },
-            totalOutage: 397156,
+            Ambikapur: { outage: 105656, avail: 99.80 },
+            Bilaspur: { outage: 50190, avail: 99.90 },
+            "Durg Bhilainagar": { outage: 17773, avail: 99.95 },
+            Jagdalpur: { outage: 179926, avail: 99.69 },
+            Raipur: { outage: 61588, avail: 99.87 },
+            totalOutage: 415133,
             totalAvail: 99.83
         };
 
         const SLA_TARGET = 99.85;
-
         const CLUSTERS = [
             { name: "Ambikapur", color: "#3b82f6" },
             { name: "Bilaspur", color: "#8b5cf6" },
@@ -714,9 +444,7 @@
             { name: "Jagdalpur", color: "#f97316" },
             { name: "Raipur", color: "#06b6d4" }
         ];
-
         const ORDERED_CLUSTERS = CLUSTERS.map(c => c.name);
-
         const state = {
             dateRange: "all",
             spotlightCluster: null,
@@ -727,106 +455,37 @@
             sortAsc: true,
             showTotalAvgLine: true
         };
+        let availTrendChartInstance = null, outageDailyChartInstance = null, statusBannerTimer = null;
 
-        let availTrendChartInstance = null;
-        let outageDailyChartInstance = null;
-        let statusBannerTimer = null;
-
-        function isDarkMode() {
-            return document.documentElement.classList.contains("dark");
-        }
-
-        function formatInt(val) {
-            const num = Number(val);
-            if (!Number.isFinite(num)) return "0";
-            return Math.round(num).toLocaleString("en-IN");
-        }
-
+        function isDarkMode() { return document.documentElement.classList.contains("dark"); }
+        function formatInt(val) { const num = Number(val); return Number.isFinite(num) ? Math.round(num).toLocaleString("en-IN") : "0"; }
         function showStatusBanner(message, isError = false) {
-            const banner = document.getElementById("status-banner");
-            const textEl = document.getElementById("status-banner-text");
-            const iconEl = document.getElementById("status-banner-icon");
+            const banner = document.getElementById("status-banner"), textEl = document.getElementById("status-banner-text"), iconEl = document.getElementById("status-banner-icon");
             if (!banner || !textEl) return;
-
             textEl.textContent = message;
-            if (iconEl) {
-                iconEl.setAttribute("class", isError ? "w-4 h-4 text-rose-400 shrink-0" : "w-4 h-4 text-emerald-400 shrink-0");
-            }
+            if (iconEl) iconEl.setAttribute("class", isError ? "w-4 h-4 text-rose-400 shrink-0" : "w-4 h-4 text-emerald-400 shrink-0");
             banner.classList.remove("hidden");
-
             if (statusBannerTimer) clearTimeout(statusBannerTimer);
-            statusBannerTimer = setTimeout(() => {
-                banner.classList.add("hidden");
-            }, 3500);
+            statusBannerTimer = setTimeout(() => banner.classList.add("hidden"), 3500);
         }
 
         function getSLATier(avail) {
             const v = Number(avail) || 0;
-            if (v >= 99.95) {
-                return {
-                    shortLabel: "SLA+",
-                    bgHex: "#38a169",
-                    badgeStyle: "background-color: #38a169; color: #ffffff; font-weight: 700;"
-                };
-            }
-            if (v >= 99.90) {
-                return {
-                    shortLabel: "OPT",
-                    bgHex: "#68d391",
-                    badgeStyle: "background-color: #68d391; color: #064e3b; font-weight: 700;"
-                };
-            }
-            if (v >= 99.85) {
-                return {
-                    shortLabel: "OK",
-                    bgHex: "#c6f6d5",
-                    badgeStyle: "background-color: #c6f6d5; color: #065f46; font-weight: 700;"
-                };
-            }
-            if (v >= 99.80) {
-                return {
-                    shortLabel: "WARN",
-                    bgHex: "#eab308",
-                    badgeStyle: "background-color: #fefcbf; color: #713f12; font-weight: 700;"
-                };
-            }
-            if (v >= 99.65) {
-                return {
-                    shortLabel: "DIP",
-                    bgHex: "#f97316",
-                    badgeStyle: "background-color: #fbd38d; color: #7c2d12; font-weight: 700;"
-                };
-            }
-            return {
-                shortLabel: "CRIT",
-                bgHex: "#ef4444",
-                badgeStyle: "background-color: #fc8181; color: #7f1d1d; font-weight: 800;"
-            };
+            if (v >= 99.95) return { shortLabel: "SLA+", bgHex: "#38a169", badgeStyle: "background-color: #38a169; color: #ffffff; font-weight: 700;" };
+            if (v >= 99.90) return { shortLabel: "OPT", bgHex: "#68d391", badgeStyle: "background-color: #68d391; color: #064e3b; font-weight: 700;" };
+            if (v >= 99.85) return { shortLabel: "OK", bgHex: "#c6f6d5", badgeStyle: "background-color: #c6f6d5; color: #065f46; font-weight: 700;" };
+            if (v >= 99.80) return { shortLabel: "WARN", bgHex: "#eab308", badgeStyle: "background-color: #fefcbf; color: #713f12; font-weight: 700;" };
+            if (v >= 99.65) return { shortLabel: "DIP", bgHex: "#f97316", badgeStyle: "background-color: #fbd38d; color: #7c2d12; font-weight: 700;" };
+            return { shortLabel: "CRIT", bgHex: "#ef4444", badgeStyle: "background-color: #fc8181; color: #7f1d1d; font-weight: 800;" };
         }
 
         function getOutageIntensityStyle(val, maxRef = 13000) {
             const num = Number(val) || 0;
             const ratio = Math.max(0, Math.min(1, num / maxRef));
             const barWidth = `${Math.max(8, Math.round(ratio * 100))}%`;
-            if (ratio >= 0.7) {
-                return {
-                    style: "background-color: rgba(245, 158, 11, 0.24);",
-                    textClass: "font-extrabold text-amber-800 dark:text-amber-200",
-                    barWidth
-                };
-            }
-            if (ratio >= 0.35) {
-                return {
-                    style: "background-color: rgba(245, 158, 11, 0.14);",
-                    textClass: "font-semibold text-amber-700 dark:text-amber-300",
-                    barWidth
-                };
-            }
-            return {
-                style: "background-color: rgba(245, 158, 11, 0.06);",
-                textClass: "font-medium text-slate-700 dark:text-slate-300",
-                barWidth
-            };
+            if (ratio >= 0.7) return { style: "background-color: rgba(245, 158, 11, 0.24);", textClass: "font-extrabold text-amber-800 dark:text-amber-200", barWidth };
+            if (ratio >= 0.35) return { style: "background-color: rgba(245, 158, 11, 0.14);", textClass: "font-semibold text-amber-700 dark:text-amber-300", barWidth };
+            return { style: "background-color: rgba(245, 158, 11, 0.06);", textClass: "font-medium text-slate-700 dark:text-slate-300", barWidth };
         }
 
         let activeDataset = RAW_DATA.map(r => ({
@@ -844,191 +503,101 @@
             const clusters = {};
             ORDERED_CLUSTERS.forEach(c => {
                 const sumOut = rows.reduce((acc, r) => acc + (Number(r?.[c]?.outage) || 0), 0);
-                const avgAv = rows.length
-                    ? Number((rows.reduce((acc, r) => acc + (Number(r?.[c]?.avail) || 0), 0) / rows.length).toFixed(2))
-                    : 0;
+                const avgAv = rows.length ? Number((rows.reduce((acc, r) => acc + (Number(r?.[c]?.avail) || 0), 0) / rows.length).toFixed(2)) : 0;
                 clusters[c] = { outage: sumOut, avail: avgAv };
             });
             const totalOutage = rows.reduce((acc, r) => acc + (Number(r?.totalOutage) || 0), 0);
-            const totalAvail = rows.length
-                ? Number((rows.reduce((acc, r) => acc + (Number(r?.totalAvail) || 0), 0) / rows.length).toFixed(2))
-                : 0;
+            const totalAvail = rows.length ? Number((rows.reduce((acc, r) => acc + (Number(r?.totalAvail) || 0), 0) / rows.length).toFixed(2)) : 0;
             return { ...clusters, totalOutage, totalAvail };
         }
 
         function getDateSortKey(dateStr) {
             const parts = String(dateStr || "").trim().split(/[-/]/);
             if (parts.length === 3) {
-                const dd = parts[0].padStart(2, "0");
-                const mm = parts[1].padStart(2, "0");
-                const yyyy = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
-                const numericKey = Number(`${yyyy}${mm}${dd}`);
-                if (Number.isFinite(numericKey)) return numericKey;
+                const dd = parts[0].padStart(2, "0"), mm = parts[1].padStart(2, "0"), yyyy = parts[2].length === 2 ? `20${parts[2]}` : parts[2];
+                const n = Number(`${yyyy}${mm}${dd}`);
+                if (Number.isFinite(n)) return n;
             }
             return Number.MAX_SAFE_INTEGER;
         }
 
         function syncWeekRangeButtons() {
             const totalDays = Array.isArray(activeDataset) ? activeDataset.length : 0;
-            const w3Btn = document.getElementById("btn-range-week3");
-            const w4Btn = document.getElementById("btn-range-week4");
-
-            const hasWeek3 = totalDays > 14;
-            const hasWeek4 = totalDays > 21;
-
+            const w3Btn = document.getElementById("btn-range-week3"), w4Btn = document.getElementById("btn-range-week4");
+            const hasWeek3 = totalDays > 14, hasWeek4 = totalDays > 21;
             if (w3Btn) {
                 w3Btn.classList.toggle("hidden", !hasWeek3);
                 if (hasWeek3 && activeDataset[14]) {
-                    const startLabel = activeDataset[14].date.slice(0, 5);
-                    const endRow = activeDataset[Math.min(20, totalDays - 1)] || activeDataset[14];
-                    const endLabel = endRow.date.slice(0, 5);
-                    w3Btn.textContent = startLabel === endLabel
-                        ? `Week 3 (${startLabel})`
-                        : `Week 3 (${startLabel.slice(0, 2)}–${endLabel.slice(0, 2)} Dec)`;
+                    const startLabel = activeDataset[14].date.slice(0, 5), endRow = activeDataset[Math.min(20, totalDays - 1)] || activeDataset[14], endLabel = endRow.date.slice(0, 5);
+                    w3Btn.textContent = startLabel === endLabel ? `Week 3 (${startLabel})` : `Week 3 (${startLabel.slice(0, 2)}–${endLabel.slice(0, 2)} Dec)`;
                 }
             }
-
             if (w4Btn) {
                 w4Btn.classList.toggle("hidden", !hasWeek4);
                 if (hasWeek4 && activeDataset[21]) {
-                    const startLabel = activeDataset[21].date.slice(0, 5);
-                    const endLabel = activeDataset[totalDays - 1].date.slice(0, 5);
-                    w4Btn.textContent = `Week 4 (${startLabel}–${endLabel})`;
+                    const startLabel = activeDataset[21].date.slice(0, 5), endLabel = activeDataset[totalDays - 1].date.slice(0, 5);
+                    w4Btn.textContent = startLabel === endLabel ? `Week 4 (${startLabel})` : `Week 4 (${startLabel}–${endLabel})`;
                 }
             }
-
-            if ((state.dateRange === "week3" && !hasWeek3) || (state.dateRange === "week4" && !hasWeek4)) {
-                state.dateRange = "all";
-            }
+            if ((state.dateRange === "week3" && !hasWeek3) || (state.dateRange === "week4" && !hasWeek4)) state.dateRange = "all";
         }
 
         function refreshPeriodHeaderLabel(dataset) {
-            const labelEl = document.getElementById("active-period-label");
-            const headerPillEl = document.getElementById("header-date-range-pill");
-
+            const labelEl = document.getElementById("active-period-label"), headerPillEl = document.getElementById("header-date-range-pill");
             syncWeekRangeButtons();
             const fullRows = Array.isArray(activeDataset) && activeDataset.length > 0 ? activeDataset : [];
             if (headerPillEl) {
-                const pillText = fullRows.length > 0
-                    ? `${fullRows[0].date} to ${fullRows[fullRows.length - 1].date} (${fullRows.length} Days)`
-                    : "No Data Loaded";
-                headerPillEl.innerHTML = `
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                    ${pillText}
-                `;
+                const pillText = fullRows.length > 0 ? `${fullRows[0].date} to ${fullRows[fullRows.length - 1].date} (${fullRows.length} Days)` : "No Data Loaded";
+                headerPillEl.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>${pillText}`;
             }
-
             if (!labelEl) return;
-
             const activeRows = Array.isArray(dataset) && dataset.length > 0 ? dataset : activeDataset;
-            if (!activeRows || activeRows.length === 0) {
-                labelEl.textContent = "No Data Loaded";
-                return;
-            }
-
-            const firstDate = activeRows[0].date;
-            const lastDate = activeRows[activeRows.length - 1].date;
-            if (state.dateRange === "all") {
-                labelEl.textContent = `All ${activeRows.length} Days (${firstDate} to ${lastDate})`;
-            } else if (state.dateRange === "week1") {
-                labelEl.textContent = `Week 1 (${firstDate} to ${lastDate})`;
-            } else if (state.dateRange === "week2") {
-                labelEl.textContent = `Week 2 (${firstDate} to ${lastDate})`;
-            } else if (state.dateRange === "week3") {
-                labelEl.textContent = `Week 3 (${firstDate} to ${lastDate})`;
-            } else {
-                labelEl.textContent = `Week 4 (${firstDate} to ${lastDate})`;
-            }
+            if (!activeRows || activeRows.length === 0) { labelEl.textContent = "No Data Loaded"; return; }
+            const firstDate = activeRows[0].date, lastDate = activeRows[activeRows.length - 1].date;
+            if (state.dateRange === "all") labelEl.textContent = `All ${activeRows.length} Days (${firstDate} to ${lastDate})`;
+            else if (state.dateRange === "week1") labelEl.textContent = `Week 1 (${firstDate} to ${lastDate})`;
+            else if (state.dateRange === "week2") labelEl.textContent = `Week 2 (${firstDate} to ${lastDate})`;
+            else if (state.dateRange === "week3") labelEl.textContent = `Week 3 (${firstDate} to ${lastDate})`;
+            else labelEl.textContent = `Week 4 (${firstDate} to ${lastDate})`;
         }
 
         function getFilteredDataset() {
-            try {
-                if (!Array.isArray(activeDataset) || activeDataset.length === 0) return [];
-                if (state.dateRange === "week1") return activeDataset.slice(0, 7);
-                if (state.dateRange === "week2") return activeDataset.slice(7, 14);
-                if (state.dateRange === "week3") return activeDataset.slice(14, 21);
-                if (state.dateRange === "week4") return activeDataset.slice(21);
-                return activeDataset;
-            } catch (err) {
-                console.error("Error filtering dataset:", err);
-                return activeDataset || [];
-            }
+            if (!Array.isArray(activeDataset) || activeDataset.length === 0) return [];
+            if (state.dateRange === "week1") return activeDataset.slice(0, 7);
+            if (state.dateRange === "week2") return activeDataset.slice(7, 14);
+            if (state.dateRange === "week3") return activeDataset.slice(14, 21);
+            if (state.dateRange === "week4") return activeDataset.slice(21);
+            return activeDataset;
         }
 
         function computePeriodSummary(dataset) {
-            if (!Array.isArray(dataset) || dataset.length === 0) {
-                return {
-                    clusters: {
-                        Ambikapur: { outage: 0, avail: 0 },
-                        Bilaspur: { outage: 0, avail: 0 },
-                        "Durg Bhilainagar": { outage: 0, avail: 0 },
-                        Jagdalpur: { outage: 0, avail: 0 },
-                        Raipur: { outage: 0, avail: 0 }
-                    },
-                    totalOutage: 0,
-                    totalAvail: 0
-                };
-            }
-
+            if (!Array.isArray(dataset) || dataset.length === 0) return { clusters: Object.fromEntries(ORDERED_CLUSTERS.map(c => [c, { outage: 0, avail: 0 }])), totalOutage: 0, totalAvail: 0 };
             if (state.dateRange === "all" && dataset.length === RAW_DATA.length) {
-                return {
-                    clusters: {
-                        Ambikapur: { ...OFFICIAL_GRAND_TOTAL.Ambikapur },
-                        Bilaspur: { ...OFFICIAL_GRAND_TOTAL.Bilaspur },
-                        "Durg Bhilainagar": { ...OFFICIAL_GRAND_TOTAL["Durg Bhilainagar"] },
-                        Jagdalpur: { ...OFFICIAL_GRAND_TOTAL.Jagdalpur },
-                        Raipur: { ...OFFICIAL_GRAND_TOTAL.Raipur }
-                    },
-                    totalOutage: OFFICIAL_GRAND_TOTAL.totalOutage,
-                    totalAvail: OFFICIAL_GRAND_TOTAL.totalAvail
-                };
+                const clusters = {};
+                ORDERED_CLUSTERS.forEach(c => { clusters[c] = { ...OFFICIAL_GRAND_TOTAL[c] }; });
+                return { clusters, totalOutage: OFFICIAL_GRAND_TOTAL.totalOutage, totalAvail: OFFICIAL_GRAND_TOTAL.totalAvail };
             }
-
             const computed = computeGrandTotalFromRows(dataset);
             const clusters = {};
-            ORDERED_CLUSTERS.forEach(c => {
-                clusters[c] = { ...computed[c] };
-            });
-
-            return {
-                clusters,
-                totalOutage: computed.totalOutage,
-                totalAvail: computed.totalAvail
-            };
+            ORDERED_CLUSTERS.forEach(c => { clusters[c] = { ...computed[c] }; });
+            return { clusters, totalOutage: computed.totalOutage, totalAvail: computed.totalAvail };
         }
 
         function refreshDashboardData() {
-            try {
-                state.spotlightCluster = null;
-                state.slaFilter = "all";
-                state.sortCol = "date";
-                state.sortAsc = true;
-                const searchEl = document.getElementById("table-search");
-                if (searchEl) searchEl.value = "";
-                setSLAFilter("all");
-                setDateRange("all");
-                showStatusBanner("Dashboard refreshed.");
-            } catch (err) {
-                console.error("Refresh error:", err);
-                showStatusBanner("Could not refresh dashboard.", true);
-            }
+            state.spotlightCluster = null; state.slaFilter = "all"; state.sortCol = "date"; state.sortAsc = true;
+            const searchEl = document.getElementById("table-search");
+            if (searchEl) searchEl.value = "";
+            setSLAFilter("all"); setDateRange("all");
+            showStatusBanner("Dashboard refreshed.");
         }
 
         function updateClusterFilterButtons() {
             const allBtn = document.getElementById("filter-cluster-all");
-            if (allBtn) {
-                allBtn.className = !state.spotlightCluster
-                    ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-600 text-white shadow-xs"
-                    : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
-            }
-
+            if (allBtn) allBtn.className = !state.spotlightCluster ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-600 text-white shadow-xs" : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
             ORDERED_CLUSTERS.forEach(cName => {
                 const btn = document.getElementById(`filter-cluster-${cName}`);
                 if (!btn) return;
-                const active = state.spotlightCluster === cName;
-                btn.className = active
-                    ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40"
-                    : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
+                btn.className = state.spotlightCluster === cName ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40" : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
             });
         }
 
@@ -1036,15 +605,11 @@
             syncWeekRangeButtons();
             state.dateRange = range;
             refreshPeriodHeaderLabel(getFilteredDataset());
-
             ["all", "week1", "week2", "week3", "week4"].forEach(r => {
                 const btn = document.getElementById(`btn-range-${r}`);
                 if (!btn) return;
-                if (r === range) {
-                    btn.className = `${btn.classList.contains("hidden") ? "hidden " : ""}px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs`;
-                } else {
-                    btn.className = `${btn.classList.contains("hidden") ? "hidden " : ""}px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white`;
-                }
+                const hiddenPrefix = btn.classList.contains("hidden") ? "hidden " : "";
+                btn.className = r === range ? `${hiddenPrefix}px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs` : `${hiddenPrefix}px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white`;
             });
             updateDashboard();
         }
@@ -1054,11 +619,7 @@
             ["stacked", "grouped"].forEach(m => {
                 const btn = document.getElementById(`btn-outage-${m}`);
                 if (!btn) return;
-                if (m === mode) {
-                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
-                } else {
-                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
-                }
+                btn.className = m === mode ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs" : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
             });
             renderCharts();
         }
@@ -1066,18 +627,11 @@
         function setMatrixViewMode(mode) {
             state.matrixViewMode = mode;
             const tableEl = document.getElementById("cmp-matrix-table");
-            if (tableEl) {
-                tableEl.classList.remove("mode-avail", "mode-both", "mode-outage");
-                tableEl.classList.add(`mode-${mode}`);
-            }
+            if (tableEl) { tableEl.classList.remove("mode-avail", "mode-both", "mode-outage"); tableEl.classList.add(`mode-${mode}`); }
             ["avail", "both", "outage"].forEach(m => {
                 const btn = document.getElementById(`btn-matrix-${m}`);
                 if (!btn) return;
-                if (m === mode) {
-                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs";
-                } else {
-                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
-                }
+                btn.className = m === mode ? "px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs" : "px-2.5 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
             });
             renderTable();
         }
@@ -1087,447 +641,143 @@
             ["all", "high", "low", "peakOutage"].forEach(f => {
                 const btn = document.getElementById(`pill-sla-${f}`);
                 if (!btn) return;
-                if (f === filterVal) {
-                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer";
-                } else {
-                    btn.className = "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer";
-                }
+                btn.className = f === filterVal ? "px-2.5 py-1 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs transition-all cursor-pointer" : "px-2.5 py-1 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all cursor-pointer";
             });
             renderTable();
         }
 
-        function spotlightCluster(clusterName) {
-            if (state.spotlightCluster === clusterName) {
-                selectAllRegions();
-            } else {
-                state.spotlightCluster = clusterName;
-                updateDashboard();
-            }
-        }
-
-        function selectAllRegions() {
-            state.spotlightCluster = null;
-            updateDashboard();
-        }
-
-        function toggleGrandTotalLine() {
-            state.showTotalAvgLine = !state.showTotalAvgLine;
-            const btn = document.getElementById("btn-toggle-gt");
-            if (btn) btn.textContent = state.showTotalAvgLine ? "Total Avg: ON" : "Total Avg: OFF";
-            renderCharts();
-        }
-
-        function setRadialGauge(circleId, percentageFilled) {
-            const el = document.getElementById(circleId);
-            if (!el) return;
-            const circumference = 2 * Math.PI * 26;
-            const clamped = Math.max(5, Math.min(100, Number(percentageFilled) || 0));
-            const offset = circumference - (clamped / 100) * circumference;
-            el.style.strokeDashoffset = offset.toFixed(2);
-        }
+        function spotlightCluster(clusterName) { state.spotlightCluster = state.spotlightCluster === clusterName ? null : clusterName; updateDashboard(); }
+        function selectAllRegions() { state.spotlightCluster = null; updateDashboard(); }
+        function toggleGrandTotalLine() { state.showTotalAvgLine = !state.showTotalAvgLine; const btn = document.getElementById("btn-toggle-gt"); if (btn) btn.textContent = state.showTotalAvgLine ? "Total Avg: ON" : "Total Avg: OFF"; renderCharts(); }
+        function setRadialGauge(circleId, percentageFilled) { const el = document.getElementById(circleId); if (!el) return; const circumference = 2 * Math.PI * 26; const clamped = Math.max(5, Math.min(100, Number(percentageFilled) || 0)); el.style.strokeDashoffset = (circumference - (clamped / 100) * circumference).toFixed(2); }
 
         function updateKPICards() {
-            try {
-                const dataset = getFilteredDataset();
-                const summary = computePeriodSummary(dataset);
-                const isSLAOk = summary.totalAvail >= SLA_TARGET;
-
-                document.getElementById("kpi-overall-avail").textContent = `${summary.totalAvail.toFixed(2)}% Avg`;
-                document.getElementById("kpi-overall-outage").textContent = `Total Outage ${formatInt(summary.totalOutage)}`;
-                document.getElementById("ring-overall-label").textContent = `${summary.totalAvail.toFixed(1)}%`;
-                setRadialGauge("ring-overall", ((summary.totalAvail - 99.50) / 0.50) * 100);
-
-                const slaBadge = document.getElementById("kpi-sla-badge");
-                if (slaBadge) {
-                    slaBadge.textContent = isSLAOk ? "SLA ≥ 99.85%" : "SLA < 99.85%";
-                    slaBadge.className = isSLAOk
-                        ? "inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                        : "inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300";
-                }
-                document.getElementById("kpi-overall-sub").innerHTML = `
-                    <span>Target SLA: <strong class="text-slate-700 dark:text-slate-200">&ge; 99.85%</strong></span>
-                    <span>Status: <strong class="${isSLAOk ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}">${isSLAOk ? "Compliant" : "Below SLA"}</strong></span>
-                `;
-
-                const rankedByAvail = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
-                const bestCluster = rankedByAvail[0];
-                const bestData = summary.clusters[bestCluster];
-                const bestPeak = Math.max(...dataset.map(r => r[bestCluster].avail)).toFixed(2);
-
-                document.getElementById("kpi-best-name").textContent = bestCluster;
-                document.getElementById("kpi-best-avail").textContent = `${bestData.avail.toFixed(2)}% Avg`;
-                document.getElementById("kpi-best-outage").textContent = `Outage ${formatInt(bestData.outage)}`;
-                document.getElementById("kpi-best-sub").innerHTML = `
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">${dataset.length} Days</strong></span>
-                    <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">${bestPeak}%</strong></span>
-                `;
-
-                const rankedByOutage = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].outage - summary.clusters[a].outage);
-                const worstCluster = rankedByOutage[0];
-                const worstData = summary.clusters[worstCluster];
-                const worstMin = Math.min(...dataset.map(r => r[worstCluster].avail)).toFixed(2);
-
-                document.getElementById("kpi-worst-name").textContent = worstCluster;
-                document.getElementById("kpi-worst-avail").textContent = `${worstData.avail.toFixed(2)}% Avg`;
-                document.getElementById("kpi-worst-outage").textContent = `Outage ${formatInt(worstData.outage)}`;
-                document.getElementById("kpi-worst-sub").innerHTML = `
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">${dataset.length} Days</strong></span>
-                    <span>Min: <strong class="text-rose-600 dark:text-rose-400">${worstMin}%</strong></span>
-                `;
-
-                const worstDayRow = dataset.reduce(
-                    (best, r) => (r.totalOutage > best.totalOutage ? r : best),
-                    dataset[0] || RAW_DATA[4]
-                );
-                const topDayCluster = [...ORDERED_CLUSTERS].sort(
-                    (a, b) => worstDayRow[b].outage - worstDayRow[a].outage
-                )[0];
-                const topDayClusterStats = worstDayRow[topDayCluster];
-
-                document.getElementById("kpi-worst-day-date").textContent = worstDayRow.date;
-                document.getElementById("kpi-worst-day-outage").textContent = `${formatInt(worstDayRow.totalOutage)} min`;
-                document.getElementById("kpi-worst-day-avg").textContent = `${worstDayRow.totalAvail.toFixed(2)}% CG Circle Avg`;
-                document.getElementById("kpi-worst-day-jag").textContent = `${topDayCluster} ${formatInt(topDayClusterStats.outage)} min / ${topDayClusterStats.avail.toFixed(2)}%`;
-                document.getElementById("kpi-worst-day-sub").innerHTML = `
-                    <span>Click row in matrix for details</span>
-                    <button onclick="openDailyDrawer('${worstDayRow.date}')" class="font-semibold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">Inspect</button>
-                `;
-            } catch (err) {
-                console.error("KPI update failed:", err);
+            const dataset = getFilteredDataset(), summary = computePeriodSummary(dataset), isSLAOk = summary.totalAvail >= SLA_TARGET;
+            document.getElementById("kpi-overall-avail").textContent = `${summary.totalAvail.toFixed(2)}% Avg`;
+            document.getElementById("kpi-overall-outage").textContent = `Total Outage ${formatInt(summary.totalOutage)}`;
+            document.getElementById("ring-overall-label").textContent = `${summary.totalAvail.toFixed(1)}%`;
+            setRadialGauge("ring-overall", ((summary.totalAvail - 99.50) / 0.50) * 100);
+            const slaBadge = document.getElementById("kpi-sla-badge");
+            if (slaBadge) {
+                slaBadge.textContent = isSLAOk ? "SLA ≥ 99.85%" : "SLA < 99.85%";
+                slaBadge.className = isSLAOk ? "inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" : "inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300";
             }
+            document.getElementById("kpi-overall-sub").innerHTML = `<span>Target SLA: <strong class="text-slate-700 dark:text-slate-200">&ge; 99.85%</strong></span><span>Status: <strong class="${isSLAOk ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}">${isSLAOk ? "Compliant" : "Below SLA"}</strong></span>`;
+
+            const rankedByAvail = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
+            const bestCluster = rankedByAvail[0], bestData = summary.clusters[bestCluster], bestPeak = Math.max(...dataset.map(r => r[bestCluster].avail)).toFixed(2);
+            document.getElementById("kpi-best-name").textContent = bestCluster;
+            document.getElementById("kpi-best-avail").textContent = `${bestData.avail.toFixed(2)}% Avg`;
+            document.getElementById("kpi-best-outage").textContent = `Outage ${formatInt(bestData.outage)}`;
+            document.getElementById("kpi-best-sub").innerHTML = `<span>Period: <strong class="text-slate-700 dark:text-slate-200">${dataset.length} Days</strong></span><span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">${bestPeak}%</strong></span>`;
+
+            const rankedByOutage = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].outage - summary.clusters[a].outage);
+            const worstCluster = rankedByOutage[0], worstData = summary.clusters[worstCluster], worstMin = Math.min(...dataset.map(r => r[worstCluster].avail)).toFixed(2);
+            document.getElementById("kpi-worst-name").textContent = worstCluster;
+            document.getElementById("kpi-worst-avail").textContent = `${worstData.avail.toFixed(2)}% Avg`;
+            document.getElementById("kpi-worst-outage").textContent = `Outage ${formatInt(worstData.outage)}`;
+            document.getElementById("kpi-worst-sub").innerHTML = `<span>Period: <strong class="text-slate-700 dark:text-slate-200">${dataset.length} Days</strong></span><span>Min: <strong class="text-rose-600 dark:text-rose-400">${worstMin}%</strong></span>`;
+
+            const worstDayRow = dataset.reduce((best, r) => (r.totalOutage > best.totalOutage ? r : best), dataset[0] || RAW_DATA[4]);
+            const topDayCluster = [...ORDERED_CLUSTERS].sort((a, b) => worstDayRow[b].outage - worstDayRow[a].outage)[0];
+            const topDayClusterStats = worstDayRow[topDayCluster];
+            document.getElementById("kpi-worst-day-date").textContent = worstDayRow.date;
+            document.getElementById("kpi-worst-day-outage").textContent = `${formatInt(worstDayRow.totalOutage)} min`;
+            document.getElementById("kpi-worst-day-avg").textContent = `${worstDayRow.totalAvail.toFixed(2)}% CG Circle Avg`;
+            document.getElementById("kpi-worst-day-jag").textContent = `${topDayCluster} ${formatInt(topDayClusterStats.outage)} min / ${topDayClusterStats.avail.toFixed(2)}%`;
+            document.getElementById("kpi-worst-day-sub").innerHTML = `<span>Click row in matrix for details</span><button onclick="openDailyDrawer('${worstDayRow.date}')" class="font-semibold text-orange-600 dark:text-orange-400 hover:underline cursor-pointer">Inspect</button>`;
         }
 
         function buildSparklineSVG(values, strokeHex) {
             if (!Array.isArray(values) || values.length === 0) return "";
-            const width = 130;
-            const height = 28;
-            const pad = 3;
-            const minV = Math.min(...values);
-            const maxV = Math.max(...values);
-            const span = maxV - minV || 1;
-            const stepX = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
-
-            const points = values.map((v, i) => {
-                const x = pad + i * stepX;
-                const normY = (v - minV) / span;
-                const y = height - pad - normY * (height - pad * 2);
-                return `${x.toFixed(1)},${y.toFixed(1)}`;
-            });
-
+            const width = 130, height = 28, pad = 3, minV = Math.min(...values), maxV = Math.max(...values), span = maxV - minV || 1, stepX = values.length > 1 ? (width - pad * 2) / (values.length - 1) : 0;
+            const points = values.map((v, i) => `${(pad + i * stepX).toFixed(1)},${(height - pad - ((v - minV) / span) * (height - pad * 2)).toFixed(1)}`);
             const lastPt = points[points.length - 1].split(",");
-            return `
-                <svg class="w-full h-7 overflow-visible" viewBox="0 0 ${width} ${height}">
-                    <polyline fill="none" stroke="${strokeHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${points.join(" ")}" />
-                    <circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.6" fill="${strokeHex}" />
-                </svg>
-            `;
+            return `<svg class="w-full h-7 overflow-visible" viewBox="0 0 ${width} ${height}"><polyline fill="none" stroke="${strokeHex}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${points.join(" ")}" /><circle cx="${lastPt[0]}" cy="${lastPt[1]}" r="2.6" fill="${strokeHex}" /></svg>`;
         }
 
         function renderClusterScorecards() {
-            const grid = document.getElementById("cluster-scorecards-grid");
-            const resetBtn = document.getElementById("btn-reset-spotlight");
+            const grid = document.getElementById("cluster-scorecards-grid"), resetBtn = document.getElementById("btn-reset-spotlight");
             if (!grid) return;
-
-            try {
-                const dataset = getFilteredDataset();
-                const summary = computePeriodSummary(dataset);
-
-                if (resetBtn) {
-                    if (state.spotlightCluster) resetBtn.classList.remove("hidden");
-                    else resetBtn.classList.add("hidden");
-                }
-
-                const rankedOrder = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
-
-                grid.innerHTML = rankedOrder
-                    .map((name, idx) => {
-                        const cSummary = summary.clusters[name];
-                        const tier = getSLATier(cSummary.avail);
-                        const availSeries = dataset.map(d => d[name].avail);
-                        const outageSeries = dataset.map(d => d[name].outage);
-                        const minAvail = Math.min(...availSeries).toFixed(2);
-                        const maxAvail = Math.max(...availSeries).toFixed(2);
-
-                        const isSpotlight = state.spotlightCluster === name;
-                        const isDimmed = state.spotlightCluster && !isSpotlight;
-
-                        return `
-                            <div onclick="spotlightCluster('${name}')" class="noc-card rounded-2xl p-4 border cursor-pointer select-none flex flex-col justify-between ${
-                                isSpotlight
-                                    ? "bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500 ring-2 ring-emerald-500/30"
-                                    : "bg-white dark:bg-[#0E1629]/95 border-slate-200/80 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700"
-                            } ${isDimmed ? "opacity-45" : "opacity-100"}">
+            const dataset = getFilteredDataset(), summary = computePeriodSummary(dataset);
+            if (resetBtn) resetBtn.classList.toggle("hidden", !state.spotlightCluster);
+            const rankedOrder = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail);
+            grid.innerHTML = rankedOrder.map((name, idx) => {
+                const cSummary = summary.clusters[name], tier = getSLATier(cSummary.avail), availSeries = dataset.map(d => d[name].avail), outageSeries = dataset.map(d => d[name].outage);
+                const isSpotlight = state.spotlightCluster === name, isDimmed = state.spotlightCluster && !isSpotlight;
+                return `
+                    <div onclick="spotlightCluster('${name}')" class="noc-card rounded-2xl p-4 border cursor-pointer select-none flex flex-col justify-between ${isSpotlight ? "bg-emerald-500/10 dark:bg-emerald-500/15 border-emerald-500 ring-2 ring-emerald-500/30" : "bg-white dark:bg-[#0E1629]/95 border-slate-200/80 dark:border-slate-800/90 hover:border-slate-300 dark:hover:border-slate-700"} ${isDimmed ? "opacity-45" : "opacity-100"}">
+                        <div>
+                            <div class="flex items-center justify-between gap-1.5 mb-2">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-extrabold text-slate-600 dark:text-slate-300">#${idx + 1}</span>
+                                    <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${name}</span>
+                                </div>
+                                <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0" style="${tier.badgeStyle}">${tier.shortLabel}</span>
+                            </div>
+                            <div class="flex items-baseline justify-between gap-2 my-1">
                                 <div>
-                                    <div class="flex items-center justify-between gap-1.5 mb-2">
-                                        <div class="flex items-center gap-1.5 min-w-0">
-                                            <span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-extrabold text-slate-600 dark:text-slate-300">#${idx + 1}</span>
-                                            <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${name}</span>
-                                        </div>
-                                        <span class="text-[10px] px-1.5 py-0.5 rounded shrink-0" style="${tier.badgeStyle}">${tier.shortLabel}</span>
-                                    </div>
-
-                                    <div class="flex items-baseline justify-between gap-2 my-1">
-                                        <div>
-                                            <div class="text-[10px] font-semibold uppercase text-amber-600 dark:text-amber-400">Outage Min</div>
-                                            <span class="text-lg font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">${formatInt(cSummary.outage)}</span>
-                                        </div>
-                                        <div class="text-right">
-                                            <div class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">Avg. eNB Avail</div>
-                                            <span class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">${cSummary.avail.toFixed(2)}%</span>
-                                        </div>
-                                    </div>
+                                    <div class="text-[10px] font-semibold uppercase text-amber-600 dark:text-amber-400">Outage Min</div>
+                                    <span class="text-lg font-extrabold text-amber-600 dark:text-amber-400 tabular-nums">${formatInt(cSummary.outage)}</span>
                                 </div>
-
-                                <div class="my-1.5">
-                                    ${buildSparklineSVG(availSeries, tier.bgHex)}
-                                </div>
-
-                                <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
-                                    <span>Avail: <strong class="text-slate-700 dark:text-slate-200">${minAvail}%–${maxAvail}%</strong></span>
-                                    <span>Peak Out: <strong class="text-slate-700 dark:text-slate-200">${formatInt(Math.max(...outageSeries))}</strong></span>
+                                <div class="text-right">
+                                    <div class="text-[10px] font-semibold uppercase text-emerald-600 dark:text-emerald-400">Avg. eNB Avail</div>
+                                    <span class="text-base font-extrabold text-slate-900 dark:text-white tabular-nums">${cSummary.avail.toFixed(2)}%</span>
                                 </div>
                             </div>
-                        `;
-                    })
-                    .join("");
-            } catch (err) {
-                console.error("Error rendering cluster scorecards:", err);
-                grid.innerHTML = `<div class="col-span-5 p-4 rounded-xl bg-rose-500/10 text-rose-500 text-xs">Unable to render cluster cards.</div>`;
-            }
+                        </div>
+                        <div class="my-1.5">${buildSparklineSVG(availSeries, tier.bgHex)}</div>
+                        <div class="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                            <span>Avail: <strong class="text-slate-700 dark:text-slate-200">${Math.min(...availSeries).toFixed(2)}%–${Math.max(...availSeries).toFixed(2)}%</strong></span>
+                            <span>Peak Out: <strong class="text-slate-700 dark:text-slate-200">${formatInt(Math.max(...outageSeries))}</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         function renderCharts() {
-            const availWrap = document.getElementById("avail-trend-chart-wrap");
-            const outageWrap = document.getElementById("outage-daily-chart-wrap");
-
-            if (typeof Chart === "undefined") {
-                if (availWrap) {
-                    availWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all 21 days of availability &amp; outage data.</div>`;
-                }
-                if (outageWrap) {
-                    outageWrap.innerHTML = `<div class="h-full flex items-center justify-center rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 p-4 text-center">Chart library offline. Use the interactive matrix table below to inspect all daily outage totals.</div>`;
-                }
-                return;
+            if (typeof Chart === "undefined") return;
+            if (typeof ChartDataLabels !== "undefined" && !Chart.registry.plugins.get("datalabels")) Chart.register(ChartDataLabels);
+            const dataset = getFilteredDataset(), labels = dataset.map(d => d.date.slice(0, 5)), dark = isDarkMode(), gridColor = dark ? "rgba(148, 163, 184, 0.1)" : "#f1f5f9", tickColor = dark ? "#94a3b8" : "#64748b";
+            const trendCanvas = document.getElementById("availTrendChart");
+            if (trendCanvas) {
+                const trendDatasets = CLUSTERS.map(cluster => {
+                    const isSpot = state.spotlightCluster === cluster.name, isDim = state.spotlightCluster && !isSpot;
+                    return { label: cluster.name, data: dataset.map(d => d[cluster.name].avail), borderColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color, backgroundColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color, borderWidth: isSpot ? 3.2 : 2.1, pointRadius: isSpot ? 4 : 3, pointHoverRadius: 5.5, tension: 0.25, datalabels: { display: false } };
+                });
+                if (state.showTotalAvgLine) trendDatasets.push({ label: "Total Average Avail", data: dataset.map(d => d.totalAvail), borderColor: dark ? "#f8fafc" : "#0f172a", backgroundColor: dark ? "#f8fafc" : "#0f172a", borderWidth: 2.6, borderDash: [5, 4], pointRadius: 3.5, tension: 0.25, datalabels: { display: false } });
+                trendDatasets.push({ label: "99.85% SLA Target", data: dataset.map(() => SLA_TARGET), borderColor: "#ef4444", backgroundColor: "#ef4444", borderWidth: 1.8, borderDash: [3, 3], pointRadius: 0, pointHoverRadius: 0, fill: false, datalabels: { display: false } });
+                if (availTrendChartInstance) availTrendChartInstance.destroy();
+                availTrendChartInstance = new Chart(trendCanvas.getContext("2d"), { type: "line", data: { labels, datasets: trendDatasets }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { family: "Inter", size: 11, weight: "600" }, color: tickColor } }, tooltip: { backgroundColor: "rgba(15, 23, 42, 0.96)", padding: 11, cornerRadius: 10, callbacks: { title: items => `Date: ${items[0].label}-2026`, label: c => ` ${c.dataset.label}: ${Number(c.parsed.y).toFixed(2)}%` } } }, scales: { x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } }, y: { min: 99.50, max: 100.00, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 }, stepSize: 0.10, callback: v => Number(v).toFixed(2) + "%" } } } } });
             }
-
-            try {
-                if (typeof ChartDataLabels !== "undefined" && !Chart.registry.plugins.get("datalabels")) {
-                    Chart.register(ChartDataLabels);
-                }
-
-                const dataset = getFilteredDataset();
-                const labels = dataset.map(d => d.date.slice(0, 5));
-                const dark = isDarkMode();
-                const gridColor = dark ? "rgba(148, 163, 184, 0.1)" : "#f1f5f9";
-                const tickColor = dark ? "#94a3b8" : "#64748b";
-
-                const trendCanvas = document.getElementById("availTrendChart");
-                if (trendCanvas) {
-                    const trendDatasets = CLUSTERS.map(cluster => {
-                        const isSpot = state.spotlightCluster === cluster.name;
-                        const isDim = state.spotlightCluster && !isSpot;
-                        return {
-                            label: cluster.name,
-                            data: dataset.map(d => d[cluster.name].avail),
-                            borderColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color,
-                            backgroundColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color,
-                            borderWidth: isSpot ? 3.2 : 2.1,
-                            pointRadius: isSpot ? 4 : 3,
-                            pointHoverRadius: 5.5,
-                            tension: 0.25,
-                            datalabels: { display: false }
-                        };
-                    });
-
-                    if (state.showTotalAvgLine) {
-                        trendDatasets.push({
-                            label: "Total Average Avail",
-                            data: dataset.map(d => d.totalAvail),
-                            borderColor: dark ? "#f8fafc" : "#0f172a",
-                            backgroundColor: dark ? "#f8fafc" : "#0f172a",
-                            borderWidth: 2.6,
-                            borderDash: [5, 4],
-                            pointRadius: 3.5,
-                            tension: 0.25,
-                            datalabels: { display: false }
-                        });
-                    }
-
-                    trendDatasets.push({
-                        label: "99.85% SLA Target",
-                        data: dataset.map(() => SLA_TARGET),
-                        borderColor: "#ef4444",
-                        backgroundColor: "#ef4444",
-                        borderWidth: 1.8,
-                        borderDash: [3, 3],
-                        pointRadius: 0,
-                        pointHoverRadius: 0,
-                        fill: false,
-                        datalabels: { display: false }
-                    });
-
-                    if (availTrendChartInstance) availTrendChartInstance.destroy();
-                    availTrendChartInstance = new Chart(trendCanvas.getContext("2d"), {
-                        type: "line",
-                        data: { labels, datasets: trendDatasets },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            interaction: { mode: "index", intersect: false },
-                            plugins: {
-                                legend: {
-                                    position: "bottom",
-                                    labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { family: "Inter", size: 11, weight: "600" }, color: tickColor }
-                                },
-                                tooltip: {
-                                    backgroundColor: "rgba(15, 23, 42, 0.96)",
-                                    padding: 11,
-                                    cornerRadius: 10,
-                                    callbacks: {
-                                        title: items => `Date: ${items[0].label}-2026`,
-                                        label: c => ` ${c.dataset.label}: ${Number(c.parsed.y).toFixed(2)}%`
-                                    }
-                                }
-                            },
-                            scales: {
-                                x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
-                                y: {
-                                    min: 99.50,
-                                    max: 100.00,
-                                    grid: { color: gridColor },
-                                    ticks: { color: tickColor, font: { size: 11 }, stepSize: 0.10, callback: v => Number(v).toFixed(2) + "%" }
-                                }
-                            }
-                        }
-                    });
-                }
-
-                const outageCanvas = document.getElementById("outageDailyChart");
-                if (outageCanvas) {
-                    const isStacked = state.outageChartMode === "stacked";
-                    const outageDatasets = CLUSTERS.map(cluster => {
-                        const isSpot = state.spotlightCluster === cluster.name;
-                        const isDim = state.spotlightCluster && !isSpot;
-                        return {
-                            type: "bar",
-                            label: cluster.name,
-                            data: dataset.map(d => d[cluster.name].outage),
-                            backgroundColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color,
-                            borderColor: isSpot ? (dark ? "#ffffff" : "#0f172a") : "transparent",
-                            borderWidth: isSpot ? 1.5 : 0,
-                            borderRadius: 4,
-                            stack: isStacked ? "outageStack" : undefined,
-                            datalabels: { display: false }
-                        };
-                    });
-
-                    if (outageDailyChartInstance) outageDailyChartInstance.destroy();
-                    outageDailyChartInstance = new Chart(outageCanvas.getContext("2d"), {
-                        type: "bar",
-                        data: { labels, datasets: outageDatasets },
-                        options: {
-                            responsive: true,
-                            maintainAspectRatio: false,
-                            interaction: { mode: "index", intersect: false },
-                            plugins: {
-                                legend: {
-                                    position: "bottom",
-                                    labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { family: "Inter", size: 11, weight: "600" }, color: tickColor }
-                                },
-                                tooltip: {
-                                    backgroundColor: "rgba(15, 23, 42, 0.96)",
-                                    padding: 11,
-                                    cornerRadius: 10,
-                                    callbacks: {
-                                        title: items => `Date: ${items[0].label}-2026`,
-                                        label: c => ` ${c.dataset.label}: ${formatInt(c.parsed.y)} min`
-                                    }
-                                }
-                            },
-                            scales: {
-                                x: { stacked: isStacked, grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } },
-                                y: {
-                                    stacked: isStacked,
-                                    min: 0,
-                                    grid: { color: gridColor },
-                                    ticks: { color: tickColor, font: { size: 11 }, callback: v => formatInt(v) }
-                                }
-                            }
-                        }
-                    });
-                }
-            } catch (err) {
-                console.error("Chart rendering error:", err);
-                showStatusBanner("Charts encountered a rendering issue; table data remains active.", true);
+            const outageCanvas = document.getElementById("outageDailyChart");
+            if (outageCanvas) {
+                const isStacked = state.outageChartMode === "stacked";
+                const outageDatasets = CLUSTERS.map(cluster => {
+                    const isSpot = state.spotlightCluster === cluster.name, isDim = state.spotlightCluster && !isSpot;
+                    return { type: "bar", label: cluster.name, data: dataset.map(d => d[cluster.name].outage), backgroundColor: isDim ? "rgba(148, 163, 184, 0.25)" : cluster.color, borderColor: isSpot ? (dark ? "#ffffff" : "#0f172a") : "transparent", borderWidth: isSpot ? 1.5 : 0, borderRadius: 4, stack: isStacked ? "outageStack" : undefined, datalabels: { display: false } };
+                });
+                if (outageDailyChartInstance) outageDailyChartInstance.destroy();
+                outageDailyChartInstance = new Chart(outageCanvas.getContext("2d"), { type: "bar", data: { labels, datasets: outageDatasets }, options: { responsive: true, maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { position: "bottom", labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { family: "Inter", size: 11, weight: "600" }, color: tickColor } }, tooltip: { backgroundColor: "rgba(15, 23, 42, 0.96)", padding: 11, cornerRadius: 10, callbacks: { title: items => `Date: ${items[0].label}-2026`, label: c => ` ${c.dataset.label}: ${formatInt(c.parsed.y)} min` } } }, scales: { x: { stacked: isStacked, grid: { display: false }, ticks: { color: tickColor, font: { size: 11 } } }, y: { stacked: isStacked, min: 0, grid: { color: gridColor }, ticks: { color: tickColor, font: { size: 11 }, callback: v => formatInt(v) } } } } });
             }
         }
 
         function renderMatrixModeStrip(dataset, summary) {
             const strip = document.getElementById("matrix-mode-strip");
             if (!strip) return;
-
-            const peakOutageRow = dataset.reduce(
-                (best, r) => (r.totalOutage > best.totalOutage ? r : best),
-                dataset[0] || RAW_DATA[0]
-            );
+            const peakOutageRow = dataset.reduce((best, r) => (r.totalOutage > best.totalOutage ? r : best), dataset[0] || RAW_DATA[0]);
             const avgDailyOutage = dataset.length ? Math.round(summary.totalOutage / dataset.length) : 0;
             const highestOutageCluster = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].outage - summary.clusters[a].outage)[0];
             const compliantDays = dataset.filter(r => r.totalAvail >= SLA_TARGET).length;
             const bestAvailCluster = [...ORDERED_CLUSTERS].sort((a, b) => summary.clusters[b].avail - summary.clusters[a].avail)[0];
-
-            const outageCard = `
-                <div class="rounded-xl p-3 bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums ${
-                    state.matrixViewMode === "avail" ? "opacity-55" : "ring-1 ring-amber-500/20"
-                }">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-800 dark:text-amber-300">Outage Min</span>
-                        <span class="font-bold text-slate-900 dark:text-white">Sum: ${formatInt(summary.totalOutage)} min</span>
-                    </div>
-                    <div class="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
-                        <span>Avg/Day: <strong>${formatInt(avgDailyOutage)}</strong></span>
-                        <span>Top: <strong class="text-amber-700 dark:text-amber-300">${highestOutageCluster}</strong></span>
-                        <span>Peak: <strong class="text-amber-700 dark:text-amber-300">${peakOutageRow.date.slice(0, 5)}</strong></span>
-                    </div>
-                </div>
-            `;
-
-            const availCard = `
-                <div class="rounded-xl p-3 bg-emerald-500/8 dark:bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums ${
-                    state.matrixViewMode === "outage" ? "opacity-55" : "ring-1 ring-emerald-500/20"
-                }">
-                    <div class="flex items-center gap-2">
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">Availability %</span>
-                        <span class="font-bold text-slate-900 dark:text-white">Avg: ${summary.totalAvail.toFixed(2)}%</span>
-                    </div>
-                    <div class="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300">
-                        <span>&ge;99.85% Days: <strong>${compliantDays}/${dataset.length}</strong></span>
-                        <span>Leader: <strong class="text-emerald-700 dark:text-emerald-300">${bestAvailCluster} (${summary.clusters[bestAvailCluster].avail.toFixed(2)}%)</strong></span>
-                    </div>
-                </div>
-            `;
-
-            if (state.matrixViewMode === "outage") {
-                strip.className = "grid grid-cols-1 gap-3 pt-1";
-                strip.innerHTML = outageCard;
-            } else if (state.matrixViewMode === "avail") {
-                strip.className = "grid grid-cols-1 gap-3 pt-1";
-                strip.innerHTML = availCard;
-            } else {
-                strip.className = "grid grid-cols-1 md:grid-cols-2 gap-3 pt-1";
-                strip.innerHTML = outageCard + availCard;
-            }
+            const outageCard = `<div class="rounded-xl p-3 bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums ${state.matrixViewMode === "avail" ? "opacity-55" : "ring-1 ring-amber-500/20"}"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-amber-500/20 text-amber-800 dark:text-amber-300">Outage Min</span><span class="font-bold text-slate-900 dark:text-white">Sum: ${formatInt(summary.totalOutage)} min</span></div><div class="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300"><span>Avg/Day: <strong>${formatInt(avgDailyOutage)}</strong></span><span>Top: <strong class="text-amber-700 dark:text-amber-300">${highestOutageCluster}</strong></span><span>Peak: <strong class="text-amber-700 dark:text-amber-300">${peakOutageRow.date.slice(0, 5)}</strong></span></div></div>`;
+            const availCard = `<div class="rounded-xl p-3 bg-emerald-500/8 dark:bg-emerald-500/10 border border-emerald-500/25 flex flex-wrap items-center justify-between gap-2 text-xs tabular-nums ${state.matrixViewMode === "outage" ? "opacity-55" : "ring-1 ring-emerald-500/20"}"><div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase bg-emerald-500/20 text-emerald-800 dark:text-emerald-300">Availability %</span><span class="font-bold text-slate-900 dark:text-white">Avg: ${summary.totalAvail.toFixed(2)}%</span></div><div class="flex items-center gap-3 text-[11px] text-slate-600 dark:text-slate-300"><span>&ge;99.85% Days: <strong>${compliantDays}/${dataset.length}</strong></span><span>Leader: <strong class="text-emerald-700 dark:text-emerald-300">${bestAvailCluster} (${summary.clusters[bestAvailCluster].avail.toFixed(2)}%)</strong></span></div></div>`;
+            if (state.matrixViewMode === "both") { strip.className = "grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"; strip.innerHTML = outageCard + availCard; }
+            else { strip.className = "grid grid-cols-1 gap-3 pt-1"; strip.innerHTML = state.matrixViewMode === "outage" ? outageCard : availCard; }
         }
 
-        function handleSort(colKey) {
-            if (state.sortCol === colKey) {
-                state.sortAsc = !state.sortAsc;
-            } else {
-                state.sortCol = colKey;
-                state.sortAsc = colKey === "date";
-            }
-            renderTable();
-        }
-
+        function handleSort(colKey) { if (state.sortCol === colKey) state.sortAsc = !state.sortAsc; else { state.sortCol = colKey; state.sortAsc = colKey === "date"; } renderTable(); }
         function getSortValue(row, colKey) {
             if (colKey === "date") return getDateSortKey(row.date);
             if (colKey === "totalOutage") return row.totalOutage;
@@ -1538,275 +788,100 @@
         }
 
         function renderTable() {
-            const headRow = document.getElementById("table-head-row");
-            const tbody = document.getElementById("table-body");
-            const tfoot = document.getElementById("table-foot");
+            const headRow = document.getElementById("table-head-row"), tbody = document.getElementById("table-body"), tfoot = document.getElementById("table-foot");
             if (!headRow || !tbody || !tfoot) return;
+            const baseDataset = getFilteredDataset(), summary = computePeriodSummary(baseDataset);
+            renderMatrixModeStrip(baseDataset, summary);
+            const isCompactMulti = state.matrixViewMode !== "avail";
+            const cols = [{ key: "date", label: "Date", align: "text-left", kind: "date", clusterName: null }];
+            ORDERED_CLUSTERS.forEach(c => {
+                if (state.matrixViewMode === "both" || state.matrixViewMode === "outage") cols.push({ key: `${c}_outage`, label: `${c} • ${isCompactMulti ? "Outage" : "Outage Min"}`, align: "text-center", kind: "outage", clusterName: c });
+                if (state.matrixViewMode === "both" || state.matrixViewMode === "avail") cols.push({ key: `${c}_avail`, label: `${c} • ${isCompactMulti ? "Avail %" : "Avg. Avail %"}`, align: "text-center", kind: "avail", clusterName: c });
+            });
+            if (state.matrixViewMode === "both" || state.matrixViewMode === "outage") cols.push({ key: "totalOutage", label: isCompactMulti ? "Total Outage" : "Total Sum Outage", align: "text-center", kind: "outage", clusterName: null });
+            if (state.matrixViewMode === "both" || state.matrixViewMode === "avail") cols.push({ key: "totalAvail", label: isCompactMulti ? "Total Avail %" : "Total Avg. Avail %", align: "text-center", kind: "avail", clusterName: null });
 
-            try {
-                const baseDataset = getFilteredDataset();
-                const summary = computePeriodSummary(baseDataset);
-                renderMatrixModeStrip(baseDataset, summary);
+            headRow.innerHTML = cols.map(col => {
+                const isSorted = state.sortCol === col.key, arrow = isSorted ? (state.sortAsc ? "↑" : "↓") : "↕", isSpotCol = col.clusterName && state.spotlightCluster === col.clusterName;
+                const accentClass = col.kind === "outage" ? "bg-amber-500/10 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-b-2 border-amber-500/50" : col.kind === "avail" ? "bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-b-2 border-emerald-500/50" : "text-slate-700 dark:text-slate-200 border-b-2 border-slate-300 dark:border-slate-700";
+                return `<th onclick="handleSort('${col.key}')" class="${col.align} ${accentClass} ${isSpotCol ? "ring-2 ring-inset ring-emerald-500/60" : ""} cursor-pointer hover:brightness-95 dark:hover:brightness-110 transition-all"><div class="inline-flex items-center gap-0.5 ${col.align === "text-center" ? "justify-center" : ""}"><span>${col.label}</span><span class="text-[9px] ${isSorted ? "text-slate-900 dark:text-white font-extrabold" : "opacity-60"}">${arrow}</span></div></th>`;
+            }).join("");
 
-                const isCompactMulti = state.matrixViewMode !== "avail";
-                const outageLabel = isCompactMulti ? "Outage" : "Outage Min";
-                const availLabel = isCompactMulti ? "Avail %" : "Avg. Avail %";
-                const totalOutLabel = isCompactMulti ? "Total Outage" : "Total Sum Outage";
-                const totalAvLabel = isCompactMulti ? "Total Avail %" : "Total Avg. Avail %";
+            let rows = [...baseDataset];
+            const query = (document.getElementById("table-search")?.value || "").trim().toLowerCase();
+            if (query) rows = rows.filter(r => r.date.toLowerCase().includes(query));
+            if (state.slaFilter === "high") rows = rows.filter(r => r.totalAvail >= SLA_TARGET);
+            else if (state.slaFilter === "low") rows = rows.filter(r => r.totalAvail < SLA_TARGET);
+            else if (state.slaFilter === "peakOutage") rows = rows.filter(r => r.totalOutage > 19000);
+            rows.sort((a, b) => state.sortAsc ? getSortValue(a, state.sortCol) - getSortValue(b, state.sortCol) : getSortValue(b, state.sortCol) - getSortValue(a, state.sortCol));
 
-                const cols = [{ key: "date", label: "Date", align: "text-left", kind: "date", clusterName: null }];
+            tbody.innerHTML = rows.length === 0 ? `<tr><td colspan="${cols.length}" class="py-8 text-center text-xs text-slate-400">No dates match the current filter selection.</td></tr>` : rows.map(row => `
+                <tr onclick="openDailyDrawer('${row.date}')" title="Click to view ${row.date} telemetry details" class="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+                    ${cols.map(col => {
+                        const dimCell = col.clusterName && state.spotlightCluster && state.spotlightCluster !== col.clusterName ? "opacity-45" : "";
+                        if (col.key === "date") return `<td class="font-semibold text-slate-800 dark:text-slate-200">${row.date}</td>`;
+                        if (col.key === "totalOutage") { const i = getOutageIntensityStyle(row.totalOutage, 28000); return `<td class="text-center bg-amber-500/8 border-l border-amber-500/20"><div class="inline-flex flex-col items-center"><span class="px-1.5 py-0.5 rounded font-extrabold text-amber-800 dark:text-amber-300" style="${i.style}">${formatInt(row.totalOutage)}</span><span class="w-12 h-0.5 rounded-full bg-amber-500/15 mt-0.5 overflow-hidden"><span class="block h-full bg-amber-500 rounded-full" style="width: ${i.barWidth}"></span></span></div></td>`; }
+                        if (col.key === "totalAvail") { const tier = getSLATier(row.totalAvail); return `<td class="text-center bg-emerald-500/6 border-l border-emerald-500/20"><span class="inline-block ${isCompactMulti ? "px-1.5 py-0.5" : "px-2 py-0.5"} rounded ring-1 ring-slate-900/20 dark:ring-white/25" style="${tier.badgeStyle}">${row.totalAvail.toFixed(2)}%</span></td>`; }
+                        if (col.key.endsWith("_outage")) { const cName = col.key.replace("_outage", ""), val = row[cName].outage, i = getOutageIntensityStyle(val, 13000); return `<td class="text-center bg-amber-500/[0.03] ${dimCell}"><div class="inline-flex flex-col items-center"><span class="px-1.5 py-0.5 rounded ${i.textClass}" style="${i.style}">${formatInt(val)}</span><span class="w-10 h-0.5 rounded-full bg-amber-500/10 mt-0.5 overflow-hidden"><span class="block h-full bg-amber-500/80 rounded-full" style="width: ${i.barWidth}"></span></span></div></td>`; }
+                        if (col.key.endsWith("_avail")) { const cName = col.key.replace("_avail", ""), val = row[cName].avail, tier = getSLATier(val); return `<td class="text-center bg-emerald-500/[0.03] ${dimCell}"><span class="inline-block ${isCompactMulti ? "px-1.5 py-0.5" : "px-2 py-0.5"} rounded" style="${tier.badgeStyle}">${val.toFixed(2)}%</span></td>`; }
+                        return "";
+                    }).join("")}
+                </tr>
+            `).join("");
 
-                ORDERED_CLUSTERS.forEach(c => {
-                    if (state.matrixViewMode === "both" || state.matrixViewMode === "outage") {
-                        cols.push({ key: `${c}_outage`, label: `${c} • ${outageLabel}`, align: "text-center", kind: "outage", clusterName: c });
-                    }
-                    if (state.matrixViewMode === "both" || state.matrixViewMode === "avail") {
-                        cols.push({ key: `${c}_avail`, label: `${c} • ${availLabel}`, align: "text-center", kind: "avail", clusterName: c });
-                    }
-                });
-
-                if (state.matrixViewMode === "both" || state.matrixViewMode === "outage") {
-                    cols.push({ key: "totalOutage", label: totalOutLabel, align: "text-center", kind: "outage", clusterName: null });
-                }
-                if (state.matrixViewMode === "both" || state.matrixViewMode === "avail") {
-                    cols.push({ key: "totalAvail", label: totalAvLabel, align: "text-center", kind: "avail", clusterName: null });
-                }
-
-                headRow.innerHTML = cols.map(col => {
-                    const isSorted = state.sortCol === col.key;
-                    const arrow = isSorted ? (state.sortAsc ? "↑" : "↓") : "↕";
-                    const isSpotCol = col.clusterName && state.spotlightCluster === col.clusterName;
-                    const accentClass = col.kind === "outage"
-                        ? "bg-amber-500/10 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-b-2 border-amber-500/50"
-                        : col.kind === "avail"
-                            ? "bg-emerald-500/10 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-b-2 border-emerald-500/50"
-                            : "text-slate-700 dark:text-slate-200 border-b-2 border-slate-300 dark:border-slate-700";
-
-                    return `
-                        <th onclick="handleSort('${col.key}')" class="${col.align} ${accentClass} ${isSpotCol ? "ring-2 ring-inset ring-emerald-500/60" : ""} cursor-pointer hover:brightness-95 dark:hover:brightness-110 transition-all">
-                            <div class="inline-flex items-center gap-0.5 ${col.align === "text-center" ? "justify-center" : ""}">
-                                <span>${col.label}</span>
-                                <span class="text-[9px] ${isSorted ? "text-slate-900 dark:text-white font-extrabold" : "opacity-60"}">${arrow}</span>
-                            </div>
-                        </th>
-                    `;
-                }).join("");
-
-                let rows = [...baseDataset];
-                const searchInput = document.getElementById("table-search");
-                const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
-
-                if (query) rows = rows.filter(r => r.date.toLowerCase().includes(query));
-                if (state.slaFilter === "high") rows = rows.filter(r => r.totalAvail >= SLA_TARGET);
-                else if (state.slaFilter === "low") rows = rows.filter(r => r.totalAvail < SLA_TARGET);
-                else if (state.slaFilter === "peakOutage") rows = rows.filter(r => r.totalOutage > 19000);
-
-                rows.sort((a, b) => {
-                    const valA = getSortValue(a, state.sortCol);
-                    const valB = getSortValue(b, state.sortCol);
-                    return state.sortAsc ? valA - valB : valB - valA;
-                });
-
-                if (rows.length === 0) {
-                    tbody.innerHTML = `
-                        <tr>
-                            <td colspan="${cols.length}" class="py-8 text-center text-xs text-slate-400">
-                                No dates match the current filter selection.
-                            </td>
-                        </tr>
-                    `;
-                } else {
-                    tbody.innerHTML = rows.map(row => {
-                        return `
-                            <tr onclick="openDailyDrawer('${row.date}')" title="Click to view ${row.date} telemetry details" class="hover:bg-slate-100/80 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
-                                ${cols.map(col => {
-                                    const dimCell = col.clusterName && state.spotlightCluster && state.spotlightCluster !== col.clusterName ? "opacity-45" : "";
-                                    if (col.key === "date") {
-                                        return `<td class="font-semibold text-slate-800 dark:text-slate-200">${row.date}</td>`;
-                                    }
-                                    if (col.key === "totalOutage") {
-                                        const intensity = getOutageIntensityStyle(row.totalOutage, 28000);
-                                        return `
-                                            <td class="text-center bg-amber-500/8 border-l border-amber-500/20">
-                                                <div class="inline-flex flex-col items-center">
-                                                    <span class="px-1.5 py-0.5 rounded font-extrabold text-amber-800 dark:text-amber-300" style="${intensity.style}">${formatInt(row.totalOutage)}</span>
-                                                    <span class="w-12 h-0.5 rounded-full bg-amber-500/15 mt-0.5 overflow-hidden">
-                                                        <span class="block h-full bg-amber-500 rounded-full" style="width: ${intensity.barWidth}"></span>
-                                                    </span>
-                                                </div>
-                                            </td>
-                                        `;
-                                    }
-                                    if (col.key === "totalAvail") {
-                                        const tier = getSLATier(row.totalAvail);
-                                        const padCls = isCompactMulti ? "px-1.5 py-0.5" : "px-2 py-0.5";
-                                        return `
-                                            <td class="text-center bg-emerald-500/6 border-l border-emerald-500/20">
-                                                <span class="inline-block ${padCls} rounded ring-1 ring-slate-900/20 dark:ring-white/25" style="${tier.badgeStyle}">
-                                                    ${row.totalAvail.toFixed(2)}%
-                                                </span>
-                                            </td>
-                                        `;
-                                    }
-                                    if (col.key.endsWith("_outage")) {
-                                        const cName = col.key.replace("_outage", "");
-                                        const val = row[cName].outage;
-                                        const intensity = getOutageIntensityStyle(val, 13000);
-                                        return `
-                                            <td class="text-center bg-amber-500/[0.03] ${dimCell}">
-                                                <div class="inline-flex flex-col items-center">
-                                                    <span class="px-1.5 py-0.5 rounded ${intensity.textClass}" style="${intensity.style}">${formatInt(val)}</span>
-                                                    <span class="w-10 h-0.5 rounded-full bg-amber-500/10 mt-0.5 overflow-hidden">
-                                                        <span class="block h-full bg-amber-500/80 rounded-full" style="width: ${intensity.barWidth}"></span>
-                                                    </span>
-                                                </div>
-                                            </td>
-                                        `;
-                                    }
-                                    if (col.key.endsWith("_avail")) {
-                                        const cName = col.key.replace("_avail", "");
-                                        const val = row[cName].avail;
-                                        const tier = getSLATier(val);
-                                        const padCls = isCompactMulti ? "px-1.5 py-0.5" : "px-2 py-0.5";
-                                        return `
-                                            <td class="text-center bg-emerald-500/[0.03] ${dimCell}">
-                                                <span class="inline-block ${padCls} rounded" style="${tier.badgeStyle}">
-                                                    ${val.toFixed(2)}%
-                                                </span>
-                                            </td>
-                                        `;
-                                    }
-                                    return "";
-                                }).join("")}
-                            </tr>
-                        `;
-                    }).join("");
-                }
-
-                tfoot.innerHTML = `
-                    <tr>
-                        ${cols.map(col => {
-                            if (col.key === "date") {
-                                return `<td class="text-slate-900 dark:text-white font-extrabold">Grand Total</td>`;
-                            }
-                            if (col.key === "totalOutage") {
-                                return `<td class="text-center font-extrabold text-amber-700 dark:text-amber-300 bg-amber-500/15 border-l border-amber-500/30">${formatInt(summary.totalOutage)}</td>`;
-                            }
-                            if (col.key === "totalAvail") {
-                                return `<td class="text-center font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border-l border-emerald-500/30">${summary.totalAvail.toFixed(2)}%</td>`;
-                            }
-                            if (col.key.endsWith("_outage")) {
-                                const cName = col.key.replace("_outage", "");
-                                return `<td class="text-center font-extrabold text-amber-800 dark:text-amber-300 bg-amber-500/10">${formatInt(summary.clusters[cName].outage)}</td>`;
-                            }
-                            if (col.key.endsWith("_avail")) {
-                                const cName = col.key.replace("_avail", "");
-                                return `<td class="text-center font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10">${summary.clusters[cName].avail.toFixed(2)}%</td>`;
-                            }
-                            return "";
-                        }).join("")}
-                    </tr>
-                `;
-            } catch (err) {
-                console.error("Table render error:", err);
-                tbody.innerHTML = `<tr><td class="py-6 px-4 text-center text-xs text-rose-500">Error rendering matrix table.</td></tr>`;
-            }
+            tfoot.innerHTML = `<tr>${cols.map(col => {
+                if (col.key === "date") return `<td class="text-slate-900 dark:text-white font-extrabold">Grand Total</td>`;
+                if (col.key === "totalOutage") return `<td class="text-center font-extrabold text-amber-700 dark:text-amber-300 bg-amber-500/15 border-l border-amber-500/30">${formatInt(summary.totalOutage)}</td>`;
+                if (col.key === "totalAvail") return `<td class="text-center font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-500/15 border-l border-emerald-500/30">${summary.totalAvail.toFixed(2)}%</td>`;
+                if (col.key.endsWith("_outage")) { const cName = col.key.replace("_outage", ""); return `<td class="text-center font-extrabold text-amber-800 dark:text-amber-300 bg-amber-500/10">${formatInt(summary.clusters[cName].outage)}</td>`; }
+                if (col.key.endsWith("_avail")) { const cName = col.key.replace("_avail", ""); return `<td class="text-center font-extrabold text-emerald-800 dark:text-emerald-300 bg-emerald-500/10">${summary.clusters[cName].avail.toFixed(2)}%</td>`; }
+                return "";
+            }).join("")}</tr>`;
         }
 
         function openDailyDrawer(dateStr) {
-            try {
-                const row = activeDataset.find(r => r.date === dateStr) || activeDataset[0];
-                if (!row) return;
-
-                document.getElementById("drawer-date-title").textContent = row.date;
-                document.getElementById("drawer-summary-grid").innerHTML = `
-                    <div class="p-3 rounded-xl bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/25">
-                        <div class="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">Total Sum of Overall Outage</div>
-                        <div class="text-lg font-extrabold text-amber-700 dark:text-amber-300 mt-0.5 tabular-nums">${formatInt(row.totalOutage)} min</div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-emerald-500/8 dark:bg-emerald-500/10 border border-emerald-500/25">
-                        <div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">Total Average Availability</div>
-                        <div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5 tabular-nums">${row.totalAvail.toFixed(2)}%</div>
-                    </div>
-                `;
-
-                document.getElementById("drawer-cluster-list").innerHTML = ORDERED_CLUSTERS.map(cName => {
-                    const cVal = row[cName];
-                    const tier = getSLATier(cVal.avail);
-                    return `
-                        <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs">
-                            <div>
-                                <div class="font-bold text-slate-900 dark:text-white">${cName}</div>
-                                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
-                                    Outage Min: <strong class="text-amber-600 dark:text-amber-400">${formatInt(cVal.outage)}</strong> &bull; Avg. eNB Avail: <strong class="text-slate-800 dark:text-slate-200">${cVal.avail.toFixed(2)}%</strong>
-                                </div>
-                            </div>
-                            <span class="px-2.5 py-1 rounded-lg font-bold tabular-nums shrink-0" style="${tier.badgeStyle}">${cVal.avail.toFixed(2)}%</span>
-                        </div>
-                    `;
-                }).join("");
-
-                const backdrop = document.getElementById("daily-drawer-backdrop");
-                const panel = document.getElementById("daily-drawer-panel");
-                backdrop.classList.remove("hidden");
-                requestAnimationFrame(() => panel.classList.remove("translate-x-full"));
-            } catch (err) {
-                console.error("Drawer error:", err);
-                showStatusBanner("Unable to open daily telemetry drawer.", true);
-            }
+            const row = activeDataset.find(r => r.date === dateStr) || activeDataset[0];
+            if (!row) return;
+            document.getElementById("drawer-date-title").textContent = row.date;
+            document.getElementById("drawer-summary-grid").innerHTML = `<div class="p-3 rounded-xl bg-amber-500/8 dark:bg-amber-500/10 border border-amber-500/25"><div class="text-[10px] font-bold uppercase text-amber-700 dark:text-amber-300">Total Sum of Overall Outage</div><div class="text-lg font-extrabold text-amber-700 dark:text-amber-300 mt-0.5 tabular-nums">${formatInt(row.totalOutage)} min</div></div><div class="p-3 rounded-xl bg-emerald-500/8 dark:bg-emerald-500/10 border border-emerald-500/25"><div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-300">Total Average Availability</div><div class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 mt-0.5 tabular-nums">${row.totalAvail.toFixed(2)}%</div></div>`;
+            document.getElementById("drawer-cluster-list").innerHTML = ORDERED_CLUSTERS.map(cName => {
+                const cVal = row[cName], tier = getSLATier(cVal.avail);
+                return `<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-xs"><div><div class="font-bold text-slate-900 dark:text-white">${cName}</div><div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">Outage Min: <strong class="text-amber-600 dark:text-amber-400">${formatInt(cVal.outage)}</strong> &bull; Avg. eNB Avail: <strong class="text-slate-800 dark:text-slate-200">${cVal.avail.toFixed(2)}%</strong></div></div><span class="px-2.5 py-1 rounded-lg font-bold tabular-nums shrink-0" style="${tier.badgeStyle}">${cVal.avail.toFixed(2)}%</span></div>`;
+            }).join("");
+            const backdrop = document.getElementById("daily-drawer-backdrop"), panel = document.getElementById("daily-drawer-panel");
+            backdrop.classList.remove("hidden");
+            requestAnimationFrame(() => panel.classList.remove("translate-x-full"));
         }
 
         function closeDailyDrawer() {
-            const backdrop = document.getElementById("daily-drawer-backdrop");
-            const panel = document.getElementById("daily-drawer-panel");
+            const backdrop = document.getElementById("daily-drawer-backdrop"), panel = document.getElementById("daily-drawer-panel");
             if (!backdrop || !panel) return;
             panel.classList.add("translate-x-full");
             setTimeout(() => backdrop.classList.add("hidden"), 250);
         }
 
         function exportCSV() {
-            try {
-                const dataset = getFilteredDataset();
-                const summary = computePeriodSummary(dataset);
-
-                const headers = ["Date"];
-                ORDERED_CLUSTERS.forEach(c => {
-                    headers.push(`${c} Outage Min`, `${c} Avg. eNB Avail (%)`);
-                });
-                headers.push("Total Sum of Overall Outage", "Total Average of Overall eNB(Cell) Availability");
-
-                const csvLines = [headers.join(",")];
-                dataset.forEach(row => {
-                    const line = [row.date];
-                    ORDERED_CLUSTERS.forEach(c => {
-                        line.push(row[c].outage, row[c].avail.toFixed(2));
-                    });
-                    line.push(row.totalOutage, row.totalAvail.toFixed(2));
-                    csvLines.push(line.join(","));
-                });
-
-                const gtLine = ["Grand Total"];
-                ORDERED_CLUSTERS.forEach(c => {
-                    gtLine.push(summary.clusters[c].outage, summary.clusters[c].avail.toFixed(2));
-                });
-                gtLine.push(summary.totalOutage, summary.totalAvail.toFixed(2));
-                csvLines.push(gtLine.join(","));
-
-                const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
-                const url = URL.createObjectURL(blob);
-                const link = document.createElement("a");
-                link.href = url;
-                link.setAttribute("download", `CG_Circle_eNB_Availability_and_Outage_${state.dateRange}_01_to_21_Dec2026.csv`);
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-
-                showStatusBanner("CSV export downloaded successfully.");
-            } catch (err) {
-                console.error("CSV export failed:", err);
-                showStatusBanner("Could not export CSV in this environment.", true);
-            }
+            const dataset = getFilteredDataset(), summary = computePeriodSummary(dataset);
+            const headers = ["Date"];
+            ORDERED_CLUSTERS.forEach(c => headers.push(`${c} Outage Min`, `${c} Avg. eNB Avail (%)`));
+            headers.push("Total Sum of Overall Outage", "Total Average of Overall eNB(Cell) Availability");
+            const csvLines = [headers.join(",")];
+            dataset.forEach(row => {
+                const line = [row.date];
+                ORDERED_CLUSTERS.forEach(c => line.push(row[c].outage, row[c].avail.toFixed(2)));
+                line.push(row.totalOutage, row.totalAvail.toFixed(2));
+                csvLines.push(line.join(","));
+            });
+            const gtLine = ["Grand Total"];
+            ORDERED_CLUSTERS.forEach(c => gtLine.push(summary.clusters[c].outage, summary.clusters[c].avail.toFixed(2)));
+            gtLine.push(summary.totalOutage, summary.totalAvail.toFixed(2));
+            csvLines.push(gtLine.join(","));
+            const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob), link = document.createElement("a");
+            link.href = url;
+            link.setAttribute("download", `CG_Circle_eNB_Availability_and_Outage_${state.dateRange}_01_to_22_Dec2026.csv`);
+            document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
+            showStatusBanner("CSV export downloaded successfully.");
         }
 
         function updateDashboard() {
@@ -1819,15 +894,10 @@
         }
 
         window.addEventListener("DOMContentLoaded", () => {
-            try {
-                setDateRange("all");
-                setOutageChartMode("stacked");
-                setMatrixViewMode("avail");
-                setSLAFilter("all");
-            } catch (err) {
-                console.error("Initialization error:", err);
-                showStatusBanner("Dashboard initialized with fallback mode.", true);
-            }
+            setDateRange("all");
+            setOutageChartMode("stacked");
+            setMatrixViewMode("avail");
+            setSLAFilter("all");
         });
     </script>
 </body>
