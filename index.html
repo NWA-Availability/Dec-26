@@ -139,7 +139,7 @@
                             </h1>
                             <span id="header-date-range-pill" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                01-12-2026 to 22-12-2026 (22 Days)
+                                01-12-2026 to 29-12-2026 (29 Days)
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
@@ -184,14 +184,14 @@
 
                 <div class="flex flex-wrap items-center justify-between lg:justify-end gap-3">
                     <span class="text-xs text-slate-500 dark:text-slate-400">
-                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 22 Days (01-12-2026 to 22-12-2026)</strong>
+                        Period: <strong id="active-period-label" class="text-slate-800 dark:text-slate-200">All 29 Days (01-12-2026 to 29-12-2026)</strong>
                     </span>
                     <div class="inline-flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-900/95 p-1 rounded-xl border border-slate-200/80 dark:border-slate-800">
                         <button onclick="setDateRange('all')" id="btn-range-all" class="px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">All Days</button>
                         <button onclick="setDateRange('week1')" id="btn-range-week1" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 1 (01–07 Dec)</button>
                         <button onclick="setDateRange('week2')" id="btn-range-week2" class="px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 2 (08–14 Dec)</button>
                         <button onclick="setDateRange('week3')" id="btn-range-week3" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 3 (15–21 Dec)</button>
-                        <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 4 (22+ Dec)</button>
+                        <button onclick="setDateRange('week4')" id="btn-range-week4" class="hidden px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer">Week 4 (22–29 Dec)</button>
                     </div>
                 </div>
             </div>
@@ -213,8 +213,8 @@
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overall CG Circle Availability</span>
-                        <div id="kpi-overall-avail" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">99.83% Avg</div>
-                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 4,15,133</div>
+                        <div id="kpi-overall-avail" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1 tabular-nums">99.84% Avg</div>
+                        <div id="kpi-overall-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5 tabular-nums">Total Outage 5,31,384</div>
                         <div class="mt-2">
                             <span id="kpi-sla-badge" class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/15 text-amber-700 dark:text-amber-300">SLA &lt; 99.85%</span>
                         </div>
@@ -222,7 +222,7 @@
                     <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
                         <svg class="w-16 h-16" viewBox="0 0 64 64">
                             <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="5.5" class="text-slate-200 dark:text-slate-800" />
-                            <circle id="ring-overall" cx="32" cy="32" r="26" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="55.54" class="radial-progress" />
+                            <circle id="ring-overall" cx="32" cy="32" r="26" fill="none" stroke="#10b981" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="52.28" class="radial-progress" />
                         </svg>
                         <span id="ring-overall-label" class="absolute text-[11px] font-extrabold text-slate-800 dark:text-slate-100 tabular-nums">99.8%</span>
                     </div>
@@ -242,11 +242,11 @@
                     <div id="kpi-best-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Durg Bhilainagar</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
                         <span id="kpi-best-avail" class="text-xl font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums">99.95% Avg</span>
-                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 17,773</span>
+                        <span id="kpi-best-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 23,550</span>
                     </div>
                 </div>
                 <div id="kpi-best-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">22 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">29 Days</strong></span>
                     <span>Peak: <strong class="text-emerald-600 dark:text-emerald-400">99.99%</strong></span>
                 </div>
             </div>
@@ -259,12 +259,12 @@
                     </div>
                     <div id="kpi-worst-name" class="text-lg font-extrabold text-slate-900 dark:text-white mt-1 truncate">Jagdalpur</div>
                     <div class="flex items-baseline justify-between gap-2 mt-1">
-                        <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.69% Avg</span>
-                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 1,79,926</span>
+                        <span id="kpi-worst-avail" class="text-xl font-extrabold text-rose-600 dark:text-rose-400 tabular-nums">99.71% Avg</span>
+                        <span id="kpi-worst-outage" class="text-xs font-semibold text-amber-600 dark:text-amber-400 tabular-nums">Outage 2,24,296</span>
                     </div>
                 </div>
                 <div id="kpi-worst-sub" class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">22 Days</strong></span>
+                    <span>Period: <strong class="text-slate-700 dark:text-slate-200">29 Days</strong></span>
                     <span>Min: <strong class="text-rose-600 dark:text-rose-400">99.52%</strong></span>
                 </div>
             </div>
@@ -346,7 +346,7 @@
 
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
                 <div class="relative w-full md:w-64">
-                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 22-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
+                    <input type="text" id="table-search" oninput="renderTable()" placeholder="Search date (e.g. 29-12-2026)..." class="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500" />
                     <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
                     </svg>
@@ -395,12 +395,12 @@
     </main>
 
     <footer class="relative z-10 max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-        <div>CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 22-12-2026)</div>
+        <div>CG Circle — Overall eNB (Cell) Availability &amp; Sum of Overall Outage (01-12-2026 to 29-12-2026)</div>
         <div class="font-medium text-slate-700 dark:text-slate-300">Executive NOC Intelligence</div>
     </footer>
 
     <script>
-        // 22-day dataset (01-12-2026 to 22-12-2026)
+        // 29-day dataset (01-12-2026 to 29-12-2026)
         const RAW_DATA = [
             { date: "01-12-2026", Ambikapur: { outage: 4231, avail: 99.82 }, Bilaspur: { outage: 2275, avail: 99.90 }, "Durg Bhilainagar": { outage: 453, avail: 99.97 }, Jagdalpur: { outage: 7072, avail: 99.73 }, Raipur: { outage: 2280, avail: 99.90 }, totalOutage: 16311, totalAvail: 99.85 },
             { date: "02-12-2026", Ambikapur: { outage: 4296, avail: 99.82 }, Bilaspur: { outage: 2015, avail: 99.91 }, "Durg Bhilainagar": { outage: 694, avail: 99.96 }, Jagdalpur: { outage: 9298, avail: 99.65 }, Raipur: { outage: 3335, avail: 99.85 }, totalOutage: 19639, totalAvail: 99.82 },
@@ -423,17 +423,24 @@
             { date: "19-12-2026", Ambikapur: { outage: 5216, avail: 99.78 }, Bilaspur: { outage: 2326, avail: 99.90 }, "Durg Bhilainagar": { outage: 627, avail: 99.96 }, Jagdalpur: { outage: 10394, avail: 99.61 }, Raipur: { outage: 2758, avail: 99.87 }, totalOutage: 21320, totalAvail: 99.81 },
             { date: "20-12-2026", Ambikapur: { outage: 5086, avail: 99.79 }, Bilaspur: { outage: 2540, avail: 99.89 }, "Durg Bhilainagar": { outage: 646, avail: 99.96 }, Jagdalpur: { outage: 8343, avail: 99.69 }, Raipur: { outage: 2500, avail: 99.89 }, totalOutage: 19116, totalAvail: 99.83 },
             { date: "21-12-2026", Ambikapur: { outage: 4469, avail: 99.81 }, Bilaspur: { outage: 2040, avail: 99.91 }, "Durg Bhilainagar": { outage: 91, avail: 99.99 }, Jagdalpur: { outage: 6320, avail: 99.76 }, Raipur: { outage: 2481, avail: 99.89 }, totalOutage: 15401, totalAvail: 99.86 },
-            { date: "22-12-2026", Ambikapur: { outage: 5026, avail: 99.79 }, Bilaspur: { outage: 1726, avail: 99.93 }, "Durg Bhilainagar": { outage: 1829, avail: 99.88 }, Jagdalpur: { outage: 7203, avail: 99.73 }, Raipur: { outage: 2193, avail: 99.90 }, totalOutage: 17977, totalAvail: 99.84 }
+            { date: "22-12-2026", Ambikapur: { outage: 5026, avail: 99.79 }, Bilaspur: { outage: 1726, avail: 99.93 }, "Durg Bhilainagar": { outage: 1829, avail: 99.88 }, Jagdalpur: { outage: 7203, avail: 99.73 }, Raipur: { outage: 2193, avail: 99.90 }, totalOutage: 17977, totalAvail: 99.84 },
+            { date: "23-12-2026", Ambikapur: { outage: 3897, avail: 99.84 }, Bilaspur: { outage: 2042, avail: 99.91 }, "Durg Bhilainagar": { outage: 1112, avail: 99.93 }, Jagdalpur: { outage: 7372, avail: 99.72 }, Raipur: { outage: 2547, avail: 99.88 }, totalOutage: 16969, totalAvail: 99.85 },
+            { date: "24-12-2026", Ambikapur: { outage: 5875, avail: 99.75 }, Bilaspur: { outage: 1661, avail: 99.93 }, "Durg Bhilainagar": { outage: 764, avail: 99.95 }, Jagdalpur: { outage: 7439, avail: 99.72 }, Raipur: { outage: 3281, avail: 99.85 }, totalOutage: 19021, totalAvail: 99.83 },
+            { date: "25-12-2026", Ambikapur: { outage: 3851, avail: 99.84 }, Bilaspur: { outage: 1468, avail: 99.94 }, "Durg Bhilainagar": { outage: 530, avail: 99.97 }, Jagdalpur: { outage: 5996, avail: 99.78 }, Raipur: { outage: 2243, avail: 99.90 }, totalOutage: 14087, totalAvail: 99.87 },
+            { date: "26-12-2026", Ambikapur: { outage: 3838, avail: 99.84 }, Bilaspur: { outage: 1973, avail: 99.92 }, "Durg Bhilainagar": { outage: 737, avail: 99.95 }, Jagdalpur: { outage: 5921, avail: 99.78 }, Raipur: { outage: 3104, avail: 99.86 }, totalOutage: 15573, totalAvail: 99.86 },
+            { date: "27-12-2026", Ambikapur: { outage: 3550, avail: 99.85 }, Bilaspur: { outage: 2909, avail: 99.88 }, "Durg Bhilainagar": { outage: 737, avail: 99.95 }, Jagdalpur: { outage: 6160, avail: 99.77 }, Raipur: { outage: 1843, avail: 99.92 }, totalOutage: 15199, totalAvail: 99.86 },
+            { date: "28-12-2026", Ambikapur: { outage: 4210, avail: 99.82 }, Bilaspur: { outage: 2583, avail: 99.89 }, "Durg Bhilainagar": { outage: 1151, avail: 99.93 }, Jagdalpur: { outage: 6874, avail: 99.74 }, Raipur: { outage: 2308, avail: 99.89 }, totalOutage: 17125, totalAvail: 99.85 },
+            { date: "29-12-2026", Ambikapur: { outage: 5873, avail: 99.75 }, Bilaspur: { outage: 4678, avail: 99.80 }, "Durg Bhilainagar": { outage: 746, avail: 99.95 }, Jagdalpur: { outage: 4608, avail: 99.83 }, Raipur: { outage: 2372, avail: 99.89 }, totalOutage: 18278, totalAvail: 99.84 }
         ];
 
         const OFFICIAL_GRAND_TOTAL = {
-            Ambikapur: { outage: 105656, avail: 99.80 },
-            Bilaspur: { outage: 50190, avail: 99.90 },
-            "Durg Bhilainagar": { outage: 17773, avail: 99.95 },
-            Jagdalpur: { outage: 179926, avail: 99.69 },
-            Raipur: { outage: 61588, avail: 99.87 },
-            totalOutage: 415133,
-            totalAvail: 99.83
+            Ambikapur: { outage: 136750, avail: 99.80 },
+            Bilaspur: { outage: 67503, avail: 99.90 },
+            "Durg Bhilainagar": { outage: 23550, avail: 99.95 },
+            Jagdalpur: { outage: 224296, avail: 99.71 },
+            Raipur: { outage: 79285, avail: 99.88 },
+            totalOutage: 531384,
+            totalAvail: 99.84
         };
 
         const SLA_TARGET = 99.85;
@@ -536,7 +543,7 @@
                 w4Btn.classList.toggle("hidden", !hasWeek4);
                 if (hasWeek4 && activeDataset[21]) {
                     const startLabel = activeDataset[21].date.slice(0, 5), endLabel = activeDataset[totalDays - 1].date.slice(0, 5);
-                    w4Btn.textContent = startLabel === endLabel ? `Week 4 (${startLabel})` : `Week 4 (${startLabel}–${endLabel})`;
+                    w4Btn.textContent = startLabel === endLabel ? `Week 4 (${startLabel})` : `Week 4 (${startLabel.slice(0, 2)}–${endLabel.slice(0, 2)} Dec)`;
                 }
             }
             if ((state.dateRange === "week3" && !hasWeek3) || (state.dateRange === "week4" && !hasWeek4)) state.dateRange = "all";
@@ -879,7 +886,7 @@
             const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob), link = document.createElement("a");
             link.href = url;
-            link.setAttribute("download", `CG_Circle_eNB_Availability_and_Outage_${state.dateRange}_01_to_22_Dec2026.csv`);
+            link.setAttribute("download", `CG_Circle_eNB_Availability_and_Outage_${state.dateRange}_01_to_29_Dec2026.csv`);
             document.body.appendChild(link); link.click(); document.body.removeChild(link); URL.revokeObjectURL(url);
             showStatusBanner("CSV export downloaded successfully.");
         }
